@@ -5,7 +5,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<style id="ag-home-css">
+<style id="ag-home-css">/* Agnisys home carousel — the slides the marketing team edits weekly (CAROUSEL.md). Scoped under .ag-home like the rest of the page.
+   Grammar (owner's picks 2026-12-01: photo card hero): tabs on top, then one rounded card filled with the slide's duotone photo and the
+   words centred over it. Transform / opacity only; pauses on hover, focus and off-screen; prefers-reduced-motion = no autoplay, no crossfade. */
+.ag-home .ag-car { position: relative; }
+/* the progress bar (owner 12-01): one segment per slide along the bottom of the card; the active segment fills over the interval,
+   earlier ones stay full. Segments are buttons for keyboard and screen readers, drawn as a 3 px bar. */
+.ag-home .ag-car__bar { position: absolute; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(18px, 3vw, 28px); z-index: 3; display: flex; gap: 6px; }
+.ag-home .ag-car__bar button { position: relative; flex: 1 1 0; height: 14px; padding: 0; margin: 0; background: none; border: 0; cursor: pointer; }
+.ag-home .ag-car__bar button::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); }
+.ag-home .ag-car__bar button::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 3px; border-radius: 2px; background: var(--ag-orange); transform: scaleX(0); transform-origin: left; }
+.ag-home .ag-car__bar button.ag-done::after { transform: scaleX(1); }
+.ag-home .ag-car__bar button[aria-selected="true"]::after { transform: scaleX(1); transition: transform var(--ag-car-ms, 7000ms) linear; }
+.ag-home .ag-car.ag-car--paused .ag-car__bar button[aria-selected="true"]::after, .ag-home .ag-car--still .ag-car__bar button[aria-selected="true"]::after { transition: none; }
+.ag-home .ag-car__bar button:focus-visible::before { outline: 2px solid #fff; outline-offset: 2px; }
+.ag-home .ag-car__slides { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--ag-radius); overflow: hidden; background: var(--ag-ink); box-shadow: 0 1px 2px rgba(23,31,42,.08), 0 30px 70px -28px rgba(17,19,24,.6); }
+.ag-home .ag-car__slide { grid-area: 1 / 1; position: relative; display: grid; align-content: center; justify-items: center; text-align: center; gap: 18px; padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 72px) clamp(64px, 8vw, 104px); min-height: clamp(380px, 42vw, 600px); color: #fff; opacity: 0; visibility: hidden; transition: opacity 640ms var(--ag-ease), visibility 0s 640ms; }
+.ag-home .ag-car__slide.ag-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.ag-home .ag-car--still .ag-car__slide { transition: none; }
+.ag-home .ag-car__slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(90% 80% at 50% 60%, rgba(23,19,15,.72), rgba(23,19,15,.28) 70%, rgba(23,19,15,.15)); pointer-events: none; }
+.ag-home .ag-car__slide > * { position: relative; z-index: 2; margin: 0; }
+.ag-home .ag-car__slide h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.04; font-weight: 700; letter-spacing: -.015em; max-width: 880px; color: #fff; text-wrap: balance; }
+.ag-home .ag-car__slide h2 span { display: block; margin-top: 12px; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.35; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.82); max-width: 720px; text-wrap: pretty; }
+.ag-home .ag-car__slide > p { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; max-width: 640px; color: rgba(255,255,255,.92); }
+.ag-home .ag-car__slide .ag-ctas { justify-content: center; margin-top: 6px; }
+.ag-home .ag-car__slide .ag-btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); } .ag-home .ag-car__slide .ag-btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+.ag-home .ag-car__visual { position: absolute; inset: 0; z-index: 0; margin: 0; border: 0; border-radius: 0; overflow: hidden; will-change: transform; }
+.ag-home .ag-car__visual img, .ag-home .ag-car__visual video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08) translateY(var(--ag-par, 0px)); }
+@media (max-width: 767px) {
+  .ag-home .ag-car__slide { min-height: 0; aspect-ratio: 4 / 5; padding: 28px 20px 52px; }
+}
+
+
 .ag-home {
   --ag-canvas:#FCFCFA; --ag-canvas-2:#F5F5F2; --ag-graphite:#181C21; --ag-surface:#22282F; --ag-brand:#E97029; --ag-ink:#171B20; --ag-muted:#626970; --ag-line:#CBD0D3; --ag-line-dark:#414850; --ag-on-dark:#fff; --ag-muted-dark:#ABB3BC; --ag-cta:#B94710; --ag-cta-hover:#A83908; --ag-brand-text:#985B34;
   --ag-spec:#E97029; --ag-spec-fill:#FFF2E6; --ag-hw:#557B9F; --ag-hw-fill:#E7EFF8; --ag-ver:#54836B; --ag-ver-fill:#E9F2EA; --ag-sw:#B58A39; --ag-sw-fill:#F8EFDD; --ag-mod:#8B78A6; --ag-mod-fill:#EEEAF5; --ag-doc:#7B8791; --ag-doc-fill:#ECEFF1;
@@ -114,37 +145,6 @@
 @media (max-width:980px) { .ag-home .ag-q, .ag-home .ag-journal, .ag-home .ag-dir-3 { grid-template-columns:minmax(0,1fr); } .ag-home .ag-rows > li { grid-template-columns:40px minmax(0,1fr); } .ag-home .ag-rows p { grid-column:2; } .ag-home .ag-guide { grid-template-columns:140px minmax(0,1fr); } .ag-home .ag-guide img { width:140px; } }
 @media (max-width:767px) { .ag-home { --ag-s-section:32px; } .ag-home .ag-cap, .ag-home .ag-dir-2, .ag-home .ag-guide { grid-template-columns:minmax(0,1fr); } .ag-home .ag-fig { overflow-x:auto; } .ag-home .ag-fig svg { min-width:640px; } }
 @media (prefers-reduced-motion:reduce) { .ag-home * { animation:none !important; transition:none !important; } }
-
-/* Agnisys home carousel — the slides the marketing team edits weekly (CAROUSEL.md). Scoped under .ag-home like the rest of the page.
-   Grammar (owner's picks 2026-12-01: photo card hero): tabs on top, then one rounded card filled with the slide's duotone photo and the
-   words centred over it. Transform / opacity only; pauses on hover, focus and off-screen; prefers-reduced-motion = no autoplay, no crossfade. */
-.ag-home .ag-car { position: relative; }
-/* the progress bar (owner 12-01): one segment per slide along the bottom of the card; the active segment fills over the interval,
-   earlier ones stay full. Segments are buttons for keyboard and screen readers, drawn as a 3 px bar. */
-.ag-home .ag-car__bar { position: absolute; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(18px, 3vw, 28px); z-index: 3; display: flex; gap: 6px; }
-.ag-home .ag-car__bar button { position: relative; flex: 1 1 0; height: 14px; padding: 0; margin: 0; background: none; border: 0; cursor: pointer; }
-.ag-home .ag-car__bar button::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); }
-.ag-home .ag-car__bar button::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 3px; border-radius: 2px; background: var(--ag-orange); transform: scaleX(0); transform-origin: left; }
-.ag-home .ag-car__bar button.ag-done::after { transform: scaleX(1); }
-.ag-home .ag-car__bar button[aria-selected="true"]::after { transform: scaleX(1); transition: transform var(--ag-car-ms, 7000ms) linear; }
-.ag-home .ag-car.ag-car--paused .ag-car__bar button[aria-selected="true"]::after, .ag-home .ag-car--still .ag-car__bar button[aria-selected="true"]::after { transition: none; }
-.ag-home .ag-car__bar button:focus-visible::before { outline: 2px solid #fff; outline-offset: 2px; }
-.ag-home .ag-car__slides { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--ag-radius); overflow: hidden; background: var(--ag-ink); box-shadow: 0 1px 2px rgba(23,31,42,.08), 0 30px 70px -28px rgba(17,19,24,.6); }
-.ag-home .ag-car__slide { grid-area: 1 / 1; position: relative; display: grid; align-content: center; justify-items: center; text-align: center; gap: 18px; padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 72px) clamp(64px, 8vw, 104px); min-height: clamp(380px, 42vw, 600px); color: #fff; opacity: 0; visibility: hidden; transition: opacity 640ms var(--ag-ease), visibility 0s 640ms; }
-.ag-home .ag-car__slide.ag-on { opacity: 1; visibility: visible; transition-delay: 0s; }
-.ag-home .ag-car--still .ag-car__slide { transition: none; }
-.ag-home .ag-car__slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(90% 80% at 50% 60%, rgba(23,19,15,.72), rgba(23,19,15,.28) 70%, rgba(23,19,15,.15)); pointer-events: none; }
-.ag-home .ag-car__slide > * { position: relative; z-index: 2; margin: 0; }
-.ag-home .ag-car__slide h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.04; font-weight: 700; letter-spacing: -.015em; max-width: 880px; color: #fff; text-wrap: balance; }
-.ag-home .ag-car__slide h2 span { display: block; margin-top: 12px; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.35; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.82); max-width: 720px; text-wrap: pretty; }
-.ag-home .ag-car__slide > p { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; max-width: 640px; color: rgba(255,255,255,.92); }
-.ag-home .ag-car__slide .ag-ctas { justify-content: center; margin-top: 6px; }
-.ag-home .ag-car__slide .ag-btn--ghost { background: rgba(255,255,255,.92); }
-.ag-home .ag-car__visual { position: absolute; inset: 0; z-index: 0; margin: 0; border: 0; border-radius: 0; overflow: hidden; will-change: transform; }
-.ag-home .ag-car__visual img, .ag-home .ag-car__visual video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08) translateY(var(--ag-par, 0px)); }
-@media (max-width: 767px) {
-  .ag-home .ag-car__slide { min-height: 0; aspect-ratio: 4 / 5; padding: 28px 20px 52px; }
-}
 </style>
 <script id="ag-home-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">(function(){"use strict";var W=window,D=document;if(W.AGHome){W.AGHome.init();return}
 var RM=!!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches),MOVE="cubic-bezier(.65,0,.35,1)",EASE="cubic-bezier(.2,.9,.2,1)";
