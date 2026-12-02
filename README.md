@@ -41,3 +41,4 @@ Before production, confirm the approval/apply behavior of IDS-AI and the third-p
 - `index.html` — IDS-AI
 - `ids-noc.html` — IDS-NoC
 - `ids-cf.html` — IDS-CF Collaboration Framework (preview build; unapproved copy hidden behind the toggle)
+- `home.html` — agnisys.com home, draft 5 (Precision Engineering design system + correction guide, 2026-12-02); images load from agnisys.com. Source: `agnisys-web-redesign/scripts/home-draft.mjs`
