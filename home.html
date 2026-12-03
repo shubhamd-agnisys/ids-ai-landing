@@ -43,7 +43,7 @@
 /* development placeholders (not public-facing): dashed frame, reserved ratio */
 .ag-home .ag-ph { display:grid; place-items:center; border:1px dashed var(--ag-line); background:rgba(0,0,0,.025); color:var(--ag-muted); font-size:14px; line-height:1.4; text-align:center; padding:16px; }
 .ag-home .ag-ph--dark { background:rgba(255,255,255,.04); }
-.ag-mcp .ag-wrap { border-top:1px solid var(--ag-sep,#DFE1E2); }
+.ag-mcp .ag-wrap, .ag-ai .ag-wrap { border-top:1px solid var(--ag-sep,#DFE1E2); }
 .ag-home .ag-ph--16x10 { aspect-ratio:16/10; } .ag-home .ag-ph--4x3 { aspect-ratio:4/3; } .ag-home .ag-ph--3x4 { aspect-ratio:3/4; width:120px; }
 .ag-home .ag-ph figcaption { max-width:420px; }
 
@@ -323,7 +323,7 @@ W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener
   </li></ul>
 </div>
 </section>
-<section id="ag-ai" class="ag-home ag-ai ag-dark">
+<section id="ag-ai" class="ag-home ag-ai ag-neutral">
 <div class="ag-wrap">
   <h2><span class="ag-h2__product">IDS-AI™ Suite</span>“Golden Specification driven Chip Signoff”™ with Agentic AI</h2>
   <div class="ag-lede"><p>Generic AI assistants answer isolated questions. IDS-AI coordinates complete engineering tasks. It understands design intent, grounds requests in your datasheets, legacy headers and engineering notes, then runs the right AI agent to produce synchronized, signoff-quality outputs, while keeping token costs down.</p><p>Six agents, one Golden Specification: Spec Check, Extract, RTL Generator, Verification, SV Assertion, and Summary/Debug. Customized agents keep local, project-scoped memory: conventions are captured once, stored in readable files, and applied consistently on every run.</p></div>
