@@ -81,6 +81,33 @@
 .ag-trust .ag-trust__list li { display:flex; flex-direction:column; justify-content:center; padding:22px 24px; font-size:16px; line-height:1.35; font-weight:500; color:var(--ag-ink); border-left:1px solid var(--ag-sep,#DFE1E2); }
 .ag-trust .ag-trust__list li:first-child { border-left:0; padding-left:0; }
 .ag-trust .ag-trust__list li b { display:block; font-size:28px; line-height:1; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-bottom:4px; }
+/* 1b · What's New strip: a second ruled band under the trust strip; one slide visible, stacked for a crossfade at stable height */
+.ag-news .ag-wrap--minor { padding-top:0; padding-bottom:0; }
+.ag-news .ag-news__bar { display:flex; justify-content:flex-end; }
+.ag-news .ag-news__review { font:500 11px/1 var(--ag-font); letter-spacing:.02em; color:var(--ag-muted); background:transparent; border:0; border-bottom:1px dashed var(--ag-line); padding:6px 0 3px; cursor:pointer; }
+.ag-news .ag-news__strip { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:0 32px; padding:18px 0; border-bottom:1px solid var(--ag-sep,#DFE1E2); }
+.ag-news .ag-news__strip[hidden] { display:none; }
+.ag-news .ag-news__h { font-size:16px; line-height:1.3; font-weight:700; color:var(--ag-ink); white-space:nowrap; padding-right:32px; border-right:1px solid var(--ag-sep,#DFE1E2); align-self:stretch; display:flex; align-items:center; }
+.ag-news .ag-news__slides { display:grid; min-width:0; }
+.ag-news .ag-news__slide { grid-area:1/1; display:grid; grid-template-columns:120px minmax(0,1fr) auto; align-items:center; gap:0 24px; min-width:0; transition:opacity .35s var(--ag-ease), visibility 0s linear .35s; }
+.ag-news .ag-news__slide[aria-hidden="true"] { opacity:0; visibility:hidden; pointer-events:none; }
+.ag-news .ag-news__thumb { width:120px; aspect-ratio:16/9; background:var(--ag-canvas-2); overflow:hidden; }
+.ag-news .ag-news__thumb img { width:100%; height:100%; object-fit:cover; }
+.ag-news .ag-news__text { min-width:0; }
+.ag-news .ag-news__cat { font-size:13px; line-height:1.3; color:var(--ag-muted); }
+.ag-news .ag-news__title { font-size:17px; line-height:1.3; font-weight:700; color:var(--ag-ink); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ag-news .ag-news__desc { font-size:15px; line-height:1.4; color:var(--ag-muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ag-news .ag-news__cta { white-space:nowrap; } .ag-news .ag-news__cta a { color:var(--ag-cta); } .ag-news .ag-news__cta a:hover { color:var(--ag-cta-hover,#A83908); }
+.ag-news .ag-news__nav { display:flex; align-items:center; gap:4px; padding-left:24px; border-left:1px solid var(--ag-sep,#DFE1E2); align-self:stretch; }
+.ag-news .ag-news__nav button { width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; font:400 16px/1 var(--ag-font); color:var(--ag-ink); background:transparent; border:1px solid transparent; border-radius:var(--ag-radius-btn); cursor:pointer; }
+.ag-news .ag-news__nav button:hover { border-color:var(--ag-line); }
+.ag-news .ag-news__nav button:focus-visible { outline:2px solid var(--ag-ink); outline-offset:2px; }
+.ag-news .ag-news__pp { font-size:11px; margin-left:4px; }
+.ag-news .ag-news__pp[aria-pressed="true"] { color:var(--ag-brand-text); }
+.ag-news .ag-news__count { font-size:13px; font-variant-numeric:tabular-nums; color:var(--ag-muted); padding:0 6px; white-space:nowrap; }
+.ag-news .ag-news__count b { color:var(--ag-ink); font-weight:700; }
+@media (max-width:1024px) { .ag-news .ag-news__strip { grid-template-columns:minmax(0,1fr) auto; } .ag-news .ag-news__h { grid-column:1 / -1; border-right:0; padding:0 0 10px; align-self:auto; } }
+@media (max-width:767px) { .ag-news .ag-news__strip { grid-template-columns:minmax(0,1fr); gap:12px 0; } .ag-news .ag-news__slide { grid-template-columns:96px minmax(0,1fr); gap:0 16px; } .ag-news .ag-news__thumb { width:96px; } .ag-news .ag-news__title, .ag-news .ag-news__desc { white-space:normal; } .ag-news .ag-news__cta { grid-column:2; margin-top:6px; } .ag-news .ag-news__nav { border-left:0; padding-left:0; justify-self:start; } }
 @media (max-width:980px) { .ag-trust .ag-trust__list { grid-template-columns:repeat(2,minmax(0,1fr)); } .ag-trust .ag-trust__list li:nth-child(3) { border-left:0; padding-left:0; } .ag-trust .ag-trust__list li:nth-child(n+3) { border-top:1px solid var(--ag-sep,#DFE1E2); } }
 @media (max-width:480px) { .ag-trust .ag-trust__list { grid-template-columns:minmax(0,1fr); } .ag-trust .ag-trust__list li { border-left:0; padding-left:0; } .ag-trust .ag-trust__list li:nth-child(n+2) { border-top:1px solid var(--ag-sep,#DFE1E2); } }
 /* 2 · problem */
@@ -195,7 +222,26 @@ var els=[];$$(".ag-home h2").forEach(function(h){if(h.closest(".ag-hero"))return
 els.forEach(function(el){el.classList.add("ag-in")});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add("ag-in--on")})},{threshold:.2,rootMargin:"0px 0px -8% 0px"});
 els.forEach(function(el){io.observe(el)})}
-function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer);$$("[data-ag-count]").forEach(countUp);reveal()}
+/* What's New strip: one slide at a time, 7 s rotation, crossfade; paused on hover/focus, off-screen, hidden tab, reduced motion or the pause button; arrow keys move */
+function news(x){if(x.dataset.agInit)return;x.dataset.agInit=1;var slides=$$("[data-news-slide]",x),n=slides.length,cur=0,timer=null,hover=false,visible=true,paused=RM;
+var cnt=x.querySelector("[data-news-cur]"),pp=x.querySelector("[data-news-pp]"),every=parseInt(x.getAttribute("data-interval"),10)||7000;
+function show(i){cur=(i+n)%n;slides.forEach(function(s,j){s.setAttribute("aria-hidden",j===cur?"false":"true")});if(cnt)cnt.textContent=(cur+1<10?"0":"")+(cur+1)}
+function stop(){if(timer){clearTimeout(timer);timer=null}}
+function arm(){stop();if(n<2||paused||hover||!visible||D.hidden)return;timer=setTimeout(function(){show(cur+1);arm()},every)}
+function ppLabel(){if(!pp)return;pp.setAttribute("aria-pressed",String(paused));pp.setAttribute("aria-label",paused?pp.getAttribute("data-l-play"):pp.getAttribute("data-l-pause"));pp.firstElementChild.innerHTML=paused?"&#9654;":"&#10073;&#10073;"}
+var prev=x.querySelector("[data-news-prev]"),next=x.querySelector("[data-news-next]");
+if(prev)prev.addEventListener("click",function(){show(cur-1);arm()});if(next)next.addEventListener("click",function(){show(cur+1);arm()});
+if(pp){pp.addEventListener("click",function(){paused=!paused;ppLabel();arm()});ppLabel()}
+x.addEventListener("keydown",function(e){if(n<2)return;if(e.key==="ArrowRight"){e.preventDefault();show(cur+1);arm()}else if(e.key==="ArrowLeft"){e.preventDefault();show(cur-1);arm()}});
+x.addEventListener("mouseenter",function(){hover=true;stop()});x.addEventListener("mouseleave",function(){hover=false;arm()});
+x.addEventListener("focusin",function(){hover=true;stop()});x.addEventListener("focusout",function(e){if(!x.contains(e.relatedTarget)){hover=false;arm()}});
+if("IntersectionObserver" in W){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;arm()})},{threshold:.5}).observe(x)}
+D.addEventListener("visibilitychange",arm);show(0);arm()}
+/* development-only: hide/show the strip for comparison; ?news=off hides it on load */
+function newsToggle(b){if(b.dataset.agInit)return;b.dataset.agInit=1;var strip=b.parentNode.nextElementSibling,hide=b.textContent,showL=hide.replace(/^Hide/,"Show");
+function set(off){strip.hidden=off;b.setAttribute("aria-pressed",String(off));b.textContent=off?showL:hide}
+b.addEventListener("click",function(){set(!strip.hidden)});if(/[?&]news=off\b/.test(W.location.search))set(true)}
+function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer);$$("[data-ag-count]").forEach(countUp);$$("[data-ag-news]").forEach(news);$$("[data-news-toggle]").forEach(newsToggle);reveal()}
 W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init()})();</script>
 <header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3;overflow:hidden"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#B94710;color:#fff;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
 <section id="ag-hero" class="ag-home ag-hero" data-hero-default="ceramic" data-hero-base="assets/heroes/" data-hero-variants="{&quot;copper&quot;:&quot;copper-black&quot;,&quot;ceramic&quot;:&quot;white-ceramic&quot;}" data-hero-labels="{&quot;pause&quot;:&quot;Pause motion&quot;,&quot;play&quot;:&quot;Play motion&quot;}">
@@ -215,6 +261,36 @@ W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener
 </section>
 <section id="ag-trust" class="ag-home ag-trust">
 <div class="ag-wrap ag-wrap--minor"><ul class="ag-trust__list"><li>Silicon-Proven</li><li>Third-Party Verified</li><li>FPGA Validated</li><li><b>20+</b>Years of Specification-Driven Automation</li></ul></div>
+</section>
+<section id="ag-news" class="ag-home ag-news">
+<div class="ag-wrap ag-wrap--minor">
+  <div class="ag-news__bar"><button type="button" class="ag-news__review" data-news-toggle aria-pressed="false">Hide What's New (internal review)</button></div>
+  <div class="ag-news__strip" data-ag-news data-interval="7000" role="region" aria-roledescription="carousel" aria-label="What's New announcements">
+    <p class="ag-news__h">What's New</p>
+    <div class="ag-news__slides">
+      <article class="ag-news__slide" data-news-slide role="group" aria-roledescription="slide" aria-label="01 / 03">
+        <div class="ag-news__thumb"><img src="assets/pillars/ids-noc.webp" alt="" width="120" height="68" loading="lazy" decoding="async"></div>
+        <div class="ag-news__text"><p class="ag-news__cat">Webinar</p><p class="ag-news__title">Automating On-Chip Interconnects with Agnisys</p><p class="ag-news__desc">Explore how specification-driven automation accelerates NoC and SoC integration.</p></div>
+        <p class="ag-news__cta"><a href="#" class="ag-link">Register Now <span aria-hidden="true">&rarr;</span></a></p>
+      </article>
+      <article class="ag-news__slide" data-news-slide aria-hidden="true" role="group" aria-roledescription="slide" aria-label="02 / 03">
+        <div class="ag-news__thumb"><img src="assets/noc/floorplan-light.svg" alt="" width="120" height="68" loading="lazy" decoding="async"></div>
+        <div class="ag-news__text"><p class="ag-news__cat">Product Spotlight</p><p class="ag-news__title">Scale Your SoC with IDS-NoC</p><p class="ag-news__desc">Generate scalable, distributed Network-on-Chip fabrics.</p></div>
+        <p class="ag-news__cta"><a href="#" class="ag-link">Explore IDS-NoC <span aria-hidden="true">&rarr;</span></a></p>
+      </article>
+      <article class="ag-news__slide" data-news-slide aria-hidden="true" role="group" aria-roledescription="slide" aria-label="03 / 03">
+        <div class="ag-news__thumb"></div>
+        <div class="ag-news__text"><p class="ag-news__cat">Engineering Resource</p><p class="ag-news__title">The IC Designer’s Guide to AI-Powered Design &amp; Verification</p><p class="ag-news__desc">Discover specification-driven engineering with Agentic AI.</p></div>
+        <p class="ag-news__cta"><a href="#" class="ag-link">Read the Guide <span aria-hidden="true">&rarr;</span></a></p>
+      </article></div>
+    <div class="ag-news__nav">
+      <button type="button" data-news-prev aria-label="Previous"><span aria-hidden="true">&larr;</span></button>
+      <span class="ag-news__count" aria-live="off"><b data-news-cur>01</b> / 03</span>
+      <button type="button" data-news-next aria-label="Next"><span aria-hidden="true">&rarr;</span></button>
+      <button type="button" class="ag-news__pp" data-news-pp aria-pressed="false" aria-label="Pause" data-l-pause="Pause" data-l-play="Play"><span aria-hidden="true">&#10073;&#10073;</span></button>
+    </div>
+  </div>
+</div>
 </section>
 <section id="ag-problem" class="ag-home ag-problem ag-neutral">
 <div class="ag-wrap">
