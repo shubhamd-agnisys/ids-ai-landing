@@ -1,289 +1,301 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agnisys home · draft 5</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agnisys home · v6</title></head>
 <body style="margin:0;background:#FCFCFA;font-family:Roboto,Arial,sans-serif">
-<!-- agnisys.com home draft runtime: the live site's Roboto + scoped CSS + reveal/figure runner (vanilla, one global window.AGHome) -->
+<!-- agnisys.com home runtime: the live site's Roboto + scoped CSS + one vanilla script (window.AGHome) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<style id="ag-home-css">/* Agnisys home carousel — the slides the marketing team edits weekly (CAROUSEL.md). Scoped under .ag-home like the rest of the page.
-   Grammar (owner's picks 2026-12-01: photo card hero): tabs on top, then one rounded card filled with the slide's duotone photo and the
-   words centred over it. Transform / opacity only; pauses on hover, focus and off-screen; prefers-reduced-motion = no autoplay, no crossfade. */
-.ag-home .ag-car { position: relative; }
-/* the progress bar (owner 12-01): one segment per slide along the bottom of the card; the active segment fills over the interval,
-   earlier ones stay full. Segments are buttons for keyboard and screen readers, drawn as a 3 px bar. */
-.ag-home .ag-car__bar { position: absolute; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(18px, 3vw, 28px); z-index: 3; display: flex; gap: 6px; }
-.ag-home .ag-car__bar button { position: relative; flex: 1 1 0; height: 14px; padding: 0; margin: 0; background: none; border: 0; cursor: pointer; }
-.ag-home .ag-car__bar button::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); }
-.ag-home .ag-car__bar button::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 3px; border-radius: 2px; background: var(--ag-orange); transform: scaleX(0); transform-origin: left; }
-.ag-home .ag-car__bar button.ag-done::after { transform: scaleX(1); }
-.ag-home .ag-car__bar button[aria-selected="true"]::after { transform: scaleX(1); transition: transform var(--ag-car-ms, 7000ms) linear; }
-.ag-home .ag-car.ag-car--paused .ag-car__bar button[aria-selected="true"]::after, .ag-home .ag-car--still .ag-car__bar button[aria-selected="true"]::after { transition: none; }
-.ag-home .ag-car__bar button:focus-visible::before { outline: 2px solid #fff; outline-offset: 2px; }
-.ag-home .ag-car__slides { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--ag-radius); overflow: hidden; background: var(--ag-ink); box-shadow: 0 1px 2px rgba(23,31,42,.08), 0 30px 70px -28px rgba(17,19,24,.6); }
-.ag-home .ag-car__slide { grid-area: 1 / 1; position: relative; display: grid; align-content: center; justify-items: center; text-align: center; gap: 18px; padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 72px) clamp(64px, 8vw, 104px); min-height: clamp(380px, 42vw, 600px); color: #fff; opacity: 0; visibility: hidden; transition: opacity 640ms var(--ag-ease), visibility 0s 640ms; }
-.ag-home .ag-car__slide.ag-on { opacity: 1; visibility: visible; transition-delay: 0s; }
-.ag-home .ag-car--still .ag-car__slide { transition: none; }
-.ag-home .ag-car__slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(90% 80% at 50% 60%, rgba(23,19,15,.72), rgba(23,19,15,.28) 70%, rgba(23,19,15,.15)); pointer-events: none; }
-.ag-home .ag-car__slide > * { position: relative; z-index: 2; margin: 0; }
-.ag-home .ag-car__slide h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.04; font-weight: 700; letter-spacing: -.015em; max-width: 880px; color: #fff; text-wrap: balance; }
-.ag-home .ag-car__slide h2 span { display: block; margin-top: 12px; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.35; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.82); max-width: 720px; text-wrap: pretty; }
-.ag-home .ag-car__slide > p { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; max-width: 640px; color: rgba(255,255,255,.92); }
-.ag-home .ag-car__slide .ag-ctas { justify-content: center; margin-top: 6px; }
-.ag-home .ag-car__slide .ag-btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); } .ag-home .ag-car__slide .ag-btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
-.ag-home .ag-car__visual { position: absolute; inset: 0; z-index: 0; margin: 0; border: 0; border-radius: 0; overflow: hidden; will-change: transform; }
-.ag-home .ag-car__visual img, .ag-home .ag-car__visual video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08) translateY(var(--ag-par, 0px)); }
-@media (max-width: 767px) {
-  .ag-home .ag-car__slide { min-height: 0; aspect-ratio: 4 / 5; padding: 28px 20px 52px; }
-}
-
-
+<style id="ag-home-css">
 .ag-home {
   --ag-canvas:#FCFCFA; --ag-canvas-2:#F5F5F2; --ag-graphite:#181C21; --ag-surface:#22282F; --ag-brand:#E97029; --ag-ink:#171B20; --ag-muted:#626970; --ag-line:#CBD0D3; --ag-line-dark:#414850; --ag-on-dark:#fff; --ag-muted-dark:#ABB3BC; --ag-cta:#B94710; --ag-cta-hover:#A83908; --ag-brand-text:#985B34;
   --ag-spec:#E97029; --ag-spec-fill:#FFF2E6; --ag-hw:#557B9F; --ag-hw-fill:#E7EFF8; --ag-ver:#54836B; --ag-ver-fill:#E9F2EA; --ag-sw:#B58A39; --ag-sw-fill:#F8EFDD; --ag-mod:#8B78A6; --ag-mod-fill:#EEEAF5; --ag-doc:#7B8791; --ag-doc-fill:#ECEFF1;
-  --ag-panel:#fff; --ag-radius:6px; --ag-radius-btn:4px; --ag-orange:var(--ag-brand);
-  --ag-font:"Roboto", Arial, sans-serif; --ag-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --ag-ease:cubic-bezier(.2,.9,.2,1); --ag-move:cubic-bezier(.65,0,.35,1);
-  --ag-max:1320px; --ag-visual:1200px; --ag-intro:800px;
-  /* spacing (correction guide §5): major section 56–64, heading-to-content 20–24, grid 24, mobile 32 */
-  --ag-s-section:clamp(32px,4.5vw,64px); --ag-s-intro:clamp(20px,2vw,24px); --ag-s-grid:24px; --ag-sep:#DFE1E2; --ag-sep-dark:#454C54;
+  --ag-radius-btn:4px; --ag-font:"Roboto", Arial, sans-serif; --ag-ease:cubic-bezier(.2,.9,.2,1);
+  --ag-max:1320px; --ag-text:760px;
+  --ag-s-section:clamp(40px,5vw,64px); --ag-s-minor:clamp(32px,3vw,40px); --ag-s-h:clamp(20px,2vw,24px); --ag-s-grid:24px;
   position:relative; background:var(--ag-canvas); color:var(--ag-ink); font:400 17px/1.6 var(--ag-font); -webkit-font-smoothing:antialiased;
 }
 .ag-home, .ag-home * { box-sizing:border-box; font-family:var(--ag-font); }
-.ag-home h1, .ag-home h2, .ag-home h3, .ag-home p, .ag-home ul, .ag-home ol, .ag-home figure, .ag-home blockquote, .ag-home table { margin:0; padding:0; color:inherit; letter-spacing:0; text-transform:none; width:auto; max-width:none; word-break:normal; }
-.ag-home p { font-size:inherit; line-height:inherit; font-weight:inherit; }
+.ag-home h1, .ag-home h2, .ag-home h3, .ag-home p, .ag-home ul, .ag-home ol, .ag-home dl, .ag-home dd, .ag-home figure, .ag-home blockquote, .ag-home table { margin:0; padding:0; color:inherit; }
 .ag-home ul, .ag-home ol { list-style:none; }
 .ag-home li { line-height:inherit !important; }
-.ag-home img, .ag-home svg { display:block; max-width:100%; height:auto; border:0; }
+.ag-home p { font-size:inherit; line-height:inherit; font-weight:inherit; }
 .ag-home a, .ag-home a:hover, .ag-home a:focus { color:inherit; text-decoration:none; font-weight:inherit; transition:none; }
-.ag-home section { margin:0; padding:0; }
-.ag-home h1, .ag-home h2, .ag-home h3 { text-wrap:balance; }
-.ag-home h1 { font-size:clamp(36px,4.6vw,64px); line-height:1.04; font-weight:700; letter-spacing:-.012em; }
-.ag-home h2 { font-size:clamp(28px,3.2vw,44px); line-height:1.1; font-weight:700; letter-spacing:-.012em; }
+.ag-home :focus-visible { outline:2px solid var(--ag-brand); outline-offset:3px; }
+.ag-home img { max-width:100%; height:auto; display:block; }
+/* the live site's type roles (preserved; no new fonts, no new scale) */
+.ag-home h1 { font-size:clamp(36px,4.6vw,64px); line-height:1.04; font-weight:700; letter-spacing:-.012em; text-wrap:balance; }
+.ag-home h2 { font-size:clamp(28px,3.2vw,44px); line-height:1.1; font-weight:700; letter-spacing:-.012em; max-width:900px; text-wrap:balance; margin-bottom:var(--ag-s-h); }
 .ag-home h3 { font-size:20px; line-height:1.25; font-weight:700; }
-.ag-home :focus-visible { outline:2px solid currentColor; outline-offset:4px; border-radius:2px; }
-.ag-home .ag-mono { font-family:var(--ag-mono); }
-.ag-home .ag-label { font:500 11px/1.3 var(--ag-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ag-muted); }
-/* buttons (§2): brand orange with dark ink, 4 px; ghost = outline */
-.ag-home .ag-btn, .ag-home a.ag-btn { display:inline-flex; align-items:center; gap:8px; background:var(--ag-brand); color:#171B20; font:700 13px/1 var(--ag-font); letter-spacing:.04em; text-transform:uppercase; padding:14px 20px; border:1px solid transparent; border-radius:var(--ag-radius-btn); text-decoration:none; transition:background 150ms var(--ag-ease), color 150ms var(--ag-ease); }
-.ag-home .ag-btn:hover { background:var(--ag-cta); color:#fff; }
-.ag-home .ag-btn--ghost, .ag-home a.ag-btn--ghost { background:transparent; color:inherit; border-color:currentColor; } .ag-home .ag-btn--ghost:hover { background:transparent; color:inherit; border-color:var(--ag-brand); }
-/* soft orange (correction guide §7): supporting resources */
-.ag-home .ag-btn--soft, .ag-home a.ag-btn--soft { background:var(--ag-spec-fill); color:var(--ag-brand-text); border-color:var(--ag-spec-fill); } .ag-home .ag-btn--soft:hover { background:var(--ag-brand); color:#171B20; }
-.ag-home .ag-ctas { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:var(--ag-s-intro); }
-.ag-home .ag-link, .ag-home a.ag-link { font-weight:700; color:var(--ag-brand-text); }
-/* grounds (§7): canvas, alternate canvas, graphite */
+.ag-home .ag-h2__product { display:block; font-size:clamp(18px,1.6vw,22px); line-height:1.3; font-weight:500; letter-spacing:0; color:var(--ag-muted); margin-bottom:8px; }
+.ag-home .ag-intro__p, .ag-home .ag-lede p, .ag-home .ag-problem__p { max-width:var(--ag-text); color:var(--ag-muted); }
+.ag-home .ag-intro__p { margin-bottom:var(--ag-s-h); }
+/* buttons (brief §1): primary orange / white text, outline, soft; 4 px, no shadows */
+.ag-home .ag-btn, .ag-home a.ag-btn { display:inline-flex; align-items:center; gap:8px; background:var(--ag-cta); color:#fff; font:700 13px/1 var(--ag-font); letter-spacing:.04em; text-transform:uppercase; padding:14px 20px; border:1px solid transparent; border-radius:var(--ag-radius-btn); text-decoration:none; transition:background 150ms var(--ag-ease), border-color 150ms var(--ag-ease); }
+.ag-home .ag-btn:hover { background:var(--ag-cta-hover); color:#fff; }
+.ag-home .ag-btn--outline, .ag-home a.ag-btn--outline { background:transparent; color:inherit; border-color:var(--ag-muted); } .ag-home .ag-btn--outline:hover { background:transparent; color:inherit; border-color:currentColor; }
+.ag-home .ag-ctas { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:var(--ag-s-h); }
+.ag-home .ag-link, .ag-home a.ag-link { font-weight:700; color:var(--ag-brand-text); } .ag-home a.ag-link:hover { color:var(--ag-cta); }
+/* grounds + wrap */
 .ag-home .ag-wrap { position:relative; max-width:var(--ag-max); margin:0 auto; padding:var(--ag-s-section) clamp(20px,4vw,48px); }
-.ag-home.ag-after-same .ag-wrap { padding-top:0; }
-.ag-home.ag-alt { background:var(--ag-canvas-2); }
-.ag-home.ag-dark { background:var(--ag-graphite); color:var(--ag-on-dark); --ag-ink:#fff; --ag-muted:var(--ag-muted-dark); --ag-line:var(--ag-line-dark); --ag-panel:var(--ag-surface); --ag-brand-text:#EFA777; }
-/* editorial intro: strong left-aligned headings, short paragraphs (§4) */
-.ag-home .ag-intro { display:grid; gap:18px; justify-items:start; text-align:left; max-width:var(--ag-intro); margin:0 0 var(--ag-s-intro); }
-.ag-home .ag-intro p { max-width:680px; color:var(--ag-muted); }
-.ag-home .ag-intro h3 { color:var(--ag-muted); font-weight:400; font-size:clamp(18px,1.6vw,22px); margin-top:-6px; }
-.ag-home .ag-intro .ag-btn { margin-top:6px; }
-/* hero: the carousel on canvas, natural image, editorial headline at the left */
-.ag-home .ag-hero__wrap { padding-top:clamp(24px,3vw,40px); padding-bottom:clamp(32px,4vw,56px); }
-.ag-home .ag-car__slides { border-radius:var(--ag-radius); box-shadow:none; border:1px solid var(--ag-line); background:var(--ag-graphite); }
-.ag-home .ag-car__slide { justify-items:start; text-align:left; align-content:end; padding:clamp(40px,7vw,120px) clamp(24px,5vw,72px) clamp(56px,6vw,80px); }
-.ag-home .ag-car__slide::after { background:linear-gradient(90deg, rgba(24,28,33,.86) 0%, rgba(24,28,33,.62) 50%, rgba(24,28,33,.25) 100%); }
-.ag-home .ag-car__slide h2 { max-width:760px; } .ag-home .ag-car__slide h2 span { max-width:640px; } .ag-home .ag-car__slide > p { max-width:560px; text-align:left; }
-.ag-home .ag-car__slide .ag-ctas { margin-top:4px; } .ag-home .ag-car__slide .ag-btn--ghost { color:#fff; border-color:rgba(255,255,255,.55); }
-.ag-home .ag-car__visual img { transform:scale(1.04) translateY(var(--ag-par,0px)); }
-/* capability rows (correction guide §2): two columns × six rows, 36 px micro visual left, text right, hairline separators, no cards, no numbering */
-.ag-home .ag-cap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; max-width:var(--ag-visual); border-top:1px solid var(--ag-sep); }
-.ag-home .ag-cap__row { display:grid; grid-template-columns:36px minmax(0,1fr); gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid var(--ag-sep); min-width:0; }
-.ag-home .ag-micro { width:36px; height:36px; flex:none; }
-.ag-home .ag-cap__row > p { font-size:16px; line-height:1.4; font-weight:600; }
-.ag-home .ag-cap--spec { --cat:var(--ag-spec); } .ag-home .ag-cap--hw { --cat:var(--ag-hw); } .ag-home .ag-cap--ver { --cat:var(--ag-ver); } .ag-home .ag-cap--sw { --cat:var(--ag-sw); } .ag-home .ag-cap--mod { --cat:var(--ag-mod); } .ag-home .ag-cap--doc { --cat:var(--ag-doc); }
-/* two-column section (correction guide §3): text 36 % | figure 64 %, centred; the figure keeps its own width */
-.ag-home .ag-two { display:grid; grid-template-columns:minmax(0,36fr) minmax(0,64fr); gap:clamp(32px,4vw,48px); align-items:center; }
-.ag-home .ag-two .ag-intro { margin:0; } .ag-home .ag-two__fig { justify-self:end; width:100%; max-width:720px; }
-/* guide (§7): spacious two-column editorial, genuine cover */
-.ag-home .ag-guide { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(32px,5vw,72px); align-items:center; max-width:var(--ag-visual); }
-.ag-home .ag-guide img { width:220px; border:1px solid var(--ag-line); }
-.ag-home .ag-guide div { display:grid; gap:16px; justify-items:start; } .ag-home .ag-guide h2 { font-size:clamp(24px,2.4vw,34px); max-width:720px; } .ag-home .ag-guide p { color:var(--ag-muted); max-width:640px; } .ag-home .ag-guide .ag-btn { margin-top:6px; }
-/* application areas (§7): numbered rows, subtle separators, semantic accent rule */
-.ag-home .ag-rows { max-width:var(--ag-visual); border-top:1px solid var(--ag-line); }
-.ag-home .ag-rows > li { display:grid; grid-template-columns:56px 220px minmax(0,1fr); gap:0 24px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--ag-line); }
-.ag-home .ag-rows__n { font:500 11px/1.6 var(--ag-mono); letter-spacing:.06em; color:var(--ag-muted); }
-.ag-home .ag-rows h3 { font-size:19px; padding-left:14px; border-left:3px solid var(--cat,var(--ag-line)); line-height:1.3; }
-.ag-home .ag-rows p { color:var(--ag-muted); font-size:16px; line-height:1.5; max-width:760px; }
-/* the A1 figure (§5): full width, square corners, SVG scales with the column */
-.ag-home .ag-fig { max-width:var(--ag-visual); margin:0; border:1px solid var(--ag-line); background:#FCFCFA; overflow:hidden; }
-.ag-home .ag-fig svg { display:block; width:100%; height:auto; }
-/* product directory (correction guide §4): accent line, wordmark, description, arrow; hairline separators on graphite, content-driven height */
-.ag-home .ag-dir { display:grid; gap:0 24px; max-width:var(--ag-visual); border-top:1px solid var(--ag-sep-dark); }
-.ag-home .ag-dir-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } .ag-home .ag-dir-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.ag-home .ag-dir__item > a { position:relative; display:grid; gap:6px; padding:18px 40px 20px 0; border-bottom:1px solid var(--ag-sep-dark); height:100%; }
-.ag-home .ag-dir__item > a::before { content:""; display:block; width:32px; height:2px; margin-bottom:6px; background:var(--cat,var(--ag-brand)); }
-.ag-home .ag-dir h3 { font-size:22px; line-height:1.2; letter-spacing:-.01em; color:#fff; } .ag-home .ag-dir-2 h3 { font-size:clamp(24px,2.2vw,30px); }
-.ag-home .ag-dir h3 sup { font-size:.4em; font-weight:500; vertical-align:top; margin-left:2px; line-height:1; }
-.ag-home .ag-dir p { color:var(--ag-muted-dark); font-size:15.5px; }
-.ag-home .ag-dir__go { position:absolute; right:0; top:22px; width:22px; height:22px; color:var(--ag-muted-dark); transition:color 150ms var(--ag-ease), transform 150ms var(--ag-ease); } .ag-home .ag-dir__go svg { width:22px; height:22px; }
-.ag-home .ag-dir__item > a:hover .ag-dir__go { color:var(--ag-brand); transform:translateX(3px); } .ag-home .ag-dir__item > a:hover h3 { color:var(--ag-brand); }
-.ag-home .ag-dir__label { font-size:14px; font-weight:500; color:var(--ag-muted-dark); margin:24px 0 8px; }
-/* testimonials (§7): clean white cards, restrained borders */
-.ag-home .ag-q { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid); max-width:var(--ag-visual); }
-.ag-home .ag-q > li { display:grid; grid-template-rows:1fr auto; gap:20px; padding:28px; border:1px solid var(--ag-line); border-radius:var(--ag-radius); background:var(--ag-panel); }
-.ag-home .ag-q blockquote { font-size:15.5px; line-height:1.55; color:var(--ag-ink); border:0; font-style:normal; }
-.ag-home .ag-q footer { display:flex; gap:12px; align-items:center; } .ag-home .ag-q footer img { width:40px; height:40px; border-radius:50%; border:1px solid var(--ag-line); background:#fff; }
-.ag-home .ag-q footer span { display:grid; font-size:13px; color:var(--ag-muted); } .ag-home .ag-q footer b { font-size:14px; color:var(--ag-ink); }
-/* video window */
-.ag-home .ag-win { max-width:var(--ag-visual); margin:0; border:1px solid var(--ag-line); border-radius:var(--ag-radius); background:var(--ag-panel); }
-.ag-home .ag-win--video { max-width:960px; padding:0; overflow:hidden; aspect-ratio:16/9; } .ag-home .ag-win--video iframe { display:block; width:100%; height:100%; border:0; }
-/* engineering journal (correction guide §6): no borders or shadows, 2:1 thumbnails, links aligned across the row */
-.ag-home .ag-journal { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid); max-width:var(--ag-visual); }
-.ag-home .ag-journal__item { display:grid; grid-template-rows:auto auto 1fr auto; gap:12px; }
-.ag-home .ag-journal__img { display:block; aspect-ratio:2/1; overflow:hidden; border-radius:var(--ag-radius); background:var(--ag-canvas-2); }
-.ag-home .ag-journal__img img { width:100%; height:100%; object-fit:cover; }
-.ag-home .ag-journal h3 { font-size:19px; line-height:1.3; } .ag-home .ag-journal p { font-size:15px; color:var(--ag-muted); } .ag-home .ag-journal .ag-link { align-self:end; }
-/* evaluation (§7): minimal high-contrast CTA on graphite */
-.ag-home .ag-evaluate__in { display:flex; flex-wrap:wrap; gap:24px 48px; align-items:center; justify-content:space-between; padding-top:clamp(48px,6vw,80px); padding-bottom:clamp(48px,6vw,80px); }
-/* reveal: everything is visible at rest; the runner only animates in */
-.ag-home .ag-rv > * { opacity:1; transform:none; }
-@media (max-width:1100px) { .ag-home .ag-two { grid-template-columns:minmax(0,1fr); } .ag-home .ag-two__fig { justify-self:start; } }
-@media (max-width:980px) { .ag-home .ag-q, .ag-home .ag-journal, .ag-home .ag-dir-3 { grid-template-columns:minmax(0,1fr); } .ag-home .ag-rows > li { grid-template-columns:40px minmax(0,1fr); } .ag-home .ag-rows p { grid-column:2; } .ag-home .ag-guide { grid-template-columns:140px minmax(0,1fr); } .ag-home .ag-guide img { width:140px; } }
-@media (max-width:767px) { .ag-home { --ag-s-section:32px; } .ag-home .ag-cap, .ag-home .ag-dir-2, .ag-home .ag-guide { grid-template-columns:minmax(0,1fr); } .ag-home .ag-fig { overflow-x:auto; } .ag-home .ag-fig svg { min-width:640px; } }
-@media (prefers-reduced-motion:reduce) { .ag-home * { animation:none !important; transition:none !important; } }
+.ag-home .ag-wrap--minor { padding-top:var(--ag-s-minor); padding-bottom:var(--ag-s-minor); }
+.ag-home.ag-neutral { background:var(--ag-canvas-2); }
+.ag-home.ag-dark { background:var(--ag-graphite); color:var(--ag-on-dark); --ag-ink:#fff; --ag-muted:var(--ag-muted-dark); --ag-line:var(--ag-line-dark); --ag-brand-text:#EFA777; }
+/* development placeholders (not public-facing): dashed frame, reserved ratio */
+.ag-home .ag-ph { display:grid; place-items:center; border:1px dashed var(--ag-line); background:rgba(0,0,0,.025); color:var(--ag-muted); font-size:14px; line-height:1.4; text-align:center; padding:16px; }
+.ag-home .ag-ph--dark { background:rgba(255,255,255,.04); }
+.ag-home .ag-ph--16x10 { aspect-ratio:16/10; } .ag-home .ag-ph--4x3 { aspect-ratio:4/3; } .ag-home .ag-ph--3x4 { aspect-ratio:3/4; width:120px; }
+.ag-home .ag-ph figcaption { max-width:420px; }
+
+/* 1 · hero */
+.ag-hero[data-hero="copper"] { --hero-bg:#09090C; --hero-bg-m:#1A1411; --hero-ink:#FFFFFF; --hero-muted:#ABB3BC; --hero-rgb:9,9,12; }
+.ag-hero[data-hero="ceramic"] { --hero-bg:#F9F9F9; --hero-bg-m:#F1EFF0; --hero-ink:#171B20; --hero-muted:#626970; --hero-rgb:249,249,249; }
+.ag-home .ag-hero-root { display:contents; }
+.ag-hero { position:relative; overflow:hidden; background:var(--hero-bg); color:var(--hero-ink); min-height:clamp(560px,78vh,860px); display:grid; align-items:center; }
+.ag-hero .ag-hero__media { position:absolute; inset:0; background:var(--hero-bg) center/cover no-repeat; }
+.ag-hero .ag-hero__v { display:block; width:100%; height:100%; object-fit:cover; object-position:70% 50%; }
+.ag-hero .ag-hero__media::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(var(--hero-rgb),.94) 0%, rgba(var(--hero-rgb),.72) 26%, rgba(var(--hero-rgb),0) 54%); }
+.ag-hero .ag-hero__wrap { position:relative; z-index:1; width:100%; padding-top:clamp(56px,9vh,112px); padding-bottom:clamp(72px,10vh,120px); }
+.ag-hero .ag-hero__text { max-width:min(44%, 600px); display:grid; gap:var(--ag-s-h); }
+.ag-hero .ag-hero__text p { color:var(--hero-muted); max-width:560px; }
+.ag-hero .ag-hero__text .ag-ctas { margin-top:4px; }
+.ag-hero[data-hero="ceramic"] .ag-hero__text p { color:#3F464D; }
+.ag-hero .ag-hero__tools { position:absolute; z-index:2; right:clamp(20px,4vw,48px); bottom:20px; display:flex; gap:10px; align-items:center; }
+.ag-hero .ag-hero__ab { display:inline-flex; border:1px solid rgba(var(--hero-rgb),0); }
+.ag-hero .ag-hero__tools button { font:500 12px/1 var(--ag-font); letter-spacing:.02em; padding:9px 12px; background:transparent; color:var(--hero-ink); border:1px solid var(--hero-muted); border-radius:var(--ag-radius-btn); cursor:pointer; opacity:.85; }
+.ag-hero .ag-hero__ab button + button { margin-left:-1px; }
+.ag-hero .ag-hero__tools button:hover { opacity:1; }
+.ag-hero .ag-hero__ab button[aria-pressed="true"] { background:var(--hero-ink); color:var(--hero-bg); border-color:var(--hero-ink); opacity:1; }
+.ag-hero .ag-hero__motion { min-width:112px; }
+@media (max-width:767px) {
+  .ag-hero { display:flex; flex-direction:column; min-height:0; }
+  .ag-hero .ag-hero__media { position:relative; inset:auto; order:2; aspect-ratio:3/4; background-color:var(--hero-bg-m); }
+  .ag-hero .ag-hero__media::after { display:none; }
+  .ag-hero .ag-hero__v { object-position:center; }
+  .ag-hero .ag-hero__wrap { padding:40px 20px 28px; }
+  .ag-hero .ag-hero__text { max-width:100%; }
+  .ag-hero .ag-hero__tools { position:static; order:3; padding:12px 20px 16px; }
+}
+/* 1b · trust strip */
+.ag-trust .ag-trust__list { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; font-size:15px; font-weight:500; color:var(--ag-muted); }
+/* 2 · problem */
+.ag-problem .ag-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid) 40px; margin-bottom:var(--ag-s-h); max-width:1000px; }
+.ag-problem .ag-stats b { display:block; font-size:clamp(40px,4.4vw,60px); line-height:1; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.ag-problem .ag-stats p { margin-top:10px; font-size:16px; line-height:1.45; color:var(--ag-muted); max-width:300px; }
+.ag-problem .ag-problem__p { color:var(--ag-ink); }
+.ag-problem .ag-cite { margin-top:12px; font-size:13px; color:var(--ag-muted); }
+/* 3 · pillars */
+.ag-pillars .ag-pillars__list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid) 32px; }
+.ag-pillars .ag-pillars__list li { display:grid; gap:12px; align-content:start; }
+.ag-pillars .ag-pillars__list img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.ag-pillars .ag-pillars__list h3 { margin-top:6px; } .ag-pillars .ag-pillars__list h3 small { display:block; font-size:14px; font-weight:500; line-height:1.4; color:var(--ag-muted); margin-top:2px; }
+.ag-pillars .ag-pillars__list p { font-size:16px; line-height:1.5; color:var(--ag-muted); } .ag-pillars .ag-pillars__list p b { color:var(--ag-ink); }
+/* 4 · IDS-AI explorer */
+.ag-ai .ag-lede { display:grid; gap:16px; margin-bottom:var(--ag-s-section); }
+.ag-ai .ag-xp { display:grid; grid-template-columns:minmax(0,34fr) minmax(0,66fr); gap:var(--ag-s-grid) 48px; align-items:start; }
+.ag-ai .ag-xp__tabs { display:grid; border-top:1px solid var(--ag-line); }
+.ag-ai .ag-xp__tabs [role="tab"] { display:flex; justify-content:space-between; align-items:center; text-align:left; width:100%; padding:14px 0; background:none; border:0; border-bottom:1px solid var(--ag-line); color:var(--ag-muted); font:500 17px/1.3 var(--ag-font); cursor:pointer; }
+.ag-ai .ag-xp__tabs [role="tab"]::after { content:"→"; opacity:0; } .ag-ai .ag-xp__tabs [role="tab"]:hover { color:var(--ag-ink); }
+.ag-ai .ag-xp__tabs [role="tab"][aria-selected="true"] { color:var(--ag-ink); font-weight:700; } .ag-ai .ag-xp__tabs [role="tab"][aria-selected="true"]::after { opacity:1; color:var(--ag-brand); }
+.ag-ai .ag-xp__panel { display:grid; gap:16px; } .ag-ai .ag-xp__panel[hidden] { display:none; } .ag-ai .ag-xp__panel p { max-width:var(--ag-text); } .ag-ai .ag-xp__panel p b { color:var(--ag-ink); }
+.ag-ai .ag-ai__more { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ag-s-grid) 48px; margin-top:var(--ag-s-section); color:var(--ag-muted); font-size:16px; line-height:1.55; } .ag-ai .ag-ai__more b { color:var(--ag-ink); }
+.ag-ai .ag-io { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 16px; margin-top:var(--ag-s-h); padding-top:var(--ag-s-h); border-top:1px solid var(--ag-line); font-size:15px; line-height:1.5; color:var(--ag-muted); }
+.ag-ai .ag-io dt { font-weight:700; color:var(--ag-ink); }
+/* 5 · 7 · two-column spotlights */
+.ag-home .ag-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--ag-s-grid) 56px; align-items:center; }
+.ag-home .ag-two > .ag-ph { align-self:center; }
+.ag-home .ag-two__text p { color:var(--ag-muted); }
+.ag-home .ag-list { display:grid; gap:12px; margin:var(--ag-s-h) 0; color:var(--ag-muted); } .ag-home .ag-list b { color:var(--ag-ink); }
+.ag-home .ag-glance { font-size:15px; line-height:1.55; } .ag-home .ag-glance b { color:var(--ag-ink); }
+/* 6 · silicon IP table */
+.ag-ip .ag-ipt { width:100%; border-collapse:collapse; border-top:1px solid var(--ag-line); max-width:1000px; }
+.ag-ip .ag-ipt th, .ag-ip .ag-ipt td { padding:16px 24px 16px 0; border-bottom:1px solid var(--ag-line); text-align:left; vertical-align:top; font-size:16px; line-height:1.5; }
+.ag-ip .ag-ipt th { width:260px; font-weight:700; white-space:nowrap; } .ag-ip .ag-ipt td { color:var(--ag-muted); }
+.ag-ip .ag-ip__close { margin-top:var(--ag-s-h); max-width:var(--ag-text); }
+/* 8 · industries */
+.ag-industries .ag-ind { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 40px; border-top:1px solid var(--ag-line); max-width:1000px; }
+.ag-industries .ag-ind li { padding:12px 0; border-bottom:1px solid var(--ag-line); font-weight:500; font-size:16px; }
+/* 9 · customers */
+.ag-customers .ag-quotes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid) 40px; }
+.ag-customers .ag-quotes li { display:grid; grid-template-rows:1fr auto; gap:20px; }
+.ag-customers blockquote { font-size:16px; line-height:1.55; border:0; font-style:normal; }
+.ag-customers footer { display:flex; gap:12px; align-items:center; } .ag-customers footer img { width:40px; height:40px; border-radius:50%; border:1px solid var(--ag-line); background:#fff; }
+.ag-customers footer span { display:grid; font-size:13px; color:var(--ag-muted); } .ag-customers footer b { font-size:14px; color:var(--ag-ink); }
+/* 10 · support */
+.ag-support .ag-sup { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid) 40px; color:var(--ag-muted); font-size:16px; line-height:1.55; } .ag-support .ag-sup b { display:block; color:var(--ag-ink); font-size:17px; }
+/* 11 · resources */
+.ag-resources .ag-posts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ag-s-grid) 32px; }
+.ag-resources .ag-posts img { width:100%; aspect-ratio:16/9; object-fit:cover; background:var(--ag-canvas-2); }
+.ag-resources .ag-posts h3 { font-size:18px; line-height:1.3; margin-top:14px; } .ag-resources .ag-posts a:hover h3 { color:var(--ag-brand-text); }
+.ag-resources .ag-guide { display:grid; grid-template-columns:120px minmax(0,1fr); gap:24px; align-items:center; margin-top:var(--ag-s-section); padding-top:var(--ag-s-h); border-top:1px solid var(--ag-line); }
+.ag-resources .ag-guide div { display:grid; gap:10px; justify-items:start; } .ag-resources .ag-guide p { color:var(--ag-muted); } .ag-resources .ag-guide p b { color:var(--ag-ink); }
+/* 12 · final */
+.ag-final .ag-final__in { display:grid; justify-items:start; } .ag-final p { color:var(--ag-muted); max-width:var(--ag-text); } .ag-final h2 { margin-bottom:12px; }
+/* responsive */
+@media (max-width:1024px) { .ag-ai .ag-xp, .ag-home .ag-two, .ag-ai .ag-ai__more { grid-template-columns:minmax(0,1fr); } .ag-home .ag-two--text-first .ag-ph { order:2; } .ag-ai .ag-xp__tabs { display:flex; flex-wrap:wrap; gap:0 20px; border-top:0; } .ag-ai .ag-xp__tabs [role="tab"] { width:auto; } .ag-ai .ag-xp__tabs [role="tab"]::after { display:none; } .ag-hero .ag-hero__text { max-width:min(56%, 600px); } }
+@media (max-width:767px) { .ag-home { --ag-s-section:32px; --ag-s-minor:28px; } .ag-problem .ag-stats, .ag-pillars .ag-pillars__list, .ag-customers .ag-quotes, .ag-support .ag-sup, .ag-resources .ag-posts { grid-template-columns:minmax(0,1fr); } .ag-industries .ag-ind { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; } .ag-ip .ag-ipt th { width:auto; white-space:normal; } .ag-ip .ag-ipt tr { display:grid; } .ag-ip .ag-ipt th { padding-bottom:4px; border-bottom:0; } .ag-trust .ag-trust__list { justify-content:flex-start; } .ag-ai .ag-io { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:480px) { .ag-industries .ag-ind { grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce) { .ag-home * { transition:none !important; } }
 </style>
 <script id="ag-home-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">(function(){"use strict";var W=window,D=document;if(W.AGHome){W.AGHome.init();return}
-var RM=!!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches),MOVE="cubic-bezier(.65,0,.35,1)",EASE="cubic-bezier(.2,.9,.2,1)";
 function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))}
-function A(el,kf,o){if(el.animate)el.animate(kf,o)}
-function rise(box){$$(":scope > *",box).forEach(function(el,i){A(el,[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:420,delay:i*70,easing:EASE,fill:"backwards"})})}
-var io;function init(){if(!io){io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);if(!RM)rise(e.target)})},{rootMargin:"0px 0px -10% 0px",threshold:.15})}
-$$(".ag-home .ag-rv").forEach(function(el){if(el.dataset.ag)return;el.dataset.ag=1;io.observe(el)})}
-var par=null;function parallax(){if(RM)return;var vis=D.querySelector(".ag-car__slides");if(!vis)return;function tick(){par=null;var r=vis.getBoundingClientRect();var y=Math.max(-1,Math.min(1,(r.top+r.height/2-W.innerHeight/2)/W.innerHeight));vis.style.setProperty("--ag-par",(y*-28).toFixed(1)+"px")}W.addEventListener("scroll",function(){if(par===null)par=requestAnimationFrame(tick)},{passive:true});tick()}
-W.AGHome={version:"draft-4",init:function(){init();parallax()}};if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",W.AGHome.init);else W.AGHome.init()})();
-/* Agnisys home carousel runtime. Vanilla, no dependencies. Reads the slides the team wrote (CAROUSEL.md), builds the progress bar (one segment per slide) from them.
-   Autoplay every data-interval ms (default 7000); pauses on hover, keyboard focus, when off-screen and when the tab is hidden;
-   ← → keys, swipe, click on a tab. prefers-reduced-motion: no autoplay, instant switch. Idempotent: safe to run twice. */
-(function () {
-  "use strict";
-  var D = document, RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
-  function build(car) {
-    if (car.dataset.agCarReady) return; car.dataset.agCarReady = "1";
-    var slides = $$(".ag-car__slide", car), ms = +car.dataset.interval || 7000, i = 0, timer = null, paused = false, visible = true;
-    if (!slides.length) return;
-    car.style.setProperty("--ag-car-ms", ms + "ms");
-    if (RM) car.classList.add("ag-car--still");
-    // the bar: one thin segment per slide; the active one fills over the interval, earlier ones stay filled (owner 12-01: no title buttons, a loader instead)
-    var bar = D.createElement("div"); bar.className = "ag-car__bar"; bar.setAttribute("role", "tablist");
-    slides.forEach(function (s, k) {
-      var label = s.dataset.tab || (s.querySelector("h2") || s).textContent.trim().slice(0, 40);
-      s.id = s.id || car.id + "-s" + k; s.setAttribute("role", "tabpanel");
-      var b = D.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", s.id); b.setAttribute("aria-label", label); b.addEventListener("click", function () { go(k, true); }); bar.appendChild(b);
-    });
-    car.appendChild(bar);
-    var tb = $$("button", bar);
-    function go(n, user) {
-      i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.classList.toggle("ag-on", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
-      tb.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.classList.toggle("ag-done", k < i); b.tabIndex = k === i ? 0 : -1; });
-      // restart the progress rule
-      var on = tb[i]; on.style.setProperty("--ag-car-ms", "0ms"); void on.offsetWidth; on.style.removeProperty("--ag-car-ms");
-      arm(user);
-    }
-    function arm() { clearTimeout(timer); if (RM || paused || !visible || slides.length < 2) return; timer = setTimeout(function () { go(i + 1); }, ms); }
-    function pause(p) { paused = p; car.classList.toggle("ag-car--paused", p); arm(); }
-    car.addEventListener("mouseenter", function () { pause(true); }); car.addEventListener("mouseleave", function () { pause(false); });
-    car.addEventListener("focusin", function () { pause(true); }); car.addEventListener("focusout", function () { pause(false); });
-    car.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.code === "ArrowRight") { go(i + 1, true); tb[i].focus(); } if (e.key === "ArrowLeft" || e.code === "ArrowLeft") { go(i - 1, true); tb[i].focus(); } });
-    var x0 = null; car.addEventListener("pointerdown", function (e) { x0 = e.clientX; }, { passive: true }); car.addEventListener("pointerup", function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1, true); });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; arm(); }); }, { threshold: .2 }).observe(car);
-    D.addEventListener("visibilitychange", function () { visible = !D.hidden && visible; arm(); });
-    go(0);
-  }
-  function init() { $$("[data-ag-carousel]").forEach(build); }
-  window.AGCarousel = { init: init };
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
-})();
-</script>
-<header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#E97029;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
-<section id="ag-hero" class="ag-home ag-hero">
+var RM=!!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches),SAVE=!!(navigator.connection&&navigator.connection.saveData);
+/* hero: one component, N media variants; only the chosen variant's media is ever requested */
+function hero(sec){if(sec.dataset.agInit)return;sec.dataset.agInit=1;var cfg=sec.querySelector(".ag-hero-root")||sec;
+var V=JSON.parse(cfg.getAttribute("data-hero-variants")||"{}"),base=cfg.getAttribute("data-hero-base")||"",def=cfg.getAttribute("data-hero-default"),L=JSON.parse(cfg.getAttribute("data-hero-labels")||"{}");
+var media=sec.querySelector(".ag-hero__media"),v=sec.querySelector("video"),btns=$$("[data-hero-pick]",sec),motion=sec.querySelector(".ag-hero__motion");
+var mq=W.matchMedia("(max-width:767px)"),webm=!!(v.canPlayType&&(v.canPlayType('video/webm; codecs="vp09.00.10.08"')||v.canPlayType('video/webm; codecs="vp9"')));
+var cur=null,userPlay=!(RM||SAVE),visible=true,broken=false;
+function dir(){return base+V[cur]+"/"}
+function file(){var m=mq.matches,big=!m&&W.screen.width*(W.devicePixelRatio||1)>=2400;return m?(webm?"mobile-portrait.webm":"mobile-portrait.mp4"):big?(webm?"desktop-1440p.webm":"desktop-1080p.mp4"):(webm?"desktop-1080p.webm":"desktop-1080p.mp4")}
+function poster(){return dir()+(mq.matches?"poster-mobile.webp":"poster-desktop.webp")}
+function stop(){try{v.pause()}catch(e){}if(v.getAttribute("src")){v.removeAttribute("src");v.load()}v.style.visibility="hidden"}
+function label(){if(!motion)return;motion.textContent=userPlay?L.pause:L.play;motion.setAttribute("aria-pressed",String(!userPlay))}
+function sync(){if(broken)return;if(userPlay&&visible&&!D.hidden){if(!v.getAttribute("src")){v.src=dir()+file()}v.style.visibility="";var p=v.play();if(p&&p.catch)p.catch(function(err){if(err&&err.name==="NotAllowedError"){userPlay=false;label();v.style.visibility="hidden"}})}else{try{v.pause()}catch(e){}}}
+function apply(k,push){if(!V[k])k=def;if(k===cur)return;cur=k;sec.setAttribute("data-hero",k);var po=poster();media.style.backgroundImage='url("'+po+'")';stop();v.poster=po;broken=false;
+btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-hero-pick")===k))});sync();
+if(push&&W.history&&W.history.replaceState){try{var u=new URL(W.location.href);u.searchParams.set("hero",k);W.history.replaceState(W.history.state,"",u.toString())}catch(e){}}}
+btns.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-hero-pick"),true);b.focus()})});
+if(motion){motion.addEventListener("click",function(){userPlay=!userPlay;label();sync()});label()}
+v.addEventListener("error",function(){broken=true;v.style.visibility="hidden"});
+if(mq.addEventListener)mq.addEventListener("change",function(){var po=poster();media.style.backgroundImage='url("'+po+'")';stop();v.poster=po;sync()});
+if("IntersectionObserver" in W){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sync()})},{threshold:.05}).observe(sec)}
+D.addEventListener("visibilitychange",sync);
+var q=null;try{q=new URL(W.location.href).searchParams.get("hero")}catch(e){}apply(V[q]?q:def,false)}
+/* six-agent explorer: WAI-ARIA tabs, arrow keys, Home/End */
+function explorer(x){if(x.dataset.agInit)return;x.dataset.agInit=1;var tabs=$$('[role="tab"]',x);
+function pick(i,focus){tabs.forEach(function(t,j){var on=j===i;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;var p=D.getElementById(t.getAttribute("aria-controls"));if(p)p.hidden=!on;if(on&&focus)t.focus()})}
+tabs.forEach(function(t,i){t.addEventListener("click",function(){pick(i,false)});t.addEventListener("keydown",function(e){var k=e.key,n=tabs.length,j=null;if(k==="ArrowDown"||k==="ArrowRight")j=(i+1)%n;else if(k==="ArrowUp"||k==="ArrowLeft")j=(i-1+n)%n;else if(k==="Home")j=0;else if(k==="End")j=n-1;if(j!==null){e.preventDefault();pick(j,true)}})})}
+function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer)}
+W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init()})();</script>
+<header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#B94710;color:#fff;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
+<section id="ag-hero" class="ag-home ag-hero" data-hero-default="copper" data-hero-base="assets/heroes/" data-hero-variants="{&quot;copper&quot;:&quot;copper-black&quot;,&quot;ceramic&quot;:&quot;white-ceramic&quot;}" data-hero-labels="{&quot;pause&quot;:&quot;Pause motion&quot;,&quot;play&quot;:&quot;Play motion&quot;}">
+<div class="ag-hero__media" aria-hidden="true"><video class="ag-hero__v" muted loop playsinline preload="none" width="1920" height="1080" tabindex="-1"></video></div>
 <div class="ag-wrap ag-hero__wrap">
-    <!-- the carousel the marketing team edits weekly: src/shared/carousel/CAROUSEL.md. Slides only; the progress bar is built from them. -->
-    <div id="ag-home-car" class="ag-car" data-ag-carousel data-interval="7000">
-      <ul class="ag-car__slides">
-<li class="ag-car__slide" data-tab="Accelerating Semiconductor Development">
-      <h2>Accelerating Semiconductor Development With SystemRDL <span>and IP-XACT Based RAL Model, UVM Testbench/Tests, and Documentation Generation</span></h2>
-      <p>Streamline SOC, ASIC, and FPGA Development by automatically generating development collaterals</p>
-      <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/products/">SEE OUR PRODUCTS</a> <a class="ag-btn ag-btn--ghost" href="https://www.agnisys.com/Agnisys/product-evaluation-request/">REQUEST AN EVALUATION</a></p>
-      <figure class="ag-car__visual"><img src="https://www.agnisys.com/wp-content/uploads/2023/09/depositphotos_225932088-stock-photo-concept-artificial-intelligence-photo-can-e1728387991348.webp" alt="" width="1120" height="420"></figure>
-    </li>
-<li class="ag-car__slide" data-tab="Tool for faster AI Chip Development">
-      <h2>Tool for faster AI Chip Development</h2>
-      <p>Accelerating Innovation in Semiconductor Design</p>
-      <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/products/ids-ai/">Learn More</a></p>
-      <figure class="ag-car__visual"><img src="https://www.agnisys.com/wp-content/uploads/2024/06/product-overview-bg.webp" alt="" width="1120" height="420"></figure>
-    </li>
-<li class="ag-car__slide" data-tab="IP Portfolio">
-      <h2>IP Portfolio</h2>
-      <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/products/ip-portfolio/">SEE OUR PRODUCTS</a></p>
-      <figure class="ag-car__visual"><img src="https://www.agnisys.com/wp-content/uploads/2026/06/ip-protfolio.png" alt="" width="1120" height="420"></figure>
-    </li>
-      </ul>
-    </div>
-  </div>
-</section>
-<section id="ag-features" class="ag-home ag-features">
-<div class="ag-wrap">
-  <div class="ag-intro ag-rv"><h2>Faster IP/SoC Design &amp; Verification</h2><h3>Automated Register Generation, SoC Assembly &amp; Packaging</h3></div>
-  <ul class="ag-cap ag-rv"><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-ver);--icon-accent:var(--ag-ver)"><circle cx="12" cy="12" r="9.5"/><path d="M8 12l3 3 5-6"/></svg><p>ISO 26262 Certified Product Suite</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-spec);--icon-accent:var(--ag-spec)"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/><circle class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" cx="16.5" cy="16.5" r="2"/></svg><p>The Best Golden Specification Solution</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-spec);--icon-accent:var(--ag-spec)"><path d="M12 3v11M8 10l4 4 4-4M3.5 15v3.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V15"/></svg><p>IP-XACT, SystemRDL, Excel, Word, CSV, JSON, YAML, XML Imports</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-hw);--icon-accent:var(--ag-hw)"><path d="M2.5 12h19M7 12V7.5M17 12V7.5M12 12v4.5"/><rect x="4.5" y="4" width="5" height="3.5" rx=".75"/><rect x="14.5" y="4" width="5" height="3.5" rx=".75"/><rect class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" x="9.5" y="16.5" width="5" height="3.5" rx=".75"/></svg><p>Bus Interface, Decoder, Bridge IP Provided For APB®, AHB®, AXI®</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-hw);--icon-accent:var(--ag-hw)"><rect x="2.5" y="9" width="5" height="6" rx="1"/><rect x="16.5" y="3" width="5" height="6" rx="1"/><rect x="16.5" y="15" width="5" height="6" rx="1"/><path d="M7.5 12h4M11.5 12V6h5M11.5 12v6h5"/></svg><p>Most Customizable and Configurable Outputs</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-hw);--icon-accent:var(--ag-hw)"><path d="M2.5 15.5H6V8.5h4v7h4v-7h4v7h3.5"/><circle class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" cx="18" cy="8.5" r="1.75"/></svg><p>RTL, UVM and C Model &amp; API Generation</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-spec);--icon-accent:var(--ag-spec)"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M7.5 8v8M12.5 8v8M17.5 8v8"/><rect class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" x="12.5" y="8" width="5" height="8"/></svg><p>Complex Structures &amp; Complex Register Types</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-ver);--icon-accent:var(--ag-ver)"><path d="M12 2.5l7.5 3v6c0 5-3.5 8.5-7.5 10-4-1.5-7.5-5-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p>Special Functional Safety Features</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-hw);--icon-accent:var(--ag-hw)"><rect x="2.5" y="8" width="17" height="8" rx="2"/><path d="M19.5 10.5h1.5a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-1.5"/><rect class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" x="4.5" y="10" width="5" height="4" rx="1"/></svg><p>Low Power Design Generation</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-hw);--icon-accent:var(--ag-hw)"><path d="M2.5 9H5V5.5h3V9h2.5M13.5 18.5H16V15h3v3.5h2.5"/><path d="M12 3v18" stroke-dasharray="2 2.5"/><circle class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" cx="12" cy="12" r="1.75"/></svg><p>Clock Domain Crossing Circuitry Generation</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-doc);--icon-accent:var(--ag-doc)"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M10 10l-2.5 2.5L10 15M14 10l2.5 2.5L14 15"/></svg><p>Advanced HTML Documentation</p></li><li class="ag-cap__row"><svg class="ag-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ag-hw);--icon-accent:var(--ag-hw)"><rect x="2.5" y="8" width="5" height="8" rx="1"/><rect x="9.5" y="8" width="5" height="8" rx="1"/><rect x="16.5" y="8" width="5" height="8" rx="1"/><path d="M7.5 12h2M14.5 12h2M5 3.5V8M19 16v4.5"/><circle class="accent" fill="var(--icon-accent, #ff571b)" stroke="none" cx="12" cy="12" r="1.25"/></svg><p>Design for Testability (DFT)</p></li></ul>
-</div>
-</section>
-<section id="ag-ebook" class="ag-home ag-ebook ag-after-same">
-<div class="ag-wrap">
-  <div class="ag-guide ag-rv">
-    <img src="https://www.agnisys.com/wp-content/uploads/2024/06/the-ic-designers-guide-to-automated-specificaiton-cvr.webp" alt="the ic designers guide to automated specificaiton cvr" width="266" height="343" loading="lazy">
-    <div><h2>The IC Designer’s Guide to Automated Specification of Design, Verification, and Validation for Better Products</h2><p>There are multiple causes for designs being wrong, but some of the most common are related to the design specifications and how they are distributed and maintained throughout the product development lifecycle. Learn how to address this issue by reading this guide.</p><a class="ag-btn ag-btn--soft" href="https://www.agnisys.com/the-ic-designers-guide-to-automate-specification-of-design-verification-and-validation/">Download The eBook</a></div>
+  <div class="ag-hero__text">
+    <h1>From Golden Specification to Silicon, Faster and Right the First Time</h1>
+    <p>Agnisys combines two decades of correct-by-construction design automation with the latest Agentic AI advancements, scalable Network-on-Chip generation, and silicon-proven interconnect IP. Your team spends less time on repetitive plumbing tasks and more time on the logic that differentiates your chip.</p>
+    <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/request-a-call-about-the-agnisys-products-and-solutions/">Request a Demo</a></p>
   </div>
 </div>
+<div class="ag-hero__tools">
+  <!-- internal review control: remove this group for public release (MIGRATION.md) -->
+  <div class="ag-hero__ab" role="group" aria-label="Hero variant (internal review)"><button type="button" data-hero-pick="copper" aria-pressed="true">Copper Black</button><button type="button" data-hero-pick="ceramic" aria-pressed="false">White Ceramic</button></div>
+  <button type="button" class="ag-hero__motion" aria-pressed="false">Pause motion</button>
+</div>
 </section>
-<section id="ag-areas" class="ag-home ag-areas ag-alt">
+<section id="ag-trust" class="ag-home ag-trust">
+<div class="ag-wrap ag-wrap--minor"><ul class="ag-trust__list"><li>Silicon-Proven</li><li>Third-Party Verified</li><li>FPGA Validated</li><li>20+ Years of Specification-Driven Automation</li></ul></div>
+</section>
+<section id="ag-problem" class="ag-home ag-problem ag-neutral">
 <div class="ag-wrap">
-  <div class="ag-intro ag-rv"><h2>How the IDesignSpec benefits various application areas</h2></div>
-  <ol class="ag-rows ag-rv"><li class="ag-cap--hw"><span class="ag-rows__n">01</span><h3>Design</h3><p>Automate RTL generation for registers, memories, CDC logic, DFT, and IP connectivity—ensuring correctness and scalability from day one.</p></li><li class="ag-cap--ver"><span class="ag-rows__n">02</span><h3>Verification</h3><p>Generate UVM RAL models, testbenches, assertions, and AI-powered tests to accelerate coverage closure and reduce verification cycles.</p></li><li class="ag-cap--mod"><span class="ag-rows__n">03</span><h3>Validation</h3><p>Enable faster system validation by generating C/C++ test cases, bare-metal software environments, and UVM-C–based validation flows from the same executable specification.</p></li><li class="ag-cap--sw"><span class="ag-rows__n">04</span><h3>Software</h3><p>Automatically generate C/C++ headers and memory maps from the same specification—eliminating manual translation and mismatches.</p></li><li class="ag-cap--doc"><span class="ag-rows__n">05</span><h3>Tech Pubs</h3><p>Produce always-up-to-date HTML, PDF, and Word documentation directly from the executable specification, with URL-based sharing via IDS-CF.</p></li></ol>
+  <h2>Most Silicon Failures Begin Long Before RTL</h2>
+  <ul class="ag-stats"><li><b>5%</b><p>Only 5% of ASIC projects achieve first-silicon success.</p></li><li><b>32%</b><p>About 32% of functional flaws trace back to incorrect or incomplete specifications,</p></li><li><b>50%</b><p>and another 50% come from specification changes.*</p></li></ul>
+  <p class="ag-problem__p">The later a defect is found, the more it costs to fix. Agnisys moves defect discovery to the specification stage, where fixes are cheapest. From there, every downstream deliverable is generated from a single golden source of truth.</p>
+  <p class="ag-cite">*Source: 2026 Wilson Research Group Functional Verification Study, Siemens EDA</p>
 </div>
 </section>
-<section id="ag-transform" class="ag-home ag-transform">
-<div class="ag-wrap ag-two ag-rv">
-  <div class="ag-intro ag-two__text"><h2>Transform IP/ FPGA / SoC Development with Agnisys IDesignSpec Suite</h2><p>Streamline your project with automatic generation of RTL, UVM Register Layer, UVM Model, UVM Testbench for IP SOC Verification, System level SoC Validation, and IP Integration. Our suite automates file generation, benefiting designers, verification engineers, embedded programmers, pre-silicon validation engineers, and post-silicon lab teams. All files, including the programmer’s manual documentation, are automatically generated, replacing manual coding and updates. Accelerate project schedules and optimize human resources with our comprehensive solution.</p><a class="ag-btn" href="https://www.agnisys.com/Agnisys/solution">LEARN MORE</a></div>
-  <figure class="ag-fig ag-two__fig"><svg viewBox="0 0 720 466" role="img" aria-labelledby="ag-a1-t ag-a1-d" class="ag-a1"><title id="ag-a1-t">Agnisys Over view</title><desc id="ag-a1-d">Register / Memory Specification: SystemRDL, IP-XACT, PSS, Word, Excel, Agnisys XML, YAML, JSON, CSV, RALF, Custom XML in; IDesignSpec GDI and IDS-Batch CLI; Generated Outputs: RTL Design Code, UVM RAL Model, C/C++ Headers, HTML, PDF, Markdown, Json, and DITA Documentation, Reg XML (IP-XACT) v2009, v2014 v2022, Tcl, Python, and Velocity Based Custom Outputs; Generated Bus interfaces: AMBA APB, AMBA AHB, AMBA AHB-Lite, AMBA AXI-Lite, AMBA AXI4 Full, AMBA AXI 5-Lite, TileLink, Avalon, Wishbone.</desc><defs><pattern id="ag-a1-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#D9DDE1" stroke-width=".5" fill="none"/></pattern></defs><rect width="720" height="466" fill="#FCFCFA"/><rect x="24" y="24" width="672" height="418" fill="url(#ag-a1-grid)" stroke="#D6D8D7" stroke-width=".6"/><text x="45" y="44" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="start">FIG. 01 / PLATFORM ARCHITECTURE</text><text x="675" y="44" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="end">IDESIGNSPEC</text><text x="45" y="68" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="start">01 / INPUT FORMATS</text><text x="675" y="68" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="end">Third-Party Data</text><rect x="45.0" y="76" width="115.0" height="26" fill="#fff" stroke="#BCC2C9"/><text x="102.5" y="93" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">SystemRDL</text><rect x="166.0" y="76" width="103.0" height="26" fill="#fff" stroke="#BCC2C9"/><text x="217.5" y="93" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">IP-XACT</text><rect x="275.0" y="76" width="79.0" height="26" fill="#fff" stroke="#BCC2C9"/><text x="314.5" y="93" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">PSS</text><rect x="360.0" y="76" width="85.0" height="26" fill="#fff" stroke="#BCC2C9"/><text x="402.5" y="93" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">Word</text><rect x="451.0" y="76" width="91.0" height="26" fill="#fff" stroke="#BCC2C9"/><text x="496.5" y="93" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">Excel</text><rect x="548.0" y="76" width="127.0" height="26" fill="#fff" stroke="#BCC2C9"/><text x="611.5" y="93" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">Agnisys XML</text><rect x="45.0" y="108" width="115.2" height="26" fill="#fff" stroke="#BCC2C9"/><text x="102.6" y="125" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">YAML</text><rect x="166.2" y="108" width="115.2" height="26" fill="#fff" stroke="#BCC2C9"/><text x="223.8" y="125" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">JSON</text><rect x="287.4" y="108" width="109.2" height="26" fill="#fff" stroke="#BCC2C9"/><text x="342.0" y="125" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">CSV</text><rect x="402.6" y="108" width="115.2" height="26" fill="#fff" stroke="#BCC2C9"/><text x="460.2" y="125" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">RALF</text><rect x="523.8" y="108" width="151.2" height="26" fill="#fff" stroke="#BCC2C9"/><text x="599.4" y="125" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#39424C" text-anchor="middle">Custom XML</text><path d="M102.6 134V146M223.8 134V146M342.0 134V146M460.2 134V146M599.4 134V146M102.6 146H599.4M360 146V158" fill="none" stroke="#969DA4" stroke-width="1"/><rect x="120" y="158" width="480" height="46" fill="#FFF2E6" stroke="#D66C2F" stroke-width="1.2"/><rect x="120" y="158" width="4" height="46" fill="#E97029"/><text x="360" y="187" style="font-family:Roboto,Arial,sans-serif;font-size:15px;font-weight:700;fill:#171B20" text-anchor="middle">Register / Memory Specification</text><path d="M360 204V218H195V232M360 218H525V232" fill="none" stroke="#969DA4" stroke-width="1"/><text x="45" y="226" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="start">02 / GENERATION</text><rect x="45" y="232" width="300" height="64" fill="#1C2633"/><text x="59" y="256" style="font-family:Roboto,Arial,sans-serif;font-size:16px;font-weight:700;fill:#fff" text-anchor="start">IDesignSpec GDI</text><text x="188" y="249" style="font-family:Roboto,Arial,sans-serif;font-size:8px;font-weight:500;fill:#B9C1CA">™</text><text x="59" y="272" style="font-family:Roboto,Arial,sans-serif;font-size:9.5px;fill:#B9C1CA" text-anchor="start">Graphical Interface &amp; Interactive Generator</text><text x="59" y="287" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;fill:#EFA777" text-anchor="start">IDS-Word, IDS-Excel, IDS-NG, IDS-CF</text><rect x="375" y="232" width="300" height="64" fill="#1C2633"/><text x="389" y="256" style="font-family:Roboto,Arial,sans-serif;font-size:16px;font-weight:700;fill:#fff" text-anchor="start">IDS-Batch CLI</text><text x="500.8" y="249" style="font-family:Roboto,Arial,sans-serif;font-size:8px;font-weight:500;fill:#B9C1CA">™</text><text x="389" y="272" style="font-family:Roboto,Arial,sans-serif;font-size:9.5px;fill:#B9C1CA" text-anchor="start">Command Line Generator</text><path d="M195 296V312H525V296M360 312V326" fill="none" stroke="#969DA4" stroke-width="1"/><text x="45" y="322" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="start">03 / GENERATED OUTPUTS</text><path d="M94.2 326H625.8M94.2 326V336M200.5 326V336M306.8 326V336M413.2 326V336M519.5 326V336M625.8 326V336" fill="none" stroke="#969DA4" stroke-width="1"/><rect x="45.0" y="336" width="98.3" height="84" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><rect x="45.0" y="336" width="98.3" height="3" fill="#557B9F"/><text x="53" y="352" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:7px;letter-spacing:.04em;fill:#39424C" text-anchor="start">HARDWARE/DESIGN</text><text x="53" y="368" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">RTL Design</text><text x="53" y="380.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Code</text><rect x="151.3" y="336" width="98.3" height="84" fill="#E9F2EA" stroke="#54836B" stroke-width=".8"/><rect x="151.3" y="336" width="98.3" height="3" fill="#54836B"/><text x="159.33333333333331" y="352" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:7px;letter-spacing:.04em;fill:#39424C" text-anchor="start">VERIFICATION</text><text x="159.33333333333331" y="368" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">UVM RAL</text><text x="159.33333333333331" y="380.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Model</text><rect x="257.7" y="336" width="98.3" height="84" fill="#F8EFDD" stroke="#B58A39" stroke-width=".8"/><rect x="257.7" y="336" width="98.3" height="3" fill="#B58A39"/><text x="265.66666666666663" y="352" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:7px;letter-spacing:.04em;fill:#39424C" text-anchor="start">SOFTWARE</text><text x="265.66666666666663" y="368" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">C/C++</text><text x="265.66666666666663" y="380.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Headers</text><rect x="364.0" y="336" width="98.3" height="84" fill="#ECEFF1" stroke="#7B8791" stroke-width=".8"/><rect x="364.0" y="336" width="98.3" height="3" fill="#7B8791"/><text x="372" y="352" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:7px;letter-spacing:.04em;fill:#39424C" text-anchor="start">DOCUMENTATION</text><text x="372" y="368" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">HTML, PDF,</text><text x="372" y="380.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Markdown, Json,</text><text x="372" y="393" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">and DITA</text><text x="372" y="405.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Documentation</text><rect x="470.3" y="336" width="98.3" height="84" fill="#FFF2E6" stroke="#E97029" stroke-width=".8"/><rect x="470.3" y="336" width="98.3" height="3" fill="#E97029"/><text x="478.3333333333333" y="352" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:7px;letter-spacing:.04em;fill:#39424C" text-anchor="start">SPECIFICATION</text><text x="478.3333333333333" y="368" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Reg XML</text><text x="478.3333333333333" y="380.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">(IP-XACT)</text><text x="478.3333333333333" y="393" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">v2009, v2014</text><text x="478.3333333333333" y="405.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">v2022</text><rect x="576.7" y="336" width="98.3" height="84" fill="#fff" stroke="#BCC2C9" stroke-width=".8"/><text x="584.6666666666666" y="368" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Tcl, Python,</text><text x="584.6666666666666" y="380.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">and Velocity</text><text x="584.6666666666666" y="393" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Based Custom</text><text x="584.6666666666666" y="405.5" style="font-family:Roboto,Arial,sans-serif;font-size:10px;font-weight:600;fill:#232A30" text-anchor="start">Outputs</text><text x="45" y="436" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="start">GENERATED BUS INTERFACES</text><rect x="45" y="440" width="49" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="69.5" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">AMBA APB</text><rect x="100" y="440" width="49" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="124.5" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">AMBA AHB</text><rect x="155" y="440" width="74" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="192" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">AMBA AHB-Lite</text><rect x="235" y="440" width="74" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="272" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">AMBA AXI-Lite</text><rect x="315" y="440" width="79" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="354.5" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">AMBA AXI4 Full</text><rect x="400" y="440" width="84" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="442" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">AMBA AXI 5-Lite</text><rect x="490" y="440" width="49" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="514.5" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">TileLink</text><rect x="545" y="440" width="39" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="564.5" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">Avalon</text><rect x="590" y="440" width="49" height="18" fill="#E7EFF8" stroke="#557B9F" stroke-width=".8"/><text x="614.5" y="452" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:8px;fill:#39424C" text-anchor="middle">Wishbone</text><text x="675" y="436" style="font-family:IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.04em;fill:#626970" text-anchor="end">AGNISYS / SPECIFICATION-DRIVEN DEVELOPMENT</text></svg></figure>
-</div>
-</section>
-<section id="ag-products" class="ag-home ag-products ag-dark">
+<section id="ag-pillars" class="ag-home ag-pillars">
 <div class="ag-wrap">
-  <div class="ag-intro ag-rv"><h2>Products that Streamline Semiconductor Development</h2><p>The Agnisys IDS suite delivers end-to-end automation for semiconductor design, verification, validation, and integration. Built around a unified GDI, generation engine, and Collaboration Framework, IDS enables teams to work from a single executable specification to generate consistent, production-ready outputs across the entire development flow.</p></div>
-  <ul class="ag-dir ag-dir-2 ag-rv"><li class="ag-dir__item" style="--cat:var(--ag-brand)"><a href="https://www.agnisys.com/products/idesignspec-gdi/"><h3>IDesignSpec GDI<sup>™</sup></h3><p>Graphical Interface and Interactive Generator</p><span class="ag-dir__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li class="ag-dir__item" style="--cat:var(--ag-brand)"><a href="https://www.agnisys.com/products/ids-batch-cli/"><h3>IDS-Batch CLI<sup>™</sup></h3><p>Command Line Generator</p><span class="ag-dir__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul>
-  <p class="ag-dir__label">Optional Application</p>
-  <ul class="ag-dir ag-dir-3 ag-rv"><li class="ag-dir__item" style="--cat:var(--ag-ver)"><a href="https://www.agnisys.com/products/ids-verify/"><h3>IDS-Verify<sup>™</sup></h3><p>Verification Tests and Environment</p><span class="ag-dir__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li class="ag-dir__item" style="--cat:var(--ag-mod)"><a href="https://www.agnisys.com/products/ids-validate/"><h3>IDS-Validate<sup>™</sup></h3><p>Validation Tests and Environment</p><span class="ag-dir__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li class="ag-dir__item" style="--cat:var(--ag-hw)"><a href="https://www.agnisys.com/products/ids-integrate/"><h3>IDS-Integrate<sup>™</sup></h3><p>Smart SoC Assembly</p><span class="ag-dir__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul>
-  <p class="ag-ctas"><a class="ag-btn ag-btn--ghost" href="https://www.agnisys.com/Agnisys/products">SEE OUR PRODUCTS</a></p>
+  <h2>One Specification-Driven Flow, from Golden Specification to Silicon</h2>
+  <p class="ag-intro__p">Agnisys covers the full path from Golden Specification™ to chip signoff. AI does the reasoning, correct-by-construction generators produce the collateral, and ready-to-integrate IP provides certainty that your designs need for the complete SoC development.</p>
+  <ul class="ag-pillars__list"><li>
+    <img src="assets/pillars/ids-ai.webp" alt="Translucent specification layers over a chip, white ceramic artwork" width="1200" height="675" loading="lazy">
+    <h3>IDS-AI™<small>Agentic AI</small></h3>
+    <p><b>Reach Sign-Off with confidence.</b> One intelligent AI layer creates, checks, and self-corrects your golden specification, then drives RTL, verification, integration, and documentation.</p>
+    <a class="ag-link" href="https://www.agnisys.com/products/ids-ai/">Learn More →</a>
+  </li><li>
+    <img src="assets/pillars/ids-noc.webp" alt="Connected router modules and copper interconnect, copper black artwork" width="1200" height="675" loading="lazy">
+    <h3>IDS-NoC™<small>Scalable Interconnect</small></h3>
+    <p><b>Ship complex SoCs faster.</b> Generate production-ready, deadlock-free NoC fabrics that scale with your core count and bandwidth needs.</p>
+    <a class="ag-link" href="#">Learn More →</a>
+  </li><li>
+    <img src="assets/pillars/silicon-ip.webp" alt="Modular IP blocks on a white ceramic board" width="1200" height="675" loading="lazy">
+    <h3>Silicon IP Portfolio<small>Silicon-Proven IP</small></h3>
+    <p><b>Integrate in days, not months.</b> Drop pre-verified bus targets, bridges, converters and crossbars into your SoC.</p>
+    <a class="ag-link" href="https://www.agnisys.com/products/ip-portfolio/">Learn More →</a>
+  </li></ul>
 </div>
 </section>
-<section id="ag-quotes" class="ag-home ag-quotes ag-alt">
+<section id="ag-ai" class="ag-home ag-ai ag-dark">
 <div class="ag-wrap">
-  <div class="ag-intro ag-rv"><h2>What Our Customers Say</h2></div>
-  <ul class="ag-q ag-rv"><li><blockquote>&quot;Integrating IDS-Integrate into our design workflow allows us to automate complex SoC assembly tasks, reducing manual errors and accelerating our development timeline. This aligns with our commitment to delivering high-performance, cost-effective solutions to our customers–particularly in the development of our ThetaEyeTM AI solution SoC through our Vision-ASIC design services model&quot;.</blockquote><footer><img src="https://www.agnisys.com/wp-content/uploads/2025/06/iCatch-Technology-60x60.webp" alt="iCatch Technology" width="40" height="40" loading="lazy"><span><b>Eugin Liu, R&amp;D Vice President</b>iCatch Technology</span></footer></li><li><blockquote>&quot;With Agnisys’ IDesignSpec, we have a powerful tool that automates our specification-driven workflow, allowing us to work more efficiently and eliminate risks associated with manual processes”.</blockquote><footer><img src="https://www.agnisys.com/wp-content/uploads/2024/12/Untitled-design-35-60x60.png" alt="Etched" width="40" height="40" loading="lazy"><span><b>Joon Kim, Director of TPM</b>Etched</span></footer></li><li><blockquote>With Agnisys as a trusted EDA partner. We look forward to reducing our overall IP and chip risks and speeding quality products to market for our eagerly awaiting customers.</blockquote><footer><img src="https://www.agnisys.com/wp-content/uploads/2024/07/Wacom-logo-e1730720650831-60x60.png" alt="Wacom" width="40" height="40" loading="lazy"><span><b>Yukio Watanabe, IC Expert at Wacom</b>Wacom</span></footer></li></ul>
+  <h2><span class="ag-h2__product">IDS-AI™ Suite</span>“Golden Specification driven Chip Signoff”™ with Agentic AI</h2>
+  <div class="ag-lede"><p>Generic AI assistants answer isolated questions. IDS-AI coordinates complete engineering tasks. It understands design intent, grounds requests in your datasheets, legacy headers and engineering notes, then runs the right AI agent to produce synchronized, signoff-quality outputs, while keeping token costs down.</p><p>Six agents, one Golden Specification: Spec Check, Extract, RTL Generator, Verification, SV Assertion, and Summary/Debug. Customized agents keep local, project-scoped memory: conventions are captured once, stored in readable files, and applied consistently on every run.</p></div>
+  <div class="ag-xp" data-ag-explorer>
+    <div class="ag-xp__tabs" role="tablist" aria-orientation="vertical"><button type="button" role="tab" id="ag-xp-t0" aria-controls="ag-xp-p0" aria-selected="true" tabindex="0">Spec Check</button><button type="button" role="tab" id="ag-xp-t1" aria-controls="ag-xp-p1" aria-selected="false" tabindex="-1">Extract</button><button type="button" role="tab" id="ag-xp-t2" aria-controls="ag-xp-p2" aria-selected="false" tabindex="-1">RTL Generator</button><button type="button" role="tab" id="ag-xp-t3" aria-controls="ag-xp-p3" aria-selected="false" tabindex="-1">Verification</button><button type="button" role="tab" id="ag-xp-t4" aria-controls="ag-xp-p4" aria-selected="false" tabindex="-1">SV Assertion</button><button type="button" role="tab" id="ag-xp-t5" aria-controls="ag-xp-p5" aria-selected="false" tabindex="-1">Summary/Debug</button></div>
+    <div class="ag-xp__panel" role="tabpanel" id="ag-xp-p0" aria-labelledby="ag-xp-t0"><figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: Spec Check Agent screen pending from the product team</figcaption></figure><p><b>Better specifications from day one.</b> The Spec Check Agent analyzes your specification for completeness, correctness and consistency, and catches conflicts before anything is generated.</p></div><div class="ag-xp__panel" role="tabpanel" id="ag-xp-p1" aria-labelledby="ag-xp-t1" hidden><figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: Extract Agent screen pending from the product team</figcaption></figure><p><b>Extract design intent.</b> It understands design intent, grounds requests in your datasheets, legacy headers and engineering notes, then runs the right AI agent to produce synchronized, signoff-quality outputs, while keeping token costs down.</p></div><div class="ag-xp__panel" role="tabpanel" id="ag-xp-p2" aria-labelledby="ag-xp-t2" hidden><figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: RTL Generator Agent screen pending from the product team</figcaption></figure><p><b>Less manual RTL work.</b> Implementation-ready RTL in Verilog, SystemVerilog and VHDL is generated directly from the Golden Specification. Natural-language instructions drive logic assembly and IP connectivity.</p></div><div class="ag-xp__panel" role="tabpanel" id="ag-xp-p3" aria-labelledby="ag-xp-t3" hidden><figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: Verification Agent screen pending from the product team</figcaption></figure><p><b>Faster verification closure.</b> UVM testbenches, tests and sequences are generated automatically to drive coverage toward 100%, along with SystemVerilog Assertions and the formal verification environment.</p></div><div class="ag-xp__panel" role="tabpanel" id="ag-xp-p4" aria-labelledby="ag-xp-t4" hidden><figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: SV Assertion Agent screen pending from the product team</figcaption></figure><p><b>SystemVerilog Assertions and the formal verification environment.</b> UVM testbenches, tests and sequences are generated automatically to drive coverage toward 100%, along with SystemVerilog Assertions and the formal verification environment.</p></div><div class="ag-xp__panel" role="tabpanel" id="ag-xp-p5" aria-labelledby="ag-xp-t5" hidden><figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: Summary/Debug Agent screen pending from the product team</figcaption></figure><p><b>Faster debug.</b> The Summary/Debug Agent summarizes simulation results and flags errors and inconsistencies.</p></div>
+  </div>
+  <div class="ag-ai__more"><p><b>Always in sync.</b> RTL, integration logic, verification environments, documentation and signoff collateral all trace back to one Golden Specification.</p><p><b>Project memory you control.</b> Customized agents note a repeated correction, write it to a readable, project-scoped file, and let your team promote it to a rule. Approved rules are enforced on every run and give a clear verdict, not just a suggestion.</p></div>
+  <dl class="ag-io"><dt>Inputs:</dt><dd>Markdown · Text · HTML · PDF · Word · Excel · IDS-CF · SystemRDL · IP-XACT · UPF · PSS</dd><dt>Outputs:</dt><dd>SoC/IP RTL · SoC Assembly · UVM Tests · SystemVerilog Assertions · Verification &amp; Validation Environments · Documentation</dd></dl>
+  <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/products/ids-ai/">See IDS-AI in Action</a></p>
 </div>
 </section>
-<section id="ag-video" class="ag-home ag-video">
+<section id="ag-noc" class="ag-home ag-noc">
+<div class="ag-wrap ag-two">
+  <figure class="ag-ph ag-ph--4x3"><figcaption>Development placeholder: IDS-NoC cinematic asset pending (02-noc-cinematic-prompt.md). Conceptual visualization, not an actual topology or simulation.</figcaption></figure>
+  <div class="ag-two__text">
+    <h2><span class="ag-h2__product">IDS-NoC™</span>Move Beyond Crossbar Limits with a Scalable Network-on-Chip</h2>
+    <p>As core counts and bandwidth demands grow, traditional crossbars run into wiring congestion, difficult timing closure, and scaling limits. IDS-NoC generates packet-switched, distributed interconnect fabrics for heterogeneous multi-core SoCs built on Arm® and RISC-V® processors.</p>
+    <ul class="ag-list"><li><b>Faster time-to-market.</b> Parameter-driven generation replaces hand-built routers, network interfaces, and fabrics.</li><li><b>Deadlock-free by design.</b> Dedicated virtual channels per AXI transaction type prevent deadlock structurally.</li><li><b>Easier timing closure.</b> Distributed router paths shorten combinational paths and reduce floorplanning congestion.</li><li><b>Unlimited scalability.</b> Deploy unlimited NoC instances and network interface units per die.</li><li><b>Open, portable RTL.</b> Plain-text, unencrypted SystemVerilog gives you full visibility and auditability.</li></ul>
+    <p class="ag-glance"><b>At a glance:</b> AMBA AXI4, AXI5, AHB4, APB, ACE, CXL · N×M mesh topology · Up to 2048-bit data bus · Up to 1024 pending transactions · Memory re-order buffer · Functional Safety options</p>
+    <p class="ag-ctas"><a class="ag-btn" href="#">Explore IDS-NoC</a></p>
+  </div>
+</div>
+</section>
+<section id="ag-ip" class="ag-home ag-ip ag-neutral">
 <div class="ag-wrap">
-  <div class="ag-intro ag-rv"><h2>Agnisys: Automating Innovation in Semiconductor Design</h2><p>Agnisys delivers cutting-edge tools that automate the most complex stages of chip development—from IP to SoC. Our intelligent design automation solutions help semiconductor teams reduce risk, cut development time, and achieve first-time-right silicon. See how Agnisys is powering smarter, faster hardware design across the globe.</p><a class="ag-btn" href="https://www.agnisys.com/products/">SEE OUR PRODUCTS</a></div>
-  <figure class="ag-win ag-win--video ag-rv"><iframe src="https://www.youtube.com/embed/IUwZoT_-gt4" title="Agnisys: Automating Innovation in Semiconductor Design" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>
+  <h2><span class="ag-h2__product">Silicon IP Portfolio</span>Ready-to-Integrate Interface IP for Every On-Chip Protocol</h2>
+  <p class="ag-intro__p">Bus infrastructure is the hidden cost of every SoC. Teams re-implement and re-verify it by hand on every project, and the resulting issues tend to surface late, close to tape-out. The Agnisys Silicon IP Portfolio removes that risk.</p>
+  <table class="ag-ipt"><tbody><tr><th scope="row">Bus Target IP</th><td>AMBA APB3/APB4, AHB3-Lite/Full, AXI4-Lite/Full, AXI5-Lite, Wishbone, Avalon, TileLink TL-UL, CXL</td></tr><tr><th scope="row">Bridges, Decoders &amp; Converters</th><td>Connect any protocol or bus width without touching your core RTL.</td></tr><tr><th scope="row">Interconnect Fabrics</th><td>Crossbar (up to 16 initiators × 8 targets) and Network-on-Chip for many-core and chiplet-class SoCs</td></tr></tbody></table>
+  <p class="ag-ip__close">Change the spec. Regenerate the IP. Everything stays consistent. Every block is configured and regenerated through IDesignSpec and delivered in encrypted or plain-text form.</p>
+  <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/products/ip-portfolio/">Browse the IP Portfolio</a></p>
 </div>
 </section>
-<section id="ag-blog" class="ag-home ag-blog ag-alt">
+<section id="ag-mcp" class="ag-home ag-mcp ag-dark">
+<div class="ag-wrap ag-two ag-two--text-first">
+  <div class="ag-two__text">
+    <h2><span class="ag-h2__product">Also Available: IDS-MCP</span>Run IDesignSpec from Your AI Agents</h2>
+    <p>IDS-MCP connects the AI agent your team already uses, such as Claude Desktop, Claude Code or Cursor, directly to the IDesignSpec tool suite. It comes as two components: ids-mcp-suite generates RTL, UVM RAL and headers, validates your SystemRDL, and handles verification and SoC integration tasks, while ids-mcp-doc is an offline knowledge engine that looks up IDS-Batch flags and answers questions from the Agnisys guides. Ask in plain language, with no command-line syntax to memorize. IDS-MCP is available now.</p>
+    <p class="ag-ctas"><a class="ag-btn" href="#">Learn About IDS-MCP</a></p>
+  </div>
+  <figure class="ag-ph ag-ph--16x10 ag-ph--dark"><figcaption>Development placeholder: recorded IDS-MCP task pending from the product team</figcaption></figure>
+</div>
+</section>
+<section id="ag-industries" class="ag-home ag-industries">
+<div class="ag-wrap ag-wrap--minor">
+  <h2>Trusted Across the Most Demanding Chip Markets</h2>
+  <ul class="ag-ind"><li>AI Accelerators</li><li>Automotive SoCs &amp; ADAS</li><li>Data Center Processors</li><li>Networking &amp; 5G</li><li>Aerospace &amp; Defense</li><li>Storage Controllers</li><li>Edge &amp; Embedded Systems</li><li>FPGA Platforms</li><li>Industrial &amp; Consumer Electronics</li></ul>
+</div>
+</section>
+<section id="ag-customers" class="ag-home ag-customers ag-neutral">
 <div class="ag-wrap">
-  <div class="ag-intro ag-rv"><h2>Recent Blog Posts and News</h2></div>
-  <!-- Engineering Journal (correction guide §6). On the site this is the live Post Grid widget (dynamic posts); these three are the posts on the page when it was parsed, styled the way the widget should be. -->
-  <ul class="ag-journal ag-rv"><li class="ag-journal__item"><a class="ag-journal__img" href="https://www.agnisys.com/blog/"><img src="https://www.agnisys.com/wp-content/uploads/2026/10/speccheck-ai_-golden-specifications-768x384.png" alt="" width="768" height="384" loading="lazy"></a><h3><a href="https://www.agnisys.com/blog/">How IDS-AI Helps Make Your Specifications Golden</a></h3><p>Our previous post covered how to make your specifications golden, including completeness, unambiguity, precision, consistency, accuracy, accessibility, and traceability. The...</p><a class="ag-link" href="https://www.agnisys.com/blog/">Read More</a></li><li class="ag-journal__item"><a class="ag-journal__img" href="https://www.agnisys.com/blog/"><img src="https://www.agnisys.com/wp-content/uploads/2026/10/adobeexpressphotos_ed29084216284a0cba327ab7770f90c7_copyedited-768x432.png" alt="" width="768" height="384" loading="lazy"></a><h3><a href="https://www.agnisys.com/blog/">How to Make Your Specifications Golden</a></h3><p>When we started providing specification automation solutions, we focused on supporting as wide a range of formats as possible. Now...</p><a class="ag-link" href="https://www.agnisys.com/blog/">Read More</a></li><li class="ag-journal__item"><a class="ag-journal__img" href="https://www.agnisys.com/blog/"><img src="https://www.agnisys.com/wp-content/uploads/2026/10/from-specification-to-silicon-1-768x402.png" alt="" width="768" height="384" loading="lazy"></a><h3><a href="https://www.agnisys.com/blog/">Mastering Semiconductor Chip Design: Tools, Techniques, and Best Practices</a></h3><p>As I often point out in my blog posts, modern chip development is one of the most complex tasks undertaken...</p><a class="ag-link" href="https://www.agnisys.com/blog/">Read More</a></li></ul>
-  <p class="ag-ctas"><a class="ag-btn ag-btn--ghost" href="https://www.agnisys.com/Agnisys/blog/">VIEW MORE POSTS</a> <a class="ag-btn ag-btn--ghost" href="https://www.agnisys.com/Agnisys/news/">VIEW MORE NEWS</a></p>
+  <h2>Engineers Who Ship with Agnisys</h2>
+  <ul class="ag-quotes"><li><blockquote>&quot;Integrating IDS-Integrate into our design workflow allows us to automate complex SoC assembly tasks, reducing manual errors and accelerating our development timeline. This aligns with our commitment to delivering high-performance, cost-effective solutions to our customers–particularly in the development of our ThetaEyeTM AI solution SoC through our Vision-ASIC design services model&quot;.</blockquote><footer><img src="https://www.agnisys.com/wp-content/uploads/2025/06/iCatch-Technology-60x60.webp" alt="iCatch Technology" width="40" height="40" loading="lazy"><span><b>Eugin Liu, R&amp;D Vice President</b>iCatch Technology</span></footer></li><li><blockquote>&quot;With Agnisys’ IDesignSpec, we have a powerful tool that automates our specification-driven workflow, allowing us to work more efficiently and eliminate risks associated with manual processes”.</blockquote><footer><img src="https://www.agnisys.com/wp-content/uploads/2024/12/Untitled-design-35-60x60.png" alt="Etched" width="40" height="40" loading="lazy"><span><b>Joon Kim, Director of TPM</b>Etched</span></footer></li><li><blockquote>With Agnisys as a trusted EDA partner. We look forward to reducing our overall IP and chip risks and speeding quality products to market for our eagerly awaiting customers.</blockquote><footer><img src="https://www.agnisys.com/wp-content/uploads/2024/07/Wacom-logo-e1730720650831-60x60.png" alt="Wacom" width="40" height="40" loading="lazy"><span><b>Yukio Watanabe, IC Expert at Wacom</b>Wacom</span></footer></li></ul>
 </div>
 </section>
-<section id="ag-evaluate" class="ag-home ag-evaluate ag-dark">
-<div class="ag-wrap ag-evaluate__in ag-rv"><h2>Request a Product Evaluation</h2><a class="ag-btn" href="https://www.agnisys.com/Agnisys/product-evaluation-request/">REQUEST AN EVALUATION</a></div>
+<section id="ag-support" class="ag-home ag-support">
+<div class="ag-wrap ag-wrap--minor">
+  <h2>Expert Support, Around the Clock</h2>
+  <p class="ag-intro__p">Get answers straight from the engineers who build the tools.</p>
+  <div class="ag-sup"><p><b>24x7x365 support.</b> Help is available round the clock, every day of the year.</p><p><b>All time zones.</b> Wherever your team works, you don’t wait for our business hours.</p><p><b>Direct access to the developers.</b> Talk to the people who build the tools and get answers from the source.</p></div>
+</div>
+</section>
+<section id="ag-resources" class="ag-home ag-resources ag-neutral">
+<div class="ag-wrap">
+  <h2>Insights from the Agnisys Team</h2>
+  <!-- Live feed: the three latest posts on agnisys.com when this draft was built. On the site this is the WordPress query. -->
+  <ul class="ag-posts"><li><a href="https://www.agnisys.com/blog/"><img src="https://www.agnisys.com/wp-content/uploads/2026/10/speccheck-ai_-golden-specifications-768x384.png" alt="" width="768" height="432" loading="lazy"><h3>How IDS-AI Helps Make Your Specifications Golden</h3></a></li><li><a href="https://www.agnisys.com/blog/"><img src="https://www.agnisys.com/wp-content/uploads/2026/10/adobeexpressphotos_ed29084216284a0cba327ab7770f90c7_copyedited-768x432.png" alt="" width="768" height="432" loading="lazy"><h3>How to Make Your Specifications Golden</h3></a></li><li><a href="https://www.agnisys.com/blog/"><img src="https://www.agnisys.com/wp-content/uploads/2026/10/from-specification-to-silicon-1-768x402.png" alt="" width="768" height="432" loading="lazy"><h3>Mastering Semiconductor Chip Design: Tools, Techniques, and Best Practices</h3></a></li></ul>
+  <div class="ag-guide">
+    <figure class="ag-ph ag-ph--3x4"><figcaption>Development placeholder: guide cover and download link pending</figcaption></figure>
+    <div><p><b>Featured guide:</b> The IC Designer’s Guide to AI-Powered Design &amp; Verification.</p><a class="ag-link" href="#">Download the Guide</a></div>
+  </div>
+</div>
+</section>
+<section id="ag-final" class="ag-home ag-final ag-dark">
+<div class="ag-wrap ag-final__in">
+  <h2>Ready for First-Silicon Success?</h2>
+  <p>See how Agnisys takes your team from golden specification to signoff with agentic AI, scalable NoC, and silicon-proven IP.</p>
+  <p class="ag-ctas"><a class="ag-btn" href="https://www.agnisys.com/request-a-call-about-the-agnisys-products-and-solutions/">Request a Demo</a> <a class="ag-btn ag-btn--outline" href="https://www.agnisys.com/contact/">Talk to an Expert</a></p>
+</div>
 </section>
 <footer style="background:#181C21;border-top:1px solid #414850;padding:64px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px"><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#ABB3BC;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#414850;margin-right:18px"></i></div><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#ABB3BC;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#414850;margin-right:18px"></i></div><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#ABB3BC;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#414850;margin-right:18px"></i></div><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#ABB3BC;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#414850;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#414850;margin-right:18px"></i></div></footer>
 <div style="background:#181C21;height:52px;border-top:1px solid #414850"></div>
