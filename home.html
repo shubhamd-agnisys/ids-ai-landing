@@ -164,10 +164,20 @@ if("IntersectionObserver" in W){new IntersectionObserver(function(es){es.forEach
 D.addEventListener("visibilitychange",sync);
 var q=null;try{q=new URL(W.location.href).searchParams.get("hero")}catch(e){}apply(V[q]?q:def,false)}
 /* six-agent explorer: WAI-ARIA tabs, arrow keys, Home/End */
+/* problem statistics: count up once when the list enters view (static final values without JS or with reduced motion) */
+function countUp(list){if(list.dataset.agInit||RM||!("IntersectionObserver" in W))return;list.dataset.agInit=1;var els=$$("[data-n]",list);
+function run(){var t0=null;function frame(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-k,3);els.forEach(function(el){el.textContent=Math.round(parseFloat(el.getAttribute("data-n"))*e)+(el.getAttribute("data-suffix")||"")});if(k<1)requestAnimationFrame(frame)}els.forEach(function(el){el.textContent="0"+(el.getAttribute("data-suffix")||"")});requestAnimationFrame(frame)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.disconnect();run()})},{threshold:.4});io.observe(list)}
+/* six-agent explorer: WAI-ARIA tabs, arrow keys, Home/End; auto-advances at the end of each illustration loop until a viewer picks a tab */
 function explorer(x){if(x.dataset.agInit)return;x.dataset.agInit=1;var tabs=$$('[role="tab"]',x);
-var img=x.querySelector("[data-ag-visual]");function pick(i,focus){tabs.forEach(function(t,j){var on=j===i;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;var p=D.getElementById(t.getAttribute("aria-controls"));if(p)p.hidden=!on;if(on&&img&&t.getAttribute("data-src")&&img.getAttribute("src")!==t.getAttribute("data-src")){img.setAttribute("src",t.getAttribute("data-src"));img.setAttribute("alt",t.getAttribute("data-alt")||"")}if(on&&focus)t.focus()})}
-tabs.forEach(function(t,i){t.addEventListener("click",function(){pick(i,false)});t.addEventListener("keydown",function(e){var k=e.key,n=tabs.length,j=null;if(k==="ArrowDown"||k==="ArrowRight")j=(i+1)%n;else if(k==="ArrowUp"||k==="ArrowLeft")j=(i-1+n)%n;else if(k==="Home")j=0;else if(k==="End")j=n-1;if(j!==null){e.preventDefault();pick(j,true)}})})}
-function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer)}
+var every=parseInt(x.getAttribute("data-interval"),10)||0,cur=0,timer=null,manual=false,visible=true;
+function stopAuto(){if(timer){clearTimeout(timer);timer=null}}
+function schedule(){stopAuto();if(!every||RM||manual||!visible||D.hidden)return;timer=setTimeout(function(){pick((cur+1)%tabs.length,false);schedule()},every)}
+var img=x.querySelector("[data-ag-visual]");function pick(i,focus){cur=i;tabs.forEach(function(t,j){var on=j===i;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;var p=D.getElementById(t.getAttribute("aria-controls"));if(p)p.hidden=!on;if(on&&img&&t.getAttribute("data-src")&&img.getAttribute("src")!==t.getAttribute("data-src")){img.setAttribute("src",t.getAttribute("data-src"));img.setAttribute("alt",t.getAttribute("data-alt")||"")}if(on&&focus)t.focus()})}
+tabs.forEach(function(t,i){t.addEventListener("click",function(){manual=true;stopAuto();pick(i,false)});t.addEventListener("keydown",function(e){var k=e.key,n=tabs.length,j=null;if(k==="ArrowDown"||k==="ArrowRight")j=(i+1)%n;else if(k==="ArrowUp"||k==="ArrowLeft")j=(i-1+n)%n;else if(k==="Home")j=0;else if(k==="End")j=n-1;if(j!==null){e.preventDefault();manual=true;stopAuto();pick(j,true)}})});
+if("IntersectionObserver" in W){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible)schedule();else stopAuto()})},{threshold:.3}).observe(x)}else schedule();
+D.addEventListener("visibilitychange",function(){if(D.hidden)stopAuto();else schedule()})}
+function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer);$$("[data-ag-count]").forEach(countUp)}
 W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init()})();</script>
 <header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#B94710;color:#fff;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
 <section id="ag-hero" class="ag-home ag-hero" data-hero-default="ceramic" data-hero-base="assets/heroes/" data-hero-variants="{&quot;copper&quot;:&quot;copper-black&quot;,&quot;ceramic&quot;:&quot;white-ceramic&quot;}" data-hero-labels="{&quot;pause&quot;:&quot;Pause motion&quot;,&quot;play&quot;:&quot;Play motion&quot;}">
@@ -191,7 +201,7 @@ W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener
 <section id="ag-problem" class="ag-home ag-problem ag-neutral">
 <div class="ag-wrap">
   <h2>Most Silicon Failures Begin Long Before RTL</h2>
-  <ul class="ag-stats"><li><b>5%</b><p>Only 5% of ASIC projects achieve first-silicon success.</p></li><li><b>32%</b><p>About 32% of functional flaws trace back to incorrect or incomplete specifications,</p></li><li><b>50%</b><p>and another 50% come from specification changes.*</p></li></ul>
+  <ul class="ag-stats" data-ag-count><li><b data-n="5" data-suffix="%">5%</b><p>Only 5% of ASIC projects achieve first-silicon success.</p></li><li><b data-n="32" data-suffix="%">32%</b><p>About 32% of functional flaws trace back to incorrect or incomplete specifications,</p></li><li><b data-n="50" data-suffix="%">50%</b><p>and another 50% come from specification changes.*</p></li></ul>
   <p class="ag-problem__p">The later a defect is found, the more it costs to fix. Agnisys moves defect discovery to the specification stage, where fixes are cheapest. From there, every downstream deliverable is generated from a single golden source of truth.</p>
   <p class="ag-cite">*Source: 2026 Wilson Research Group Functional Verification Study, Siemens EDA</p>
 </div>
@@ -222,7 +232,7 @@ W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener
 <div class="ag-wrap">
   <h2><span class="ag-h2__product">IDS-AI™ Suite</span>“Golden Specification driven Chip Signoff”™ with Agentic AI</h2>
   <div class="ag-lede"><p>Generic AI assistants answer isolated questions. IDS-AI coordinates complete engineering tasks. It understands design intent, grounds requests in your datasheets, legacy headers and engineering notes, then runs the right AI agent to produce synchronized, signoff-quality outputs, while keeping token costs down.</p><p>Six agents, one Golden Specification: Spec Check, Extract, RTL Generator, Verification, SV Assertion, and Summary/Debug. Customized agents keep local, project-scoped memory: conventions are captured once, stored in readable files, and applied consistently on every run.</p></div>
-  <div class="ag-xp" data-ag-explorer>
+  <div class="ag-xp" data-ag-explorer data-interval="12000">
     <!-- the six agent visuals (assets/agents/, the team's kit): only the active agent's illustration is mounted -->
     <figure class="ag-xp__visual"><img data-ag-visual src="assets/agents/spec-check.svg" alt="Behavior, architecture and register pages are scanned; two related regions reveal a specification conflict." width="640" height="400"></figure>
     <div class="ag-xp__side">
