@@ -142,6 +142,10 @@
 @media (max-width:1024px) { .ag-ai .ag-xp, .ag-home .ag-two, .ag-ai .ag-ai__more { grid-template-columns:minmax(0,1fr); } .ag-home .ag-two--text-first .ag-ph { order:2; } .ag-ai .ag-xp__tabs { display:flex; flex-wrap:wrap; gap:0 20px; border-top:0; } .ag-ai .ag-xp__tabs [role="tab"] { width:auto; } .ag-ai .ag-xp__tabs [role="tab"]::after { display:none; } .ag-hero .ag-hero__text { max-width:min(56%, 600px); } }
 @media (max-width:767px) { .ag-home { --ag-s-section:32px; --ag-s-minor:28px; } .ag-problem .ag-stats, .ag-pillars .ag-pillars__list, .ag-customers .ag-quotes, .ag-support .ag-sup, .ag-resources .ag-posts { grid-template-columns:minmax(0,1fr); } .ag-industries .ag-ind { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; } .ag-ip .ag-ipt th { width:auto; white-space:normal; } .ag-ip .ag-ipt tr { display:grid; } .ag-ip .ag-ipt th { padding-bottom:4px; border-bottom:0; } .ag-trust .ag-trust__list { justify-content:flex-start; } .ag-ai .ag-io { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:480px) { .ag-industries .ag-ind { grid-template-columns:minmax(0,1fr); } }
+.ag-home .ag-in { opacity:0; transform:translateY(12px); }
+.ag-home .ag-in--on { opacity:1; transform:none; transition:opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+.ag-home .ag-in + .ag-in--on { transition-delay:.14s; }
+.ag-no-motion .ag-home .ag-in { transition:none; }
 @media (prefers-reduced-motion:reduce) { .ag-home * { transition:none !important; } }
 </style>
 <script id="ag-home-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">(function(){"use strict";var W=window,D=document;if(W.AGHome){W.AGHome.init();return}
@@ -157,7 +161,7 @@ function dir(){return base+V[cur]+"/"}
 function file(){var m=mq.matches,big=!m&&W.screen.width*(W.devicePixelRatio||1)>=2400;return m?(webm?"mobile-portrait.webm":"mobile-portrait.mp4"):big?(webm?"desktop-1440p.webm":"desktop-1080p.mp4"):(webm?"desktop-1080p.webm":"desktop-1080p.mp4")}
 function poster(){return dir()+(mq.matches?"poster-mobile.webp":"poster-desktop.webp")}
 function stop(){try{v.pause()}catch(e){}if(v.getAttribute("src")){v.removeAttribute("src");v.load()}v.style.visibility="hidden"}
-function label(){if(!motion)return;motion.textContent=userPlay?L.pause:L.play;motion.setAttribute("aria-pressed",String(!userPlay))}
+function label(){D.documentElement.classList.toggle("ag-no-motion",!userPlay);if(!motion)return;motion.textContent=userPlay?L.pause:L.play;motion.setAttribute("aria-pressed",String(!userPlay))}
 function sync(){if(broken)return;if(userPlay&&visible&&!D.hidden){if(!v.getAttribute("src")){v.src=dir()+file()}v.style.visibility="";var p=v.play();if(p&&p.catch)p.catch(function(err){if(err&&err.name==="NotAllowedError"){userPlay=false;label();v.style.visibility="hidden"}})}else{try{v.pause()}catch(e){}}}
 function apply(k,push){if(!V[k])k=def;if(k===cur)return;cur=k;sec.setAttribute("data-hero",k);var po=poster();media.style.backgroundImage='url("'+po+'")';stop();v.poster=po;broken=false;
 btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-hero-pick")===k))});sync();
@@ -184,7 +188,13 @@ var img=x.querySelector("[data-ag-visual]");function pick(i,focus){cur=i;tabs.fo
 tabs.forEach(function(t,i){t.addEventListener("click",function(){pick(i,false);schedule()});t.addEventListener("keydown",function(e){var k=e.key,n=tabs.length,j=null;if(k==="ArrowDown"||k==="ArrowRight")j=(i+1)%n;else if(k==="ArrowUp"||k==="ArrowLeft")j=(i-1+n)%n;else if(k==="Home")j=0;else if(k==="End")j=n-1;if(j!==null){e.preventDefault();pick(j,true);schedule()}})});
 if("IntersectionObserver" in W){new IntersectionObserver(function(es){es.forEach(function(e){var was=visible;visible=e.isIntersecting;if(visible){if(!was||!timer){pick(cur,false)}schedule()}else stopAuto()})},{threshold:.3}).observe(x)}else schedule();
 D.addEventListener("visibilitychange",function(){if(D.hidden)stopAuto();else schedule()})}
-function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer);$$("[data-ag-count]").forEach(countUp)}
+/* section welcome: the H2 and its lede settle in once when they enter view (12 moments on the page, nothing else moves) */
+function reveal(){if(RM||!("IntersectionObserver" in W)||D.documentElement.dataset.agReveal)return;D.documentElement.dataset.agReveal=1;
+var els=[];$$(".ag-home h2").forEach(function(h){if(h.closest(".ag-hero"))return;els.push(h);var n=h.nextElementSibling;if(n&&/(^|\s)(ag-intro__p|ag-problem__p|ag-lede)(\s|$)/.test(n.className))els.push(n)});
+els.forEach(function(el){el.classList.add("ag-in")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add("ag-in--on")})},{threshold:.2,rootMargin:"0px 0px -8% 0px"});
+els.forEach(function(el){io.observe(el)})}
+function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer);$$("[data-ag-count]").forEach(countUp);reveal()}
 W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init()})();</script>
 <header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#B94710;color:#fff;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
 <section id="ag-hero" class="ag-home ag-hero" data-hero-default="ceramic" data-hero-base="assets/heroes/" data-hero-variants="{&quot;copper&quot;:&quot;copper-black&quot;,&quot;ceramic&quot;:&quot;white-ceramic&quot;}" data-hero-labels="{&quot;pause&quot;:&quot;Pause motion&quot;,&quot;play&quot;:&quot;Play motion&quot;}">
