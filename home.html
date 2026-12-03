@@ -111,6 +111,7 @@
 /* 5 · 7 · two-column spotlights */
 .ag-home .ag-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--ag-s-grid) 56px; align-items:center; }
 .ag-home .ag-two > .ag-ph { align-self:center; }
+.ag-home .ag-two > .ag-two__img { display:block; width:100%; height:auto; aspect-ratio:4/3; align-self:center; }
 .ag-home .ag-two__text p { color:var(--ag-muted); }
 .ag-home .ag-list { display:grid; gap:12px; margin:var(--ag-s-h) 0; color:var(--ag-muted); } .ag-home .ag-list b { color:var(--ag-ink); }
 .ag-home .ag-glance { font-size:15px; line-height:1.55; } .ag-home .ag-glance b { color:var(--ag-ink); }
@@ -196,7 +197,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 els.forEach(function(el){io.observe(el)})}
 function init(){$$(".ag-hero").forEach(hero);$$("[data-ag-explorer]").forEach(explorer);$$("[data-ag-count]").forEach(countUp);reveal()}
 W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init()})();</script>
-<header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#B94710;color:#fff;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
+<header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #CBD0D3;overflow:hidden"><div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);gap:40px;height:68px"><b style="font:700 22px/1 Roboto,Arial,sans-serif;color:#E97029;letter-spacing:.02em">AGNISYS</b><span style="flex:1;display:flex;gap:28px;justify-content:flex-end;font:500 14px/1 Roboto,Arial,sans-serif;color:#171B20"><span>PRODUCTS</span><span>SOLUTIONS</span><span>ABOUT</span><span>RESOURCES</span><span>BLOG</span><span>CONTACT</span></span><span style="display:flex;gap:8px"><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid #CBD0D3;background:#fff;color:#171B20;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">LOGIN</span><span style="display:inline-block;padding:11px 16px;border-radius:4px;border:1px solid transparent;background:#B94710;color:#fff;font:700 12px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase">GET STARTED</span></span></div></header>
 <section id="ag-hero" class="ag-home ag-hero" data-hero-default="ceramic" data-hero-base="assets/heroes/" data-hero-variants="{&quot;copper&quot;:&quot;copper-black&quot;,&quot;ceramic&quot;:&quot;white-ceramic&quot;}" data-hero-labels="{&quot;pause&quot;:&quot;Pause motion&quot;,&quot;play&quot;:&quot;Play motion&quot;}">
 <div class="ag-hero__media" aria-hidden="true"><video class="ag-hero__v" muted loop playsinline preload="none" width="1920" height="1080" tabindex="-1"></video></div>
 <div class="ag-wrap ag-hero__wrap">
@@ -264,7 +265,7 @@ W.AGHome={version:"v6",init:init};if(D.readyState==="loading")D.addEventListener
 </section>
 <section id="ag-noc" class="ag-home ag-noc">
 <div class="ag-wrap ag-two">
-  <figure class="ag-ph ag-ph--4x3"><figcaption>Development placeholder: IDS-NoC cinematic asset pending (02-noc-cinematic-prompt.md). Conceptual visualization, not an actual topology or simulation.</figcaption></figure>
+  <img class="ag-two__img" src="assets/noc/floorplan-light.svg" alt="Illustrative 4 by 4 bidirectional mesh connecting CPU, accelerator, memory and custom IP through network interfaces. Three conceptual packet streams." width="800" height="600" loading="lazy" decoding="async">
   <div class="ag-two__text">
     <h2><span class="ag-h2__product">IDS-NoC™</span>Move Beyond Crossbar Limits with a Scalable Network-on-Chip</h2>
     <p>As core counts and bandwidth demands grow, traditional crossbars run into wiring congestion, difficult timing closure, and scaling limits. IDS-NoC generates packet-switched, distributed interconnect fabrics for heterogeneous multi-core SoCs built on Arm® and RISC-V® processors.</p>
