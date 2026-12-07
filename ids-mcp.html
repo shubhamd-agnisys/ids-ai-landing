@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDS-MCP™ — Ask your AI Agents. Run the IDS tool suite. | Agnisys</title></head>
+<body style="margin:0;background:#FCFCFA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="mcp-css">
+/* IDS-MCP page — runtime CSS. Scoped under .mcp-page; every class starts with mcp-.
+   Tokens, type roles, buttons and wrap are the home v6 (.ag-home) values, renamed: the live site's Roboto, 17/1.6 body,
+   the same h1/h2/h3 scale, the same primary / outline buttons (#B94710, 4 px) and editorial link. Section grounds alternate
+   canvas (#FCFCFA) and alternate canvas (#F5F5F2). No global rules, no resets outside the scope. */
+.mcp-page {
+  --mcp-canvas: #FCFCFA; --mcp-canvas-2: #F5F5F2; --mcp-graphite: #181C21; --mcp-brand: #E97029; --mcp-ink: #171B20; --mcp-muted: #626970;
+  --mcp-line: #CBD0D3; --mcp-sep: #DFE1E2; --mcp-cta: #B94710; --mcp-cta-hover: #A83908; --mcp-brand-text: #985B34; --mcp-copper: #B94710;
+  --mcp-radius-btn: 4px; --mcp-font: "Roboto", Arial, sans-serif; --mcp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mcp-ease: cubic-bezier(.2, .9, .2, 1);
+  --mcp-max: 1320px; --mcp-text: 560px;
+  --mcp-s-section: clamp(40px, 5vw, 64px); --mcp-s-minor: clamp(32px, 3vw, 40px); --mcp-s-h: clamp(20px, 2vw, 24px);
+  position: relative; background: var(--mcp-canvas); color: var(--mcp-ink); font: 400 17px/1.6 var(--mcp-font); -webkit-font-smoothing: antialiased;
+}
+.mcp-page.mcp-neutral { background: var(--mcp-canvas-2); }
+/* ---------- scoped reset (theme leak guard, same shape as the home v6 runtime) ---------- */
+.mcp-page, .mcp-page * { box-sizing: border-box; font-family: var(--mcp-font); }
+.mcp-page h1, .mcp-page h2, .mcp-page h3, .mcp-page p, .mcp-page ul, .mcp-page ol, .mcp-page dl, .mcp-page dd, .mcp-page dt, .mcp-page figure, .mcp-page blockquote { margin: 0; padding: 0; color: inherit; }
+.mcp-page ul, .mcp-page ol { list-style: none; }
+.mcp-page li { line-height: inherit !important; }
+.mcp-page p { font-size: inherit; line-height: inherit; font-weight: inherit; }
+.mcp-page a, .mcp-page a:hover, .mcp-page a:focus { color: inherit; text-decoration: none; font-weight: inherit; transition: none; }
+.mcp-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 0; }
+.mcp-page :focus-visible { outline: 2px solid var(--mcp-brand); outline-offset: 3px; }
+.mcp-page img, .mcp-page svg { max-width: 100%; height: auto; display: block; }
+.mcp-page hr { border: 0; border-top: 1px solid var(--mcp-sep); margin: 0; }
+/* ---------- type roles (the live site's, via home v6) ---------- */
+.mcp-page h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -.012em; text-wrap: balance; }
+.mcp-page h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.012em; max-width: 900px; text-wrap: balance; margin-bottom: var(--mcp-s-h); }
+.mcp-page h3 { font-size: 20px; line-height: 1.25; font-weight: 700; }
+/* ---------- buttons + links (home v6 .ag-btn / .ag-link) ---------- */
+.mcp-page .mcp-btn, .mcp-page a.mcp-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--mcp-cta); color: #fff; font: 700 13px/1 var(--mcp-font); letter-spacing: .04em; text-transform: uppercase; padding: 14px 20px; border: 1px solid transparent; border-radius: var(--mcp-radius-btn); text-decoration: none; transition: background 150ms var(--mcp-ease), border-color 150ms var(--mcp-ease); }
+.mcp-page .mcp-btn:hover { background: var(--mcp-cta-hover); color: #fff; }
+.mcp-page .mcp-btn--outline, .mcp-page a.mcp-btn--outline { background: transparent; color: inherit; border-color: var(--mcp-muted); }
+.mcp-page .mcp-btn--outline:hover { background: transparent; color: inherit; border-color: currentColor; }
+.mcp-page .mcp-ctas { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: var(--mcp-s-h); }
+.mcp-page .mcp-ctas--center { justify-content: center; margin-top: var(--mcp-s-minor); }
+.mcp-page .mcp-link, .mcp-page a.mcp-link { font-weight: 700; color: var(--mcp-brand-text); }
+.mcp-page a.mcp-link:hover { color: var(--mcp-cta); }
+/* ---------- wrap + the 50:50 editorial split ---------- */
+.mcp-page .mcp-wrap { position: relative; max-width: var(--mcp-max); margin: 0 auto; padding: var(--mcp-s-section) clamp(20px, 4vw, 48px); }
+.mcp-page .mcp-wrap--minor { padding-top: var(--mcp-s-minor); padding-bottom: var(--mcp-s-minor); }
+.mcp-page .mcp-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.mcp-page .mcp-split__text { max-width: var(--mcp-text); }
+.mcp-page .mcp-split__text > p { color: var(--mcp-muted); }
+.mcp-page .mcp-split__visual { min-width: 0; }
+.mcp-page .mcp-split--rev .mcp-split__visual { order: -1; }
+.mcp-page .mcp-split--rev .mcp-split__text { justify-self: end; }
+/* development notes: preview only; the release build removes every .mcp-dev */
+.mcp-page .mcp-dev { margin-top: 16px; max-width: 560px; font: 400 13px/1.45 var(--mcp-font); color: #7A4B1F; background: #FFF2E6; border: 1px dashed var(--mcp-brand); border-radius: 4px; padding: 8px 12px; }
+/* ---------- 1 hero: continuous cinematic composition ---------- */
+.mcp-page .mcp-hero { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(560px, 78vh, 820px); display: flex; align-items: center; }
+.mcp-page .mcp-hero__art { position: absolute; inset: 0; z-index: 0; }
+.mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; }
+/* text protection (DESIGN.md §1: ivory background or subtle mask on the left): the artwork's own left side is ivory, the
+   mask only quietens the ribbon tails under the headline; wider on narrow desktops where the copy column is 48 % */
+.mcp-page .mcp-hero__art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--mcp-canvas) 0, var(--mcp-canvas) 18%, rgba(252, 252, 250, 0) 44%); }
+.mcp-page .mcp-hero__inner { position: relative; z-index: 1; width: 100%; }
+.mcp-page .mcp-hero__copy { max-width: min(42%, 560px); }
+.mcp-page .mcp-hero__product { font-size: 17px; font-weight: 500; margin-bottom: 12px; }
+.mcp-page .mcp-hero h1 { margin-bottom: var(--mcp-s-h); }
+.mcp-page .mcp-hero__lead { font-size: 18px; color: var(--mcp-muted); margin-bottom: 12px; }
+.mcp-page .mcp-hero__note { font-size: 15px; font-weight: 700; }
+.mcp-page .mcp-hero__motion { position: absolute; right: clamp(20px, 4vw, 48px); bottom: 20px; z-index: 2; font: 500 12px/1 var(--mcp-font); letter-spacing: .02em; color: var(--mcp-muted); background: rgba(252, 252, 250, .88); border: 1px solid var(--mcp-line); border-radius: var(--mcp-radius-btn); padding: 9px 12px; }
+.mcp-page .mcp-hero__motion:hover { color: var(--mcp-ink); border-color: var(--mcp-ink); }
+@media (max-width: 1080px) {
+  .mcp-page .mcp-hero__copy { max-width: min(48%, 560px); }
+  .mcp-page .mcp-hero__art::after { background: linear-gradient(90deg, var(--mcp-canvas) 0, var(--mcp-canvas) 34%, rgba(252, 252, 250, 0) 58%); }
+}
+@media (max-width: 900px) {
+  .mcp-page .mcp-hero { display: flex; flex-direction: column; min-height: auto; }
+  .mcp-page .mcp-hero__inner { order: 1; padding-bottom: 8px; }
+  .mcp-page .mcp-hero__copy { max-width: none; }
+  .mcp-page .mcp-hero__art { order: 2; position: relative; inset: auto; height: 360px; }
+  .mcp-page .mcp-hero__art::after { display: none; }
+  .mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video { object-position: 70% 55%; }
+  .mcp-page .mcp-hero__motion { bottom: 12px; right: 12px; }
+}
+@media (max-width: 600px) {
+  .mcp-page .mcp-hero__lead { font-size: 17px; }
+  .mcp-page .mcp-hero__art { height: 300px; }
+}
+/* ---------- 2 intent to artifact: four rows joined by hairline wires; one row lit at a time (JS) ---------- */
+.mcp-page .mcp-flow { display: grid; justify-items: center; max-width: 440px; margin: 0 auto; }
+.mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__out span { width: 100%; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; transition: border-color 350ms var(--mcp-ease), box-shadow 350ms var(--mcp-ease); }
+.mcp-page .mcp-flow__ask { font-size: 17px; font-weight: 500; text-align: center; padding: 14px 20px; }
+.mcp-page .mcp-flow__wire { width: 1px; height: 22px; background: var(--mcp-line); }
+.mcp-page .mcp-flow__node { display: grid; gap: 2px; text-align: center; padding: 14px 20px; }
+.mcp-page .mcp-flow__node b { font-weight: 700; }
+.mcp-page .mcp-flow__node span { font-size: 14px; color: var(--mcp-muted); }
+.mcp-page .mcp-flow__node--mcp b { color: var(--mcp-brand-text); }
+.mcp-page .mcp-flow__out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.mcp-page .mcp-flow__out span { display: block; text-align: center; font: 500 15px/1.3 var(--mcp-font); padding: 12px 14px; }
+.mcp-page .mcp-flow [data-step].is-on, .mcp-page .mcp-flow__out.is-on span { border-color: var(--mcp-copper); box-shadow: inset 3px 0 0 var(--mcp-copper); }
+/* ---------- 3 dual engine: temporary schematic (placeholder) + the two server lists ---------- */
+.mcp-page .mcp-engines { max-width: 520px; margin: 0 auto; }
+.mcp-page .mcp-engines svg { width: 100%; height: auto; }
+.mcp-page .mcp-engines figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; font: 500 14px/1.4 var(--mcp-mono); color: var(--mcp-ink); }
+.mcp-page .mcp-engines__cap { display: flex; align-items: center; gap: 10px; }
+.mcp-page .mcp-engines__cap::before { content: ""; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.mcp-page .mcp-engines__cap--suite::before { background: #B9794F; }
+.mcp-page .mcp-engines__cap--docs { justify-content: end; }
+.mcp-page .mcp-engines__cap--docs::before { background: #B4ABC4; }
+.mcp-page .mcp-server { margin-top: var(--mcp-s-minor); display: grid; gap: 8px; }
+.mcp-page .mcp-server > p { color: var(--mcp-muted); }
+.mcp-page .mcp-server ul { display: grid; gap: 6px; margin-top: 4px; }
+.mcp-page .mcp-server li { position: relative; padding-left: 18px; font-size: 16px; }
+.mcp-page .mcp-server li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; background: var(--mcp-copper); }
+/* ---------- 4 request and result ---------- */
+.mcp-page .mcp-split--ask { align-items: start; }
+.mcp-page .mcp-tabs { display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 32px; margin-top: var(--mcp-s-h); }
+.mcp-page .mcp-tabs button { text-align: left; font: 500 16px/1.3 var(--mcp-font); padding: 8px 0 6px; color: var(--mcp-muted); border-bottom: 2px solid transparent; transition: color 150ms var(--mcp-ease), border-color 150ms var(--mcp-ease); }
+.mcp-page .mcp-tabs button:hover { color: var(--mcp-ink); }
+.mcp-page .mcp-tabs button[aria-selected="true"] { color: var(--mcp-ink); border-color: var(--mcp-cta); }
+.mcp-page .mcp-result { display: flex; flex-direction: column; min-height: 460px; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; padding: 28px clamp(20px, 3vw, 36px) 20px; }
+.mcp-page .mcp-result__label { font: 500 12px/1.3 var(--mcp-font); letter-spacing: .06em; text-transform: uppercase; color: var(--mcp-muted); }
+.mcp-page .mcp-result__panel { display: grid; gap: 14px; animation: mcp-fade 250ms var(--mcp-ease); }
+.mcp-page .mcp-result__panel[hidden] { display: none; }
+.mcp-page .mcp-result__ask { font-size: 19px; font-weight: 500; line-height: 1.4; margin-top: 8px; }
+.mcp-page .mcp-result__panel hr { margin: 6px 0 2px; }
+.mcp-page .mcp-result__tool { font: 500 13px/1.4 var(--mcp-mono); color: var(--mcp-brand-text); }
+.mcp-page .mcp-result__list { display: grid; gap: 6px; }
+.mcp-page .mcp-result__list li { position: relative; padding-left: 18px; font-size: 16px; }
+.mcp-page .mcp-result__list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; background: var(--mcp-copper); }
+.mcp-page .mcp-result__fig { width: 100%; max-width: 360px; height: auto; margin-top: 4px; }
+.mcp-page .mcp-result__fig text { font: 500 13px var(--mcp-font); fill: var(--mcp-ink); }
+.mcp-page .mcp-result__fig .m { fill: var(--mcp-muted); font-size: 12px; }
+.mcp-page .mcp-result__fig rect { fill: #fff; stroke: var(--mcp-line); }
+.mcp-page .mcp-result__fig .c { stroke: var(--mcp-copper); }
+.mcp-page .mcp-result__fig line, .mcp-page .mcp-result__fig path { stroke: var(--mcp-line); fill: none; }
+.mcp-page .mcp-result__foot { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--mcp-muted); }
+@keyframes mcp-fade { from { opacity: 0; } }
+/* ---------- 5 benefits: editorial grid, hairlines only ---------- */
+.mcp-page .mcp-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 56px); }
+.mcp-page .mcp-benefits > div { border-top: 1px solid var(--mcp-sep); padding-top: 16px; }
+.mcp-page .mcp-benefits dt { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.mcp-page .mcp-benefits dd { font-size: 16px; color: var(--mcp-muted); }
+/* ---------- 6 product family: three editorial rows ---------- */
+.mcp-page .mcp-family { max-width: 560px; }
+.mcp-page .mcp-family li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid var(--mcp-sep); }
+.mcp-page .mcp-family li:last-child { border-bottom: 1px solid var(--mcp-sep); }
+.mcp-page .mcp-family__thumb { width: 96px; height: 96px; border-radius: 4px; object-fit: cover; }
+.mcp-page .mcp-family__thumb--ph { display: grid; place-items: center; border: 1px dashed var(--mcp-line); background: rgba(0, 0, 0, .025); font-size: 12px; color: var(--mcp-muted); text-align: center; }
+.mcp-page .mcp-family h3 { font-size: 18px; }
+.mcp-page .mcp-family p { font-size: 15px; color: var(--mcp-muted); margin: 2px 0 4px; }
+.mcp-page .mcp-family .mcp-link { font-size: 14px; }
+/* ---------- 7 get started: centered, three steps ---------- */
+.mcp-page .mcp-start { text-align: center; }
+.mcp-page .mcp-start h2 { margin-inline: auto; }
+.mcp-page .mcp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: var(--mcp-s-h) auto 0; text-align: left; }
+.mcp-page .mcp-steps li { display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--mcp-sep); padding-top: 16px; }
+.mcp-page .mcp-steps li > span { font: 500 13px/1 var(--mcp-mono); color: var(--mcp-brand-text); }
+.mcp-page .mcp-steps p { font-size: 16px; color: var(--mcp-muted); }
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .mcp-page .mcp-split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .mcp-page .mcp-split--rev .mcp-split__visual { order: 0; }
+  .mcp-page .mcp-split--rev .mcp-split__text { justify-self: start; }
+  .mcp-page .mcp-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mcp-page .mcp-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 600px) {
+  .mcp-page .mcp-benefits { grid-template-columns: minmax(0, 1fr); }
+  .mcp-page .mcp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
+  .mcp-page .mcp-result { min-height: 0; }
+  .mcp-page .mcp-family li { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+  .mcp-page .mcp-family__thumb { width: 72px; height: 72px; }
+}
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mcp-page .mcp-result__panel { animation: none; }
+  .mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__out span, .mcp-page .mcp-tabs button, .mcp-page .mcp-btn { transition: none; }
+}
+</style>
+<script id="mcp-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">
+/* IDS-MCP page — window.MCPPage. Vanilla, no dependencies, idempotent (safe inside the Elementor editor).
+   hero(): video lifecycle for the hero art slot (dormant while the slot holds the static still).
+   flow(): sequential highlight of the Intent-to-Artifact rows, only while on screen, never under reduced motion.
+   ask():  the nine examples (tablist, arrow keys, no autoplay). */
+(function (W, D) {
+  "use strict";
+  if (W.MCPPage) return;
+  var RM = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var IO = "IntersectionObserver" in W;
+  function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function hero(root) {
+    if (root.dataset.mcpInit) return; root.dataset.mcpInit = 1;
+    var v = root.querySelector("video"); if (!v) return;
+    var want = !RM, visible = true, btn = D.createElement("button");
+    btn.type = "button"; btn.className = "mcp-hero__motion";
+    function label() { btn.textContent = root.getAttribute(want ? "data-l-pause" : "data-l-play") || (want ? "Pause" : "Play"); btn.setAttribute("aria-pressed", String(!want)); }
+    function sync() {
+      if (want && visible && !D.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () { want = false; label(); }); }
+      else { try { v.pause(); } catch (e) {} }
+    }
+    if (RM) { v.removeAttribute("autoplay"); try { v.pause(); } catch (e) {} }
+    btn.addEventListener("click", function () { want = !want; label(); sync(); });
+    root.appendChild(btn); label();
+    if (IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .05 }).observe(root);
+    D.addEventListener("visibilitychange", sync);
+    sync();
+  }
+  function flow(fig) {
+    if (fig.dataset.mcpInit || RM || !IO) return; fig.dataset.mcpInit = 1;
+    var steps = $$("[data-step]", fig), i = 0, timer = null, vis = false;
+    function tick() { steps.forEach(function (s, j) { s.classList.toggle("is-on", j === i); }); i = (i + 1) % steps.length; }
+    function start() { if (timer) return; i = 0; tick(); timer = setInterval(tick, 1300); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } steps.forEach(function (s) { s.classList.remove("is-on"); }); }
+    function sync() { if (vis && !D.hidden) start(); else stop(); }
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }, { threshold: .4 }).observe(fig);
+    D.addEventListener("visibilitychange", sync);
+  }
+  function ask(root) {
+    if (root.dataset.mcpInit) return; root.dataset.mcpInit = 1;
+    var tabs = $$('[role="tab"]', root), cur = 0;
+    function pick(i, focus) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, j) {
+        var on = j === cur, p = D.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+        if (p) p.hidden = !on;
+        if (on && focus) t.focus();
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key;
+        if (k === "ArrowDown" || k === "ArrowRight") { e.preventDefault(); pick(i + 1, true); }
+        else if (k === "ArrowUp" || k === "ArrowLeft") { e.preventDefault(); pick(i - 1, true); }
+        else if (k === "Home") { e.preventDefault(); pick(0, true); }
+        else if (k === "End") { e.preventDefault(); pick(tabs.length - 1, true); }
+      });
+    });
+    var def = root.getAttribute("data-default"), start = 0;
+    tabs.forEach(function (t, i) { if (t.getAttribute("data-id") === def) start = i; });
+    pick(start, false);
+  }
+  function init() { $$("[data-mcp-hero]").forEach(hero); $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-ask]").forEach(ask); }
+  W.MCPPage = { init: init, hero: hero, flow: flow, ask: ask, reducedMotion: RM };
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
+  W.addEventListener("load", init);
+})(window, document);
+</script>
+<style>.mcp-page-shell { height: 106px; } @media (max-width: 767px) { .mcp-page-shell { height: 64px; } }</style>
+<header class="mcp-page-shell" style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 40px;gap:40px"><span style="display:block;width:150px;height:34px;border-radius:4px;background:#FF571B"></span><span style="flex:1"><i style="display:inline-block;height:10px;width:72px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:66px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:60px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:54px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:48px;border-radius:5px;background:#d4d6da;margin-right:18px"></i></span><span style="display:block;width:150px;height:40px;border-radius:4px;background:#FF571B"></span></header>
+<section id="mcp-hero" class="mcp-page mcp-hero">
+<div class="mcp-hero" data-mcp-hero data-l-pause="Pause" data-l-play="Play">
+  <div class="mcp-hero__art" data-mcp-hero-art>
+    <img src="assets/mcp/hero/gate1-still-1920.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="mcp-hero__inner mcp-wrap">
+    <div class="mcp-hero__copy">
+      <p class="mcp-hero__product">IDS-MCP™</p>
+      <h1>Ask your AI Agents. Run the IDS tool suite.</h1>
+      <p class="mcp-hero__lead">With IDS-MCP, your AI agents drive the IDesignSpec™ tool suite directly. Describe what you need, and they validate your specifications, generate register RTL or fully connected IPs with their UVM models, and build the verification environment. No command-line flags to memorize.</p>
+      <p class="mcp-hero__note">Available now.</p>
+      <div class="mcp-ctas">
+        <a class="mcp-btn" href="#">Download IDS-MCP</a>
+        <a class="mcp-btn mcp-btn--outline" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
+        <a class="mcp-link" href="#">Download Datasheet →</a>
+      </div>
+      <p class="mcp-dev">Hero placeholder: static Gate 1 look-development still (ids-mcp-gate1.zip, review/still_1920). The animated gateway master (Gate 2/3) has not been delivered; the component takes a video in the same slot. Download / Datasheet links: destination not supplied.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section id="mcp-flow" class="mcp-page mcp-flow">
+<div class="mcp-wrap mcp-split">
+  <div class="mcp-split__text">
+    <h2>Your AI Agents, connected to the tools that do the work</h2>
+    <p>AI Agents are good at understanding what you want. The IDS suite is good at producing what you need, correctly, with certainty and 0 token cost. IDS-MCP connects the two. Your agents understand the request, and the IDS tools carry it out, so you get real, tool-generated results from a conversation instead of guesses. Your AI Agents will connect to other MCP servers as well to generate the outputs.</p>
+  </div>
+  <div class="mcp-split__visual">
+    <div class="mcp-flow" data-mcp-flow role="img" aria-label="A request goes to your AI agent, which calls IDS-MCP; IDS-MCP runs the IDesignSpec tool suite, which produces Verilog RTL and the UVM RAL.">
+      <p class="mcp-flow__ask" data-step>“Generate Verilog RTL and the UVM RAL from this spec.”</p>
+      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <div class="mcp-flow__node" data-step><b>Your AI Agent</b><span>understands the request</span></div>
+      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <div class="mcp-flow__node mcp-flow__node--mcp" data-step><b>IDS-MCP</b><span>calls the tool over MCP</span></div>
+      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <div class="mcp-flow__node" data-step><b>IDesignSpec tool suite</b><span>carries it out</span></div>
+      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <div class="mcp-flow__out" data-step><span>Verilog RTL</span><span>UVM RAL</span></div>
+    </div>
+  </div>
+</div>
+</section>
+<section id="mcp-servers" class="mcp-page mcp-servers mcp-neutral">
+<div class="mcp-wrap mcp-split mcp-split--rev">
+  <div class="mcp-split__text">
+    <h2>Two servers, one conversation</h2>
+    <p>IDS-MCP is a pair of self-contained server binaries one for the tool and one for the documentation. Use one or both.</p>
+    <div class="mcp-server">
+      <h3>ids-mcp-suite: generation, verification and integration</h3>
+      <p>Drives the IDesignSpec suite from your agent.</p>
+      <ul>
+        <li>Generate synthesizable RTL in Verilog, SystemVerilog and VHDL.</li>
+        <li>Generate UVM RAL, C/C++/SystemVerilog headers, documentation and IP-XACT.</li>
+        <li>Validate register specifications and SystemRDL with check_spec.</li>
+        <li>Scaffold and simulate IDS-Verify (UVM) environments.</li>
+        <li>Scaffold and run formal assertions.</li>
+        <li>Run and validate IDS-Integrate SoC connectivity specifications.</li>
+      </ul>
+    </div>
+    <div class="mcp-server">
+      <h3>ids-mcp-docs: offline knowledge and flag search</h3>
+      <p>Answers your questions about the tool suite without leaving your agent.</p>
+      <ul>
+        <li>Instant, deterministic flag lookup and syntax help for IDS-Batch.</li>
+        <li>Semantic search across the embedded Agnisys guides: IDS-Batch, IDS-Verify, IDS-Validate and IDS-Integrate.</li>
+        <li>Answers architecture, configuration and syntax questions offline.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mcp-split__visual">
+    <figure class="mcp-engines">
+      <svg viewBox="0 0 480 330" role="img" aria-label="Two server modules side by side: ids-mcp-suite in copper and ids-mcp-docs in silver.">
+                <g>
+          <path d="M40 150 150 86 260 150 150 214Z" fill="#E4B899"/>
+          <path d="M40 150v26l110 64v-26z" fill="#B9794F"/>
+          <path d="M150 214l110-64v26l-110 64z" fill="#9B6140"/>
+          <path d="M40 150 150 86 260 150 150 214Z M40 150v26l110 64v-26 M260 150v26l-110 64" fill="none" stroke="#8F5A3C" stroke-width="1"/>
+        </g>
+                <g>
+          <path d="M220 190 330 126 440 190 330 254Z" fill="#E6E2EE"/>
+          <path d="M220 190v26l110 64v-26z" fill="#B4ABC4"/>
+          <path d="M330 254l110-64v26l-110 64z" fill="#948AA6"/>
+          <path d="M220 190 330 126 440 190 330 254Z M220 190v26l110 64v-26 M440 190v26l-110 64" fill="none" stroke="#7F7591" stroke-width="1"/>
+        </g>
+                <ellipse cx="150" cy="248" rx="112" ry="7" fill="#171B20" opacity=".06"/>
+        <ellipse cx="330" cy="288" rx="112" ry="7" fill="#171B20" opacity=".06"/>
+      </svg>
+      <figcaption>
+        <span class="mcp-engines__cap mcp-engines__cap--suite">ids-mcp-suite</span>
+        <span class="mcp-engines__cap mcp-engines__cap--docs">ids-mcp-docs</span>
+      </figcaption>
+      <p class="mcp-dev">Temporary schematic. The premium paired-module render (brushed metal and ceramic, DESIGN.md §3) is pending.</p>
+    </figure>
+  </div>
+</div>
+</section>
+<section id="mcp-ask" class="mcp-page mcp-ask">
+<div class="mcp-wrap mcp-split mcp-split--ask" data-mcp-ask data-default="connect">
+  <div class="mcp-split__text">
+    <h2>Just ask</h2>
+    <p>Describe the task the way you would to a colleague. IDS-MCP turns it into the right tool run.</p>
+    <div class="mcp-tabs" role="tablist" aria-label="Task" aria-orientation="vertical">
+      <button type="button" role="tab" id="mcp-tab-validate" data-id="validate" aria-controls="mcp-panel-validate" aria-selected="false" tabindex="-1">Validate</button>
+      <button type="button" role="tab" id="mcp-tab-generate" data-id="generate" aria-controls="mcp-panel-generate" aria-selected="false" tabindex="-1">Generate</button>
+      <button type="button" role="tab" id="mcp-tab-connect" data-id="connect" aria-controls="mcp-panel-connect" aria-selected="false" tabindex="-1">Connect blocks</button>
+      <button type="button" role="tab" id="mcp-tab-bulk" data-id="bulk" aria-controls="mcp-panel-bulk" aria-selected="false" tabindex="-1">Connect in bulk</button>
+      <button type="button" role="tab" id="mcp-tab-restructure" data-id="restructure" aria-controls="mcp-panel-restructure" aria-selected="false" tabindex="-1">Restructure</button>
+      <button type="button" role="tab" id="mcp-tab-inputs" data-id="inputs" aria-controls="mcp-panel-inputs" aria-selected="false" tabindex="-1">Read inputs</button>
+      <button type="button" role="tab" id="mcp-tab-verify" data-id="verify" aria-controls="mcp-panel-verify" aria-selected="false" tabindex="-1">Verify</button>
+      <button type="button" role="tab" id="mcp-tab-formal" data-id="formal" aria-controls="mcp-panel-formal" aria-selected="false" tabindex="-1">Formal</button>
+      <button type="button" role="tab" id="mcp-tab-lookup" data-id="lookup" aria-controls="mcp-panel-lookup" aria-selected="false" tabindex="-1">Look it up</button>
+    </div>
+  </div>
+  <div class="mcp-split__visual">
+    <div class="mcp-result">
+      <p class="mcp-result__label">Ask your agents</p>
+      <div class="mcp-result__panel" id="mcp-panel-validate" role="tabpanel" aria-labelledby="mcp-tab-validate" hidden>
+        <blockquote class="mcp-result__ask">“Validate my SystemRDL.” / “Check this register spec for errors.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">check_spec</p>
+        <ul class="mcp-result__list"><li>Syntax and design errors in the specification, reported back to the agent.</li><li>No files are written.</li></ul>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-generate" role="tabpanel" aria-labelledby="mcp-tab-generate" hidden>
+        <blockquote class="mcp-result__ask">“Generate Verilog RTL and the UVM RAL from this spec.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">generate_rtl · generate_uvm</p>
+        <ul class="mcp-result__list"><li>Synthesizable Verilog RTL for the register block.</li><li>A standard UVM RAL model.</li></ul>
+        <svg class="mcp-result__fig" viewBox="0 0 360 96" aria-hidden="true"><rect x="8" y="16" width="160" height="64" rx="3"/><rect x="192" y="16" width="160" height="64" rx="3"/><line class="c" x1="8" y1="16" x2="168" y2="16"/><line class="c" x1="192" y1="16" x2="352" y2="16"/><text x="88" y="53" text-anchor="middle">Verilog RTL</text><text x="272" y="53" text-anchor="middle">UVM RAL</text></svg>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-connect" role="tabpanel" aria-labelledby="mcp-tab-connect" hidden>
+        <blockquote class="mcp-result__ask">“Connect Block1 and Block2 using the APB bus.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">integrate_run</p>
+        <ul class="mcp-result__list"><li>IDS-Integrate connects the two blocks over APB.</li></ul>
+        <svg class="mcp-result__fig" viewBox="0 0 360 96" aria-hidden="true"><rect x="8" y="24" width="104" height="48" rx="3"/><rect x="248" y="24" width="104" height="48" rx="3"/><line class="c" x1="112" y1="48" x2="248" y2="48"/><text x="60" y="53" text-anchor="middle">Block1</text><text x="300" y="53" text-anchor="middle">Block2</text><text class="m" x="180" y="40" text-anchor="middle">APB</text></svg>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-bulk" role="tabpanel" aria-labelledby="mcp-tab-bulk" hidden>
+        <blockquote class="mcp-result__ask">“Connect all the blocks that have the same ports and buses.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">integrate_run</p>
+        <ul class="mcp-result__list"><li>Every block with matching ports and buses is connected in one run.</li></ul>
+        <svg class="mcp-result__fig" viewBox="0 0 360 120" aria-hidden="true"><rect x="8" y="8" width="96" height="30" rx="3"/><rect x="8" y="45" width="96" height="30" rx="3"/><rect x="8" y="82" width="96" height="30" rx="3"/><text x="56" y="28" text-anchor="middle">Block1</text><text x="56" y="65" text-anchor="middle">Block2</text><text x="56" y="102" text-anchor="middle">Block3</text><path d="M104 23H150V97H104M150 60H200"/><line class="c" x1="200" y1="60" x2="352" y2="60"/><text class="m" x="276" y="52" text-anchor="middle">same ports and buses</text></svg>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-restructure" role="tabpanel" aria-labelledby="mcp-tab-restructure" hidden>
+        <blockquote class="mcp-result__ask">“Move Block1 inside a new block named dummy.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">integrate_run</p>
+        <ul class="mcp-result__list"><li>The hierarchy is restructured: Block1 now sits inside dummy.</li></ul>
+        <svg class="mcp-result__fig" viewBox="0 0 360 110" aria-hidden="true"><rect x="8" y="8" width="344" height="94" rx="3"/><rect class="c" x="120" y="44" width="120" height="40" rx="3"/><text x="24" y="30">dummy</text><text x="180" y="69" text-anchor="middle">Block1</text></svg>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-inputs" role="tabpanel" aria-labelledby="mcp-tab-inputs" hidden>
+        <blockquote class="mcp-result__ask">“Read this filelist and use it for the integration.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">integrate_run</p>
+        <ul class="mcp-result__list"><li>The RTL sources named in the filelist become the inputs of the integration.</li></ul>
+        <svg class="mcp-result__fig" viewBox="0 0 360 110" aria-hidden="true"><rect x="8" y="8" width="112" height="94" rx="3"/><text x="64" y="30" text-anchor="middle">filelist</text><line x1="24" y1="48" x2="104" y2="48"/><line x1="24" y1="64" x2="104" y2="64"/><line x1="24" y1="80" x2="104" y2="80"/><line class="c" x1="120" y1="55" x2="200" y2="55"/><rect x="200" y="31" width="152" height="48" rx="3"/><text x="276" y="60" text-anchor="middle">RTL sources</text></svg>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-verify" role="tabpanel" aria-labelledby="mcp-tab-verify" hidden>
+        <blockquote class="mcp-result__ask">“Scaffold a UVM environment for this block and run the simulation.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">generate_arv_sim · run_simulation</p>
+        <ul class="mcp-result__list"><li>A complete UVM ARV-Sim verification environment.</li><li>The testbench runs on Questa, Xcelium, Riviera or VCS.</li></ul>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-formal" role="tabpanel" aria-labelledby="mcp-tab-formal" hidden>
+        <blockquote class="mcp-result__ask">“Scaffold the formal assertions and run them.”</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">generate_arv_formal · run_formal</p>
+        <ul class="mcp-result__list"><li>SystemVerilog formal assertions (ARV-Formal).</li><li>Formal verification runs with JasperGold or OneSpin.</li></ul>
+      </div>
+      <div class="mcp-result__panel" id="mcp-panel-lookup" role="tabpanel" aria-labelledby="mcp-tab-lookup" hidden>
+        <blockquote class="mcp-result__ask">“Which flag generates the UVM RAL?” (answered offline)</blockquote>
+        <hr>
+        <p class="mcp-result__label">Engineering result</p>
+        <p class="mcp-result__tool">explain_flag · search_idsbatch_docs</p>
+        <ul class="mcp-result__list"><li>The flag's help entry: arguments, description and section, from the embedded IDS-Batch documentation.</li><li>Answered offline by ids-mcp-docs.</li></ul>
+        <svg class="mcp-result__fig" viewBox="0 0 360 96" aria-hidden="true"><rect x="8" y="8" width="344" height="80" rx="3"/><line class="c" x1="8" y1="8" x2="352" y2="8"/><text x="24" y="36">IDS-Batch documentation</text><line x1="24" y1="52" x2="300" y2="52"/><line x1="24" y1="66" x2="240" y2="66"/></svg>
+      </div>
+      <p class="mcp-result__foot">Illustrative example, not a live run. Results describe what the named tool produces.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section id="mcp-benefits" class="mcp-page mcp-benefits mcp-neutral">
+<div class="mcp-wrap mcp-wrap--minor">
+  <h2>Why teams use IDS-MCP</h2>
+  <dl class="mcp-benefits">
+    <div><dt>No flags to memorize.</dt><dd>Describe the job and the agent finds the right options.</dd></div>
+    <div><dt>Correct outputs, not guesses.</dt><dd>Every result comes from the IDesignSpec tool suite, so RTL, UVM and documentation stay consistent with your specification.</dd></div>
+    <div><dt>Works with your agents.</dt><dd>Keep the AI frontier model you already use.</dd></div>
+    <div><dt>Fast to adopt.</dt><dd>Self-contained binaries that connect to your agents. No new interface to learn.</dd></div>
+    <div><dt>Safe to explore.</dt><dd>ids-mcp-docs runs offline, so you can ask questions or get more details about the capabilities.</dd></div>
+  </dl>
+</div>
+</section>
+<section id="mcp-ecosystem" class="mcp-page mcp-ecosystem">
+<div class="mcp-wrap mcp-split mcp-split--rev">
+  <div class="mcp-split__text">
+    <h2>Part of the IDesignSpec ecosystem</h2>
+    <p>IDS-MCP is the conversational interface to the Agnisys specification-driven flow. It sits alongside IDS-CF™, the collaboration framework that holds your Golden Specification, and IDS-AI™, the multi-agent layer that checks, extracts, generates and debugs from it.</p>
+  </div>
+  <div class="mcp-split__visual">
+    <ul class="mcp-family">
+      <li>
+        <span class="mcp-family__thumb mcp-family__thumb--ph" role="img" aria-label="IDS-CF artwork pending (no approved IDS-CF thumbnail exists; UI screenshots are not allowed on the page)."><span>Placeholder</span></span>
+        <div><h3>IDS-CF™</h3><p>The collaboration framework that holds your Golden Specification.</p><a class="mcp-link" href="https://www.agnisys.com/solutions/ids-cf/">Learn more →</a></div>
+      </li>
+      <li>
+        <img class="mcp-family__thumb" src="assets/mcp/thumbs/ids-ai.jpg" width="320" height="320" alt="IDS-AI, white ceramic artwork" loading="lazy" decoding="async">
+        <div><h3>IDS-AI™</h3><p>The multi-agent layer that checks, extracts, generates and debugs from it.</p><a class="mcp-link" href="https://www.agnisys.com/products/ids-ai/">Learn more →</a></div>
+      </li>
+      <li>
+        <img class="mcp-family__thumb" src="assets/mcp/thumbs/ids-mcp.jpg" width="320" height="320" alt="IDS-MCP gateway artwork" loading="lazy" decoding="async">
+        <div><h3>IDS-MCP™</h3><p>The conversational interface to the Agnisys specification-driven flow.</p></div>
+      </li>
+    </ul>
+    <p class="mcp-dev">IDS-CF artwork pending (no approved IDS-CF thumbnail exists; UI screenshots are not allowed on the page).</p>
+  </div>
+</div>
+</section>
+<section id="mcp-start" class="mcp-page mcp-start mcp-neutral">
+<div class="mcp-wrap mcp-start">
+  <h2>Get started</h2>
+  <ol class="mcp-steps">
+    <li><span>1</span><h3>Download</h3><p>Download IDS-MCP from the link below.</p></li>
+    <li><span>2</span><h3>Connect</h3><p>Connect the server to your AI agents.</p></li>
+    <li><span>3</span><h3>Ask</h3><p>Ask your first question, such as “Validate my SystemRDL.”</p></li>
+  </ol>
+  <div class="mcp-ctas mcp-ctas--center">
+    <a class="mcp-btn" href="#">Download IDS-MCP</a>
+    <a class="mcp-btn mcp-btn--outline" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
+    <a class="mcp-link" href="#">Read the Article →</a>
+  </div>
+  <p class="mcp-dev">Download IDS-MCP and Read the Article: destination not supplied.</p>
+</div>
+</section>
+<div style="background:#3B3D41;padding:96px 40px;text-align:center"><span style="display:inline-block;width:320px;height:22px;border-radius:6px;background:#9a9c9f"></span><div style="display:flex;gap:24px;justify-content:center;margin-top:40px;flex-wrap:wrap"><div style="width:300px;height:160px;border-radius:8px;background:#4b4d52"></div><div style="width:300px;height:160px;border-radius:8px;background:#4b4d52"></div><div style="width:300px;height:160px;border-radius:8px;background:#4b4d52"></div></div></div>
+<div style="position:relative;background:linear-gradient(90deg,#FF7681,#292146);padding:120px 40px 90px;clip-path:polygon(0 48px,100% 0,100% 100%,0 100%);text-align:center"><span style="display:inline-block;width:420px;max-width:80%;height:28px;border-radius:6px;background:rgba(255,255,255,.75)"></span><br><span style="display:inline-block;margin-top:28px;width:180px;height:44px;border-radius:6px;background:#FF571B"></span></div>
+<footer style="background:#3B3D41;padding:64px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px"><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#9a9c9f;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#5b5c60;margin-right:18px"></i></div><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#9a9c9f;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#5b5c60;margin-right:18px"></i></div><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#9a9c9f;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#5b5c60;margin-right:18px"></i></div><div><i style="display:inline-block;height:10px;width:90px;border-radius:5px;background:#9a9c9f;margin-right:18px"></i><br><br><i style="display:inline-block;height:10px;width:120px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:114px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:108px;border-radius:5px;background:#5b5c60;margin-right:18px"></i><i style="display:inline-block;height:10px;width:102px;border-radius:5px;background:#5b5c60;margin-right:18px"></i></div></footer>
+<div style="background:#5B5C60;height:52px"></div>
+</body></html>
