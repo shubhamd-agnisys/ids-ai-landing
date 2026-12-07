@@ -203,12 +203,12 @@
     btn.type = "button"; btn.className = "mcp-hero__motion";
     function label() { btn.textContent = root.getAttribute(want ? "data-l-pause" : "data-l-play") || (want ? "Pause" : "Play"); btn.setAttribute("aria-pressed", String(!want)); }
     function sync() {
-      if (api) { if (want) api.play(); else api.pause(); return; } // hero-light pauses itself off-screen and in hidden tabs
+      if (api) { if (api.play) { if (want) api.play(); else api.pause(); } return; } // play/pause exist once the scene has loaded; hero-light pauses itself off-screen and in hidden tabs
       if (want && visible && !D.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () { want = false; label(); }); }
       else { try { v.pause(); } catch (e) {} }
     }
     if (v && RM) { v.removeAttribute("autoplay"); try { v.pause(); } catch (e) {} }
-    btn.addEventListener("click", function () { want = !want; label(); sync(); });
+    btn.addEventListener("click", function () { if (api && !api.play) return; want = !want; label(); sync(); });
     root.appendChild(btn); label();
     if (v && IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .05 }).observe(root);
     if (v) D.addEventListener("visibilitychange", sync);
