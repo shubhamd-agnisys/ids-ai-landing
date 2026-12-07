@@ -395,11 +395,16 @@
     if (root.dataset.mcpInit) return; root.dataset.mcpInit = 1;
     var tabs = $$('[role="tab"]', root), live = root.querySelector("[data-mcp-ask-live]"), cur = 0, running = [], timer = null, seen = false;
     var EASE = "cubic-bezier(.2,.9,.2,1)";
-    function cancel() { running.forEach(function (a) { try { a.cancel(); } catch (e) {} }); running = []; if (timer) { clearTimeout(timer); timer = null; } $$(".is-fresh", root).forEach(function (p) { p.classList.remove("is-fresh"); }); }
+    // auto-advance (owner's call): once a result has settled and held, the next task plays; only on screen and in a
+    // visible tab, paused while the pointer or focus is on the panel, stopped for good by the first manual selection
+    var auto = root.hasAttribute("data-auto") && !RM, HOLD = +root.getAttribute("data-auto") || 2600, next = null, vis = false, hover = false;
+    function stopAuto() { if (next) { clearTimeout(next); next = null; } }
+    function armAuto() { stopAuto(); if (auto && vis && !D.hidden && !hover && !timer) next = setTimeout(function () { next = null; pick(cur + 1, false); }, HOLD); }
+    function cancel() { running.forEach(function (a) { try { a.cancel(); } catch (e) {} }); running = []; if (timer) { clearTimeout(timer); timer = null; } stopAuto(); $$(".is-fresh", root).forEach(function (p) { p.classList.remove("is-fresh"); }); }
     function announce(panel) { if (live) live.textContent = panel.getAttribute("data-announce") || ""; }
     function play(panel) {
       cancel();
-      if (RM || !panel.animate) { announce(panel); return; }
+      if (RM || !panel.animate) { announce(panel); armAuto(); return; }
       $$("[data-anim]", panel).forEach(function (el) {
         var kind = el.getAttribute("data-anim"), t = (el.getAttribute("data-t") || "0-1").split("-").map(Number), kf, fill = "backwards";
         var from = (el.getAttribute("data-from") || "0,0").split(","), to = (el.getAttribute("data-to") || "0,0").split(",");
@@ -414,7 +419,7 @@
         running.push(el.animate(kf, { delay: t[0], duration: Math.max(1, t[1] - t[0]), easing: EASE, fill: fill }));
       });
       panel.classList.add("is-fresh"); // grey result dashes until the result settles
-      timer = setTimeout(function () { timer = null; panel.classList.remove("is-fresh"); announce(panel); }, 1500);
+      timer = setTimeout(function () { timer = null; panel.classList.remove("is-fresh"); announce(panel); armAuto(); }, 1500);
     }
     function pick(i, focus) {
       cur = (i + tabs.length) % tabs.length;
@@ -428,9 +433,10 @@
       if (shown) play(shown);
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(i, false); });
+      t.addEventListener("click", function () { auto = false; pick(i, false); });
       t.addEventListener("keydown", function (e) {
         var k = e.key;
+        if (/^(Arrow(Down|Right|Up|Left)|Home|End)$/.test(k)) auto = false;
         if (k === "ArrowDown" || k === "ArrowRight") { e.preventDefault(); pick(i + 1, true); }
         else if (k === "ArrowUp" || k === "ArrowLeft") { e.preventDefault(); pick(i - 1, true); }
         else if (k === "Home") { e.preventDefault(); pick(0, true); }
@@ -442,7 +448,12 @@
     // show the default result at once (settled); the first time the panel comes into view, play its timeline
     cancel(); cur = start0; tabs.forEach(function (t, j) { var on = j === cur, p = D.getElementById(t.getAttribute("aria-controls")); t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (p) p.hidden = !on; });
     var first = function () { if (seen) return; seen = true; pick(cur, false); };
-    if (IO && !RM) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { first(); io.disconnect(); } }, { threshold: .3 }).observe(root); else first();
+    if (IO && !RM) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { first(); armAuto(); } else stopAuto(); }, { threshold: .3 }).observe(root); else { vis = true; first(); }
+    D.addEventListener("visibilitychange", function () { if (D.hidden) stopAuto(); else armAuto(); });
+    root.addEventListener("pointerenter", function () { hover = true; stopAuto(); });
+    root.addEventListener("pointerleave", function () { hover = false; armAuto(); });
+    root.addEventListener("focusin", function () { hover = true; stopAuto(); });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) { hover = false; armAuto(); } });
     root.mcpCancel = cancel;
   }
   // 7 get started: one-shot icon sequence (CSS keyframes with delays) the first time the section is ~35 % visible
@@ -633,7 +644,7 @@
 </div>
 </section>
 <section id="mcp-ask" class="mcp-page mcp-ask">
-<div class="mcp-wrap mcp-split mcp-split--ask" data-mcp-ask data-default="connect">
+<div class="mcp-wrap mcp-split mcp-split--ask" data-mcp-ask data-default="connect" data-auto="2600">
   <div class="mcp-split__text">
     <h2>Just ask</h2>
     <p>Describe the task the way you would to a colleague. IDS-MCP turns it into the right tool run.</p>
