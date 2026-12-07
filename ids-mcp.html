@@ -88,27 +88,62 @@
   .mcp-page .mcp-hero__lead { font-size: 17px; }
   .mcp-page .mcp-hero__art { height: 300px; }
 }
-/* ---------- 2 intent to artifact: four rows joined by hairline wires; one row lit at a time (JS) ---------- */
+/* ---------- 2 intent to artifact: composer (typed request, sent flash), dash on the wires, lit rows, artifact cards ---------- */
 .mcp-page .mcp-flow { display: grid; justify-items: center; max-width: 440px; margin: 0 auto; }
-.mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__out span { width: 100%; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; transition: border-color 350ms var(--mcp-ease), box-shadow 350ms var(--mcp-ease); }
-.mcp-page .mcp-flow__ask { font-size: 17px; font-weight: 500; text-align: center; padding: 14px 20px; }
-.mcp-page .mcp-flow__wire { width: 1px; height: 22px; background: var(--mcp-line); }
+.mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__card { width: 100%; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; transition: border-color 350ms var(--mcp-ease), box-shadow 350ms var(--mcp-ease); }
+.mcp-page .mcp-flow__ask { position: relative; font-size: 17px; font-weight: 500; text-align: left; padding: 14px 20px; }
+.mcp-page .mcp-flow__sizer { visibility: hidden; } /* the full request reserves the row height, so typing never shifts layout */
+.mcp-page .mcp-flow__text { position: absolute; left: 20px; right: 20px; top: 14px; white-space: pre-wrap; }
+.mcp-page .mcp-flow.is-typing .mcp-flow__text::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -.1em; background: var(--mcp-copper); border-radius: 1px; animation: mcp-caret 900ms steps(2, start) infinite; }
+.mcp-page .mcp-flow.is-sent .mcp-flow__ask { animation: mcp-sent 450ms var(--mcp-ease); }
+.mcp-page .mcp-flow__wire { position: relative; width: 1px; height: 22px; background: var(--mcp-line); overflow: visible; }
+.mcp-page .mcp-flow__wire::after { content: ""; position: absolute; left: -1px; top: -8px; width: 3px; height: 8px; border-radius: 2px; background: var(--mcp-copper); opacity: 0; }
+.mcp-page .mcp-flow__wire.is-live::after { animation: mcp-dash 320ms linear; }
 .mcp-page .mcp-flow__node { display: grid; gap: 2px; text-align: center; padding: 14px 20px; }
 .mcp-page .mcp-flow__node b { font-weight: 700; }
 .mcp-page .mcp-flow__node span { font-size: 14px; color: var(--mcp-muted); }
 .mcp-page .mcp-flow__node--mcp b { color: var(--mcp-brand-text); }
 .mcp-page .mcp-flow__out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
-.mcp-page .mcp-flow__out span { display: block; text-align: center; font: 500 15px/1.3 var(--mcp-font); padding: 12px 14px; }
-.mcp-page .mcp-flow [data-step].is-on, .mcp-page .mcp-flow__out.is-on span { border-color: var(--mcp-copper); box-shadow: inset 3px 0 0 var(--mcp-copper); }
-/* ---------- 3 dual engine: temporary schematic (placeholder) + the two server lists ---------- */
-.mcp-page .mcp-engines { max-width: 520px; margin: 0 auto; }
-.mcp-page .mcp-engines svg { width: 100%; height: auto; }
-.mcp-page .mcp-engines figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; font: 500 14px/1.4 var(--mcp-mono); color: var(--mcp-ink); }
-.mcp-page .mcp-engines__cap { display: flex; align-items: center; gap: 10px; }
+.mcp-page .mcp-flow__card { display: grid; gap: 6px; padding: 12px 14px; border-top: 2px solid var(--mcp-copper); clip-path: inset(0); }
+.mcp-page .mcp-flow__card b { font: 500 14px/1.3 var(--mcp-font); margin-bottom: 2px; }
+.mcp-page .mcp-flow__card i { display: block; height: 3px; border-radius: 2px; background: #DFE1E2; width: 85%; }
+.mcp-page .mcp-flow__card i:nth-child(3) { width: 60%; } .mcp-page .mcp-flow__card i:nth-child(4) { width: 72%; }
+.mcp-page .mcp-flow__card.is-in { animation: mcp-card 520ms var(--mcp-ease); }
+.mcp-page .mcp-flow [data-step].is-on { border-color: var(--mcp-copper); box-shadow: inset 3px 0 0 var(--mcp-copper); }
+.mcp-page .mcp-flow__out.is-on .mcp-flow__card { border-color: var(--mcp-copper); box-shadow: none; }
+/* while a cycle runs the cards are hidden until their reveal; at rest (no cycle, reduced motion) they are visible */
+.mcp-page .mcp-flow.is-typing .mcp-flow__card, .mcp-page .mcp-flow.is-sent .mcp-flow__card:not(.is-in) { clip-path: inset(0 0 100% 0); }
+@keyframes mcp-caret { 50% { opacity: 0; } }
+@keyframes mcp-sent { 0% { border-color: var(--mcp-copper); box-shadow: inset 3px 0 0 var(--mcp-copper), 0 0 0 3px rgba(185, 71, 16, .14); } 100% { box-shadow: inset 3px 0 0 var(--mcp-copper), 0 0 0 0 rgba(185, 71, 16, 0); } }
+@keyframes mcp-dash { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(30px); } }
+@keyframes mcp-card { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+/* ---------- 3 dual engine: "one conversation" spine — request row → two branches → the two modules → two return wires → one result ---------- */
+.mcp-page .mcp-split__visual--sticky { align-self: start; position: sticky; top: 124px; }
+.mcp-page .mcp-engines { position: relative; display: grid; gap: 0; max-width: 560px; margin: 0 auto; padding-top: 44px; }
+.mcp-page .mcp-engines__ask { display: grid; gap: 4px; background: #fff; border: 1px solid var(--mcp-line); border-left: 3px solid var(--mcp-copper); border-radius: 4px; padding: 12px 18px; font: 500 16px/1.4 var(--mcp-font); }
+.mcp-page .mcp-engines__wires { position: relative; height: 30px; }
+.mcp-page .mcp-engines__wire { position: absolute; top: 0; width: 1px; height: 100%; background: var(--mcp-line); }
+.mcp-page .mcp-engines__wire--cu { left: 25%; } .mcp-page .mcp-engines__wire--lv { left: 75%; }
+.mcp-page .mcp-engines__wire i { position: absolute; left: -3px; top: -4px; width: 7px; height: 7px; border-radius: 50%; opacity: 0; background: var(--mcp-copper); }
+.mcp-page .mcp-engines__wire--lv i { background: #9485AC; }
+.mcp-page .mcp-engines__modules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+.mcp-page .mcp-engines__mod { display: grid; justify-items: center; gap: 2px; }
+.mcp-page .mcp-engines__svg { width: 100%; height: auto; display: block; }
+.mcp-page .mcp-engines__cap { display: flex; align-items: center; gap: 8px; font: 500 14px/1.4 var(--mcp-mono); color: var(--mcp-ink); }
 .mcp-page .mcp-engines__cap::before { content: ""; width: 10px; height: 10px; border-radius: 2px; flex: none; }
 .mcp-page .mcp-engines__cap--suite::before { background: #B9794F; }
-.mcp-page .mcp-engines__cap--docs { justify-content: end; }
 .mcp-page .mcp-engines__cap--docs::before { background: #B4ABC4; }
+.mcp-page .mcp-engines__result { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mcp-page .mcp-engines__part { display: grid; gap: 6px; background: #fff; border: 1px solid var(--mcp-line); border-top: 2px solid var(--mcp-copper); border-radius: 4px; padding: 12px 14px; clip-path: inset(0); }
+.mcp-page .mcp-engines__part--lv { border-top-color: #9485AC; }
+.mcp-page .mcp-engines__part b { font: 500 14px/1.3 var(--mcp-font); margin-bottom: 2px; }
+.mcp-page .mcp-engines__part i { display: block; height: 3px; border-radius: 2px; background: #DFE1E2; width: 82%; }
+.mcp-page .mcp-engines__part i:last-child { width: 58%; }
+.mcp-page .mcp-engines__motion { position: absolute; right: 0; top: 0; font: 500 12px/1 var(--mcp-font); letter-spacing: .02em; color: var(--mcp-muted); background: rgba(252, 252, 250, .88); border: 1px solid var(--mcp-line); border-radius: var(--mcp-radius-btn); padding: 8px 11px; }
+.mcp-page .mcp-engines__motion:hover { color: var(--mcp-ink); border-color: var(--mcp-ink); }
+@media (max-width: 900px) { .mcp-page .mcp-split__visual--sticky { position: static; } }
+@media (max-width: 480px) { .mcp-page .mcp-engines__ask { font-size: 15px; } .mcp-page .mcp-engines__cap { font-size: 12.5px; } .mcp-page .mcp-engines__part b { font-size: 13px; } }
+/* the two server descriptions (text column) */
 .mcp-page .mcp-server { margin-top: var(--mcp-s-minor); display: grid; gap: 8px; }
 .mcp-page .mcp-server > p { color: var(--mcp-muted); }
 .mcp-page .mcp-server ul { display: grid; gap: 6px; margin-top: 4px; }
@@ -120,11 +155,16 @@
 .mcp-page .mcp-tabs button { text-align: left; font: 500 16px/1.3 var(--mcp-font); padding: 8px 0 6px; color: var(--mcp-muted); border-bottom: 2px solid transparent; transition: color 150ms var(--mcp-ease), border-color 150ms var(--mcp-ease); }
 .mcp-page .mcp-tabs button:hover { color: var(--mcp-ink); }
 .mcp-page .mcp-tabs button[aria-selected="true"] { color: var(--mcp-ink); border-color: var(--mcp-cta); }
-.mcp-page .mcp-result { display: flex; flex-direction: column; min-height: 460px; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; padding: 28px clamp(20px, 3vw, 36px) 20px; }
+.mcp-page .mcp-result { display: flex; flex-direction: column; min-height: 540px; /* tallest of the nine results at desktop width: the panel never changes height on selection */ background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; padding: 28px clamp(20px, 3vw, 36px) 20px; }
 .mcp-page .mcp-result__label { font: 500 12px/1.3 var(--mcp-font); letter-spacing: .06em; text-transform: uppercase; color: var(--mcp-muted); }
 .mcp-page .mcp-result__panel { display: grid; gap: 14px; animation: mcp-fade 250ms var(--mcp-ease); }
 .mcp-page .mcp-result__panel[hidden] { display: none; }
 .mcp-page .mcp-result__ask { font-size: 19px; font-weight: 500; line-height: 1.4; margin-top: 8px; }
+.mcp-page .mcp-result__ask .w { display: inline-block; }
+.mcp-page .mcp-result__chip { display: inline-block; padding: 3px 8px; border-radius: 3px; background: #FFF2E6; color: var(--mcp-brand-text); }
+.mcp-page .mcp-result__bar { display: block; height: 2px; width: 100%; max-width: 380px; margin-top: 6px; background: var(--mcp-copper); transform-origin: left; transform: scaleX(1); opacity: 0; }
+.mcp-page .mcp-result__list li::before { transition: background 300ms var(--mcp-ease); }
+.mcp-page .mcp-result__panel.is-fresh .mcp-result__list li::before { background: var(--mcp-line); }
 .mcp-page .mcp-result__panel hr { margin: 6px 0 2px; }
 .mcp-page .mcp-result__tool { font: 500 13px/1.4 var(--mcp-mono); color: var(--mcp-brand-text); }
 .mcp-page .mcp-result__list { display: grid; gap: 6px; }
@@ -156,9 +196,11 @@
 .mcp-page .mcp-start { text-align: center; }
 .mcp-page .mcp-start h2 { margin-inline: auto; }
 .mcp-page .mcp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: var(--mcp-s-h) auto 0; text-align: left; }
-.mcp-page .mcp-steps li { display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--mcp-sep); padding-top: 16px; }
-.mcp-page .mcp-steps li > span { font: 500 13px/1 var(--mcp-mono); color: var(--mcp-brand-text); }
-.mcp-page .mcp-steps p { font-size: 16px; color: var(--mcp-muted); }
+.mcp-page .mcp-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "box head" "p p"; gap: 10px 16px; align-items: center; align-content: start; border-top: 1px solid var(--mcp-sep); padding-top: 20px; }
+.mcp-page .mcp-step__box { grid-area: box; width: 48px; height: 48px; display: grid; place-items: center; background: #fff; border: 1px solid var(--mcp-line); border-radius: 6px; }
+.mcp-page .mcp-step__head { grid-area: head; display: grid; gap: 2px; }
+.mcp-page .mcp-step__head span { font: 500 12px/1 var(--mcp-mono); color: var(--mcp-brand-text); }
+.mcp-page .mcp-steps p { grid-area: p; font-size: 16px; color: var(--mcp-muted); }
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .mcp-page .mcp-split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -170,7 +212,7 @@
 @media (max-width: 600px) {
   .mcp-page .mcp-benefits { grid-template-columns: minmax(0, 1fr); }
   .mcp-page .mcp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
-  .mcp-page .mcp-result { min-height: 0; }
+  .mcp-page .mcp-result { min-height: 560px; }
   .mcp-page .mcp-family li { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
   .mcp-page .mcp-family__thumb { width: 72px; height: 72px; }
 }
@@ -179,6 +221,107 @@
   .mcp-page .mcp-result__panel { animation: none; }
   .mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__out span, .mcp-page .mcp-tabs button, .mcp-page .mcp-btn { transition: none; }
 }
+/* ---------- 3 dual engine: 8 s seamless loop (classes from src/figures/engines.mjs + the HTML spine) ----------
+   0.5–1.3 s request tokens travel down both branches · 1.1–2.1 s copper highlight sweep, job token, 1.9–3.2 s signal along the
+   traces, tile warms · 1.3–3.2 s query dot and lavender band through the docs layers, 2.7–4.2 s page-turn lighting + 4/3/2 px
+   lift · 3.5–5.1 s artifact and answer chips rise · 4.5–5.8 s result tokens travel down · 5.3–6.2 s result parts reveal ·
+   hold · 7.4–8 s decay to rest. Rest state = the CSS defaults (result visible), so the loop is seamless by construction.
+   Runs only with .is-playing (on screen, tab visible, not paused). */
+.mcp-page .eg-sweep { opacity: 0; transform: translate(0, 0); }
+.mcp-page .eg-sig { stroke-dasharray: .22 1; stroke-dashoffset: .22; }
+.mcp-page .eg-dsweep { opacity: 0; transform: translate(0, 0); }
+.mcp-page .eg-job, .mcp-page .eg-chip, .mcp-page .eg-q, .mcp-page .eg-achip { opacity: 0; }
+.mcp-page .eg-dlayer { transform: translateY(0); }
+.mcp-page .mcp-engines.is-playing .eg-tok--in { animation: eg-tok 8s cubic-bezier(.45, 0, .55, 1) infinite; }
+.mcp-page .mcp-engines.is-playing .mcp-engines__wire--lv .eg-tok--in { animation-name: eg-tok-lv; }
+.mcp-page .mcp-engines.is-playing .eg-tok--out { animation: eg-tok-out 8s cubic-bezier(.45, 0, .55, 1) infinite; }
+.mcp-page .mcp-engines.is-playing .mcp-engines__wire--lv .eg-tok--out { animation-name: eg-tok-out-lv; }
+.mcp-page .mcp-engines.is-playing .eg-sweep { animation: eg-sweep 8s linear infinite; }
+.mcp-page .mcp-engines.is-playing .eg-job { animation: eg-job 8s linear infinite; }
+.mcp-page .mcp-engines.is-playing .eg-sig { animation: eg-sig 8s cubic-bezier(.45, 0, .55, 1) infinite; }
+.mcp-page .mcp-engines.is-playing .eg-tile { animation: eg-tile 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-chip { animation: eg-chip 8s cubic-bezier(.2, .9, .2, 1) infinite; }
+.mcp-page .mcp-engines.is-playing .eg-q { animation: eg-q 8s linear infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dsweep { animation: eg-dsweep 8s linear infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-3 polygon { animation: eg-page3 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-2 polygon { animation: eg-page2 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-1 polygon { animation: eg-page1 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-0 polygon { animation: eg-page0 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-3 { animation: eg-lift3 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-2 { animation: eg-lift2 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-dlayer-1 { animation: eg-lift1 8s ease-in-out infinite; }
+.mcp-page .mcp-engines.is-playing .eg-achip { animation: eg-achip 8s cubic-bezier(.2, .9, .2, 1) infinite; }
+.mcp-page .mcp-engines.is-playing .mcp-engines__part--cu { animation: eg-part 8s cubic-bezier(.2, .9, .2, 1) infinite; }
+.mcp-page .mcp-engines.is-playing .mcp-engines__part--lv { animation: eg-part-lv 8s cubic-bezier(.2, .9, .2, 1) infinite; }
+.mcp-page .mcp-engines.is-paused * { animation-play-state: paused !important; }
+@keyframes eg-tok { 0%, 6% { opacity: 0; transform: translateY(0); } 7% { opacity: 1; } 16% { opacity: 1; transform: translateY(30px); } 17%, 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes eg-tok-lv { 0%, 8% { opacity: 0; transform: translateY(0); } 9% { opacity: 1; } 18% { opacity: 1; transform: translateY(30px); } 19%, 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes eg-sweep { 0%, 14% { opacity: 0; transform: translate(0, 0); } 16% { opacity: 1; } 24% { opacity: 1; } 26% { opacity: 0; transform: translate(216.5px, 125px); } 100% { opacity: 0; transform: translate(216.5px, 125px); } }
+@keyframes eg-job { 0%, 13% { opacity: 0; transform: translate(-10.4px, -6px); } 15% { opacity: 1; transform: translate(0, 0); } 23% { opacity: 1; transform: translate(37.2px, 21.5px); } 25%, 100% { opacity: 0; transform: translate(37.2px, 21.5px); } }
+@keyframes eg-sig { 0%, 24% { stroke-dashoffset: .22; } 40% { stroke-dashoffset: -1; } 100% { stroke-dashoffset: -1; } }
+@keyframes eg-tile { 0%, 28% { fill: #FCFBF8; stroke: #CDC9C0; } 40%, 84% { fill: #F4DCC8; stroke: #B94710; } 100% { fill: #FCFBF8; stroke: #CDC9C0; } }
+@keyframes eg-chip { 0%, 44% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(0, -7px); } 55% { opacity: 1; transform: translate(0, -7px); } 59%, 100% { opacity: 0; transform: translate(0, -10px); } }
+@keyframes eg-q { 0%, 16% { opacity: 0; transform: translate(26px, -15px); } 17% { opacity: 1; transform: translate(26px, -15px); } 22% { opacity: 1; transform: translate(-19px, 11px); } 24%, 100% { opacity: 0; transform: translate(-19px, 11px); } }
+@keyframes eg-dsweep { 0%, 22% { opacity: 0; transform: translate(0, 0); } 24% { opacity: 1; } 38% { opacity: 1; } 40% { opacity: 0; transform: translate(-138.6px, 80px); } 100% { opacity: 0; transform: translate(-138.6px, 80px); } }
+@keyframes eg-page3 { 0%, 34% { stroke: #857A9C; } 40%, 78% { stroke: #9485AC; stroke-width: 1.8; } 86%, 100% { stroke: #857A9C; } }
+@keyframes eg-page2 { 0%, 38% { stroke: #857A9C; } 44%, 78% { stroke: #9485AC; stroke-width: 1.8; } 86%, 100% { stroke: #857A9C; } }
+@keyframes eg-page1 { 0%, 42% { stroke: #857A9C; } 48%, 78% { stroke: #9485AC; stroke-width: 1.8; } 86%, 100% { stroke: #857A9C; } }
+@keyframes eg-page0 { 0%, 46% { stroke: #857A9C; } 52%, 78% { stroke: #9485AC; stroke-width: 1.8; } 86%, 100% { stroke: #857A9C; } }
+@keyframes eg-lift3 { 0%, 34% { transform: translateY(0); } 40%, 60% { transform: translateY(-4px); } 70%, 100% { transform: translateY(0); } }
+@keyframes eg-lift2 { 0%, 37% { transform: translateY(0); } 43%, 60% { transform: translateY(-3px); } 70%, 100% { transform: translateY(0); } }
+@keyframes eg-lift1 { 0%, 40% { transform: translateY(0); } 46%, 60% { transform: translateY(-2px); } 70%, 100% { transform: translateY(0); } }
+@keyframes eg-achip { 0%, 50% { opacity: 0; transform: translate(0, 0); } 56% { opacity: 1; transform: translate(0, -7px); } 61% { opacity: 1; transform: translate(0, -7px); } 65%, 100% { opacity: 0; transform: translate(0, -10px); } }
+@keyframes eg-tok-out { 0%, 56% { opacity: 0; transform: translateY(0); } 57% { opacity: 1; } 66% { opacity: 1; transform: translateY(30px); } 67%, 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes eg-tok-out-lv { 0%, 62% { opacity: 0; transform: translateY(0); } 63% { opacity: 1; } 72% { opacity: 1; transform: translateY(30px); } 73%, 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes eg-part { 0% { clip-path: inset(0); } 3%, 66% { clip-path: inset(0 0 100% 0); } 72%, 100% { clip-path: inset(0); } }
+@keyframes eg-part-lv { 0% { clip-path: inset(0); } 3%, 72% { clip-path: inset(0 0 100% 0); } 78%, 100% { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mcp-page .mcp-engines *, .mcp-page .mcp-engines .eg-dlayer polygon { animation: none !important; }
+  .mcp-page .mcp-engines__motion { display: none; }
+}
+/* ---------- 4 just ask: figure styles (settled state = CSS defaults; mcp.js animates from the initial state) ---------- */
+.mcp-page .mcp-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mcp-page .mcp-result__fig { width: 100%; max-width: 380px; height: auto; margin-top: 2px; }
+.mcp-page .mcp-result__fig text { font: 500 13px var(--mcp-font); fill: var(--mcp-ink); }
+.mcp-page .mcp-result__fig .mono text, .mcp-page .mcp-result__fig text.mono { font: 500 12px var(--mcp-mono); }
+.mcp-page .mcp-result__fig .m, .mcp-page .mcp-result__fig .m text { fill: var(--mcp-muted); font-size: 11.5px; }
+.mcp-page .mcp-result__fig .ctr { text-anchor: middle; }
+.mcp-page .mcp-result__fig rect { fill: #fff; stroke: var(--mcp-line); }
+.mcp-page .mcp-result__fig rect.c { stroke: var(--mcp-copper); }
+.mcp-page .mcp-result__fig rect.hl { fill: rgba(185, 71, 16, .10); stroke: none; }
+.mcp-page .mcp-result__fig rect.mark { fill: var(--mcp-copper); stroke: none; }
+.mcp-page .mcp-result__fig line, .mcp-page .mcp-result__fig path { stroke: var(--mcp-line); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.mcp-page .mcp-result__fig .l { stroke: #DFE1E2; stroke-width: 3; }
+.mcp-page .mcp-result__fig .c { stroke: var(--mcp-copper); stroke-width: 1.5; }
+.mcp-page .mcp-result__fig .k { stroke: #9485AC; stroke-width: 1.5; }
+.mcp-page .mcp-result__fig [data-anim="draw"] { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.mcp-page .mcp-result__fig [data-anim="sweep"] { opacity: 0; }
+.mcp-page .mcp-result__fig [data-anim="clip"] { clip-path: inset(0); }
+.mcp-page .mcp-result__panel { animation: none; }
+/* ---------- 7 get started: icons + one-shot 2.1 s sequence (.is-go) ---------- */
+.mcp-page .mcp-step__icon { width: 36px; height: 36px; display: block; fill: none; stroke: #78909F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mcp-page .mcp-step__icon .st-tray, .mcp-page .mcp-step__icon .st-c1, .mcp-page .mcp-step__icon .st-seg, .mcp-page .mcp-step__icon .st-line { stroke: var(--mcp-copper); }
+.mcp-page .mcp-step__icon .st-arrow { transform: translateY(0); }
+.mcp-page .mcp-step__icon .st-c1, .mcp-page .mcp-step__icon .st-c2 { transform: translateX(0); }
+.mcp-page .mcp-step__icon .st-seg, .mcp-page .mcp-step__icon .st-bubble, .mcp-page .mcp-step__icon .st-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.mcp-page .mcp-start.is-go .st-arrow { animation: st-arrow 550ms cubic-bezier(.2, .9, .2, 1) both; }
+.mcp-page .mcp-start.is-go .st-tray { animation: st-tray 550ms ease-out both; }
+.mcp-page .mcp-start.is-go .st-seg1 { animation: st-draw 150ms 550ms ease-out both; }
+.mcp-page .mcp-start.is-go .st-c1 { animation: st-c1 550ms 700ms cubic-bezier(.2, .9, .2, 1) both; }
+.mcp-page .mcp-start.is-go .st-c2 { animation: st-c2 550ms 700ms cubic-bezier(.2, .9, .2, 1) both; }
+.mcp-page .mcp-start.is-go .st-seg2 { animation: st-draw 150ms 1250ms ease-out both; }
+.mcp-page .mcp-start.is-go .st-bubble { animation: st-draw 320ms 1400ms ease-out both; }
+.mcp-page .mcp-start.is-go .st-l1 { animation: st-draw 120ms 1720ms ease-out both; }
+.mcp-page .mcp-start.is-go .st-l2 { animation: st-draw 110ms 1840ms ease-out both; }
+@keyframes st-arrow { from { transform: translateY(-6px); } to { transform: translateY(0); } }
+@keyframes st-tray { from { stroke: #78909F; } to { stroke: #B94710; } }
+@keyframes st-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes st-c1 { from { transform: translateX(-3px); } to { transform: translateX(0); } }
+@keyframes st-c2 { from { transform: translateX(3px); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .mcp-page .mcp-start.is-go .st-arrow, .mcp-page .mcp-start.is-go .st-tray, .mcp-page .mcp-start.is-go .st-seg, .mcp-page .mcp-start.is-go .st-c1, .mcp-page .mcp-start.is-go .st-c2, .mcp-page .mcp-start.is-go .st-bubble, .mcp-page .mcp-start.is-go .st-line { animation: none; } }
+.mcp-page .mcp-result__fig .tray { stroke: var(--mcp-copper); stroke-width: 1.2; }
+.mcp-page .mcp-result__fig .cur { stroke: var(--mcp-copper); stroke-width: 1; stroke-dasharray: 3 3; }
+.mcp-page .mcp-result__fig rect.snip { fill: #FCFBF8; stroke: #9485AC; }
 </style>
 <script src="assets/mcp/hero/three.min.js" data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
 <script src="assets/mcp/hero/hero-light.js" data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
@@ -214,27 +357,75 @@
     if (v) D.addEventListener("visibilitychange", sync);
     sync();
   }
+  // 2 intent to artifact: composer cycle. type the request (40 cps) → sent flash → a dash runs each wire and lights the
+  // next row → the two artifact cards reveal → hold → rest → repeat (10 s). Timers are cleared when off screen or hidden.
   function flow(fig) {
-    if (fig.dataset.mcpInit || RM || !IO) return; fig.dataset.mcpInit = 1;
-    var steps = $$("[data-step]", fig), i = 0, timer = null, vis = false;
-    function tick() { steps.forEach(function (s, j) { s.classList.toggle("is-on", j === i); }); i = (i + 1) % steps.length; }
-    function start() { if (timer) return; i = 0; tick(); timer = setInterval(tick, 1300); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } steps.forEach(function (s) { s.classList.remove("is-on"); }); }
-    function sync() { if (vis && !D.hidden) start(); else stop(); }
+    if (fig.dataset.mcpInit || RM) return; fig.dataset.mcpInit = 1;
+    var steps = $$("[data-step]", fig), wires = $$("[data-wire]", fig), cards = $$("[data-card]", fig), txt = fig.querySelector("[data-type]");
+    var full = txt ? txt.getAttribute("data-type") : "", timers = [], typer = null, vis = false;
+    function at(ms, f) { timers.push(setTimeout(f, ms)); }
+    function reset() {
+      timers.forEach(clearTimeout); timers = []; if (typer) { clearInterval(typer); typer = null; }
+      fig.classList.remove("is-typing", "is-sent"); steps.forEach(function (s) { s.classList.remove("is-on"); }); wires.forEach(function (w) { w.classList.remove("is-live"); }); cards.forEach(function (c) { c.classList.remove("is-in"); });
+      if (txt) txt.textContent = full;
+    }
+    function run() {
+      reset(); if (txt) txt.textContent = ""; fig.classList.add("is-typing");
+      var n = 0, per = 25; // 40 characters per second
+      typer = setInterval(function () { n++; txt.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typer); typer = null; } }, per);
+      var tSent = Math.min(1400, full.length * per + 150);
+      at(tSent, function () { fig.classList.remove("is-typing"); fig.classList.add("is-sent"); steps[0].classList.add("is-on"); });
+      for (var k = 0; k < wires.length; k++) (function (k) {
+        var t = tSent + 400 + k * 650;
+        at(t, function () { wires[k].classList.add("is-live"); });
+        at(t + 320, function () { steps[k].classList.remove("is-on"); if (steps[k + 1]) steps[k + 1].classList.add("is-on"); });
+      })(k);
+      var tCards = tSent + 400 + wires.length * 650;
+      cards.forEach(function (c, i) { at(tCards + i * 220, function () { c.classList.add("is-in"); }); });
+      at(10000, run); // hold, then rest, then the next cycle
+    }
+    function sync() { if (vis && !D.hidden) { if (!timers.length) run(); } else reset(); }
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }, { threshold: .4 }).observe(fig);
     D.addEventListener("visibilitychange", sync);
   }
+  // 4 just ask: tablist + a scoped timeline per selection (Web Animations). Latest selection wins: every running
+  // animation and timer is cancelled first. Elements carry data-anim / data-t (ms); their CSS state is the settled
+  // state, so cancelling always leaves the complete result. Reduced motion: no animations, result shown at once.
   function ask(root) {
     if (root.dataset.mcpInit) return; root.dataset.mcpInit = 1;
-    var tabs = $$('[role="tab"]', root), cur = 0;
+    var tabs = $$('[role="tab"]', root), live = root.querySelector("[data-mcp-ask-live]"), cur = 0, running = [], timer = null, seen = false;
+    var EASE = "cubic-bezier(.2,.9,.2,1)";
+    function cancel() { running.forEach(function (a) { try { a.cancel(); } catch (e) {} }); running = []; if (timer) { clearTimeout(timer); timer = null; } $$(".is-fresh", root).forEach(function (p) { p.classList.remove("is-fresh"); }); }
+    function announce(panel) { if (live) live.textContent = panel.getAttribute("data-announce") || ""; }
+    function play(panel) {
+      cancel();
+      if (RM || !panel.animate) { announce(panel); return; }
+      $$("[data-anim]", panel).forEach(function (el) {
+        var kind = el.getAttribute("data-anim"), t = (el.getAttribute("data-t") || "0-1").split("-").map(Number), kf, fill = "backwards";
+        var from = (el.getAttribute("data-from") || "0,0").split(","), to = (el.getAttribute("data-to") || "0,0").split(",");
+        if (kind === "fade") kf = [{ opacity: 0 }, { opacity: 1 }];
+        else if (kind === "clip") kf = el.getAttribute("data-dir") === "x" ? [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }] : [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }];
+        else if (kind === "draw") kf = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
+        else if (kind === "move") kf = [{ transform: "translate(" + from[0] + "px," + from[1] + "px)" }, { transform: "translate(0,0)" }];
+        else if (kind === "sweep") { kf = [{ opacity: 1, transform: "translate(" + from[0] + "px," + from[1] + "px)" }, { opacity: 1, transform: "translate(" + to[0] + "px," + to[1] + "px)" }]; fill = "none"; }
+        else if (kind === "tint") kf = [{ backgroundColor: "rgba(255,242,230,0)", color: "#626970" }, { backgroundColor: "#FFF2E6", color: "#985B34" }];
+        else if (kind === "bar") { kf = [{ opacity: 1, transform: "scaleX(0)" }, { opacity: 1, transform: "scaleX(1)" }]; fill = "none"; }
+        else return;
+        running.push(el.animate(kf, { delay: t[0], duration: Math.max(1, t[1] - t[0]), easing: EASE, fill: fill }));
+      });
+      panel.classList.add("is-fresh"); // grey result dashes until the result settles
+      timer = setTimeout(function () { timer = null; panel.classList.remove("is-fresh"); announce(panel); }, 1500);
+    }
     function pick(i, focus) {
       cur = (i + tabs.length) % tabs.length;
+      var shown = null;
       tabs.forEach(function (t, j) {
         var on = j === cur, p = D.getElementById(t.getAttribute("aria-controls"));
         t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
-        if (p) p.hidden = !on;
+        if (p) { p.hidden = !on; if (on) shown = p; }
         if (on && focus) t.focus();
       });
+      if (shown) play(shown);
     }
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () { pick(i, false); });
@@ -246,11 +437,33 @@
         else if (k === "End") { e.preventDefault(); pick(tabs.length - 1, true); }
       });
     });
-    var def = root.getAttribute("data-default"), start = 0;
-    tabs.forEach(function (t, i) { if (t.getAttribute("data-id") === def) start = i; });
-    pick(start, false);
+    var def = root.getAttribute("data-default"), start0 = 0;
+    tabs.forEach(function (t, i) { if (t.getAttribute("data-id") === def) start0 = i; });
+    // show the default result at once (settled); the first time the panel comes into view, play its timeline
+    cancel(); cur = start0; tabs.forEach(function (t, j) { var on = j === cur, p = D.getElementById(t.getAttribute("aria-controls")); t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (p) p.hidden = !on; });
+    var first = function () { if (seen) return; seen = true; pick(cur, false); };
+    if (IO && !RM) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { first(); io.disconnect(); } }, { threshold: .3 }).observe(root); else first();
+    root.mcpCancel = cancel;
   }
-  function init() { $$("[data-mcp-hero]").forEach(hero); $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-ask]").forEach(ask); }
+  // 7 get started: one-shot icon sequence (CSS keyframes with delays) the first time the section is ~35 % visible
+  function start(sec) {
+    if (sec.dataset.mcpInit) return; sec.dataset.mcpInit = 1;
+    if (RM || !IO) { sec.classList.add("is-go"); return; }
+    new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { sec.classList.add("is-go"); io.disconnect(); } }, { threshold: .35 }).observe(sec);
+  }
+  // 3 dual engine: the CSS loop runs only while the figure is on screen and the tab is visible; Pause / Play control
+  function engines(fig) {
+    if (fig.dataset.mcpInit || RM) return; fig.dataset.mcpInit = 1;
+    var vis = false, paused = false, btn = D.createElement("button");
+    btn.type = "button"; btn.className = "mcp-engines__motion";
+    function label() { btn.textContent = fig.getAttribute(paused ? "data-l-play" : "data-l-pause") || (paused ? "Play" : "Pause"); btn.setAttribute("aria-pressed", String(paused)); }
+    function sync() { fig.classList.toggle("is-playing", vis && !D.hidden); fig.classList.toggle("is-paused", paused); }
+    btn.addEventListener("click", function () { paused = !paused; label(); sync(); });
+    fig.appendChild(btn); label();
+    if (IO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(fig); else { vis = true; sync(); }
+    D.addEventListener("visibilitychange", sync);
+  }
+  function init() { $$("[data-mcp-hero]").forEach(hero); $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-engines]").forEach(engines); $$("[data-mcp-ask]").forEach(ask); $$("[data-mcp-start]").forEach(start); }
   W.MCPPage = { init: init, hero: hero, flow: flow, ask: ask, reducedMotion: RM };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
   W.addEventListener("load", init);
@@ -287,15 +500,18 @@
   </div>
   <div class="mcp-split__visual">
     <div class="mcp-flow" data-mcp-flow role="img" aria-label="A request goes to your AI agent, which calls IDS-MCP; IDS-MCP runs the IDesignSpec tool suite, which produces Verilog RTL and the UVM RAL.">
-      <p class="mcp-flow__ask" data-step>“Generate Verilog RTL and the UVM RAL from this spec.”</p>
-      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <p class="mcp-flow__ask" data-step><span class="mcp-flow__sizer" aria-hidden="true">“Generate Verilog RTL and the UVM RAL from this spec.”</span><span class="mcp-flow__text" data-type="“Generate Verilog RTL and the UVM RAL from this spec.”">“Generate Verilog RTL and the UVM RAL from this spec.”</span></p>
+      <span class="mcp-flow__wire" data-wire aria-hidden="true"></span>
       <div class="mcp-flow__node" data-step><b>Your AI Agent</b><span>understands the request</span></div>
-      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <span class="mcp-flow__wire" data-wire aria-hidden="true"></span>
       <div class="mcp-flow__node mcp-flow__node--mcp" data-step><b>IDS-MCP</b><span>calls the tool over MCP</span></div>
-      <span class="mcp-flow__wire" aria-hidden="true"></span>
+      <span class="mcp-flow__wire" data-wire aria-hidden="true"></span>
       <div class="mcp-flow__node" data-step><b>IDesignSpec tool suite</b><span>carries it out</span></div>
-      <span class="mcp-flow__wire" aria-hidden="true"></span>
-      <div class="mcp-flow__out" data-step><span>Verilog RTL</span><span>UVM RAL</span></div>
+      <span class="mcp-flow__wire" data-wire aria-hidden="true"></span>
+      <div class="mcp-flow__out" data-step>
+        <span class="mcp-flow__card" data-card><b>Verilog RTL</b><i></i><i></i><i></i></span>
+        <span class="mcp-flow__card" data-card><b>UVM RAL</b><i></i><i></i><i></i></span>
+      </div>
     </div>
   </div>
 </div>
@@ -327,29 +543,91 @@
       </ul>
     </div>
   </div>
-  <div class="mcp-split__visual">
-    <figure class="mcp-engines">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Two server modules side by side: ids-mcp-suite in copper and ids-mcp-docs in silver.">
-                <g>
-          <path d="M40 150 150 86 260 150 150 214Z" fill="#E4B899"/>
-          <path d="M40 150v26l110 64v-26z" fill="#B9794F"/>
-          <path d="M150 214l110-64v26l-110 64z" fill="#9B6140"/>
-          <path d="M40 150 150 86 260 150 150 214Z M40 150v26l110 64v-26 M260 150v26l-110 64" fill="none" stroke="#8F5A3C" stroke-width="1"/>
-        </g>
-                <g>
-          <path d="M220 190 330 126 440 190 330 254Z" fill="#E6E2EE"/>
-          <path d="M220 190v26l110 64v-26z" fill="#B4ABC4"/>
-          <path d="M330 254l110-64v26l-110 64z" fill="#948AA6"/>
-          <path d="M220 190 330 126 440 190 330 254Z M220 190v26l110 64v-26 M440 190v26l-110 64" fill="none" stroke="#7F7591" stroke-width="1"/>
-        </g>
-                <ellipse cx="150" cy="248" rx="112" ry="7" fill="#171B20" opacity=".06"/>
-        <ellipse cx="330" cy="288" rx="112" ry="7" fill="#171B20" opacity=".06"/>
-      </svg>
-      <figcaption>
-        <span class="mcp-engines__cap mcp-engines__cap--suite">ids-mcp-suite</span>
-        <span class="mcp-engines__cap mcp-engines__cap--docs">ids-mcp-docs</span>
-      </figcaption>
-      <p class="mcp-dev">Temporary schematic. The premium paired-module render (brushed metal and ceramic, DESIGN.md §3) is pending.</p>
+  <div class="mcp-split__visual mcp-split__visual--sticky">
+    <figure class="mcp-engines" data-mcp-engines data-l-pause="Pause animation" data-l-play="Play animation" role="img" aria-label="One conversation sends a request to both servers: ids-mcp-suite (copper) returns tool-generated results, ids-mcp-docs (silver) answers offline. Both feed one result.">
+      <div class="mcp-engines__ask"><span>“Validate my SystemRDL.”</span><span>“Which flag generates the UVM RAL?”</span></div>
+      <div class="mcp-engines__wires"><span class="mcp-engines__wire mcp-engines__wire--cu"><i class="eg-tok eg-tok--in"></i></span><span class="mcp-engines__wire mcp-engines__wire--lv"><i class="eg-tok eg-tok--in"></i></span></div>
+      <div class="mcp-engines__modules">
+        <div class="mcp-engines__mod"><svg class="mcp-engines__svg mcp-engines__svg--suite" viewBox="0 0 300 246" aria-hidden="true" focusable="false">
+<defs><radialGradient id="eg-sh-suite"><stop offset="0" stop-color="#353B40" stop-opacity=".16"/><stop offset=".6" stop-color="#353B40" stop-opacity=".05"/><stop offset="1" stop-color="#353B40" stop-opacity="0"/></radialGradient><linearGradient id="eg-sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="eg-dsw" x1="0" x2="1"><stop offset="0" stop-color="#9485AC" stop-opacity="0"/><stop offset=".5" stop-color="#9485AC" stop-opacity=".5"/><stop offset="1" stop-color="#9485AC" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="173.38" cy="129.5" rx="202.12" ry="65.2" fill="url(#eg-sh)"/>
+<g><polygon points="32.22,112 196.76,207 196.76,199 32.22,104" fill="#C59B78" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="196.76,207 314.54,139 314.54,131 196.76,199" fill="#9D6946" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,36 314.54,131 196.76,199 32.22,104" fill="#D8B498" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polyline points="32.22,104 150,36 314.54,131" fill="none" stroke="#F0D9C6" stroke-width="1" stroke-opacity=".9"/></g>
+<g><polygon points="47.81,104 196.76,190 196.76,174 47.81,88" fill="#C59B78" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="196.76,190 298.95,131 298.95,115 196.76,174" fill="#9D6946" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,29 298.95,115 196.76,174 47.81,88" fill="#D8B498" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polyline points="47.81,88 150,29 298.95,115" fill="none" stroke="#F0D9C6" stroke-width="1" stroke-opacity=".9"/></g>
+<g><polygon points="56.47,88 196.76,169 196.76,165 56.47,84" fill="#D8B498" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="196.76,169 290.29,115 290.29,111 196.76,165" fill="#C59B78" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,30 290.29,111 196.76,165 56.47,84" fill="#F0D9C6" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polyline points="56.47,84 150,30 290.29,111" fill="none" stroke="#F0D9C6" stroke-width="1" stroke-opacity=".9"/></g>
+<clipPath id="eg-clip-suite"><polygon points="150,30 290.29,111 196.76,165 56.47,84"/></clipPath>
+<polygon points="150,36 279.9,111 196.76,159 66.86,84" fill="none" stroke="#8A5A3C" stroke-opacity=".35" stroke-width="1"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="174.25,46 160.39,54 191.57,72 179.44,79" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="196.76,59 182.91,67 200.23,77 188.1,84" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="240.06,84 226.21,92 208.89,82 196.76,89" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="262.58,97 248.72,105 217.55,87 205.42,94" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="267.78,122 230.54,100.5 217.55,108 205.42,101" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="248.72,133 211.49,111.5 208.89,113 196.76,106" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="227.94,145 190.7,123.5 200.23,118 188.1,111" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="208.89,156 171.65,134.5 191.57,123 179.44,116" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="99.77,107 113.63,99 137.88,113 150,106" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="156.93,140 170.78,132 155.2,123 167.32,116" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="122.29,48 159.53,69.5 155.2,72 167.32,79" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline points="80.72,72 117.96,93.5 137.88,82 150,89" stroke="#8A5A3C" stroke-opacity=".55" stroke-width="1.2"/>
+<polyline class="eg-sig" points="174.25,46 160.39,54 191.57,72 179.44,79" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="196.76,59 182.91,67 200.23,77 188.1,84" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="240.06,84 226.21,92 208.89,82 196.76,89" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="262.58,97 248.72,105 217.55,87 205.42,94" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="267.78,122 230.54,100.5 217.55,108 205.42,101" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="248.72,133 211.49,111.5 208.89,113 196.76,106" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="227.94,145 190.7,123.5 200.23,118 188.1,111" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="208.89,156 171.65,134.5 191.57,123 179.44,116" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="99.77,107 113.63,99 137.88,113 150,106" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="156.93,140 170.78,132 155.2,123 167.32,116" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="122.29,48 159.53,69.5 155.2,72 167.32,79" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+<polyline class="eg-sig" points="80.72,72 117.96,93.5 137.88,82 150,89" pathLength="1" stroke="#B94710" stroke-width="1.8"/>
+</g>
+<circle cx="174.25" cy="46" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="196.76" cy="59" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="240.06" cy="84" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="262.58" cy="97" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="267.78" cy="122" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="248.72" cy="133" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="227.94" cy="145" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="208.89" cy="156" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="99.77" cy="107" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="156.93" cy="140" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="122.29" cy="48" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<circle cx="80.72" cy="72" r="1.8" fill="#F0D9C6" stroke="#8A5A3C" stroke-width=".8"/>
+<g class="eg-tilebox"><polygon points="135.28,97.5 173.38,119.5 173.38,114.5 135.28,92.5" fill="#D8B498" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="173.38,119.5 211.49,97.5 211.49,92.5 173.38,114.5" fill="#C59B78" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polygon points="173.38,70.5 211.49,92.5 173.38,114.5 135.28,92.5" fill="#FCFBF8" stroke="#8A5A3C" stroke-width="1" stroke-linejoin="round"/><polyline points="135.28,92.5 173.38,70.5 211.49,92.5" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".9"/></g>
+<polygon class="eg-tile" points="173.38,75.5 202.83,92.5 173.38,109.5 143.94,92.5" fill="#FCFBF8" stroke="#CDC9C0" stroke-width="1"/>
+<g clip-path="url(#eg-clip-suite)"><polygon class="eg-sweep" points="96.31,-1 130.95,19 37.42,73 2.78,53" fill="url(#eg-sw)"/></g>
+<polygon class="eg-job" points="122.29,45 127.48,48 122.29,51 117.09,48" fill="#B94710" stroke="#fff" stroke-width=".6"/>
+<g class="eg-chip"><polygon points="171.65,84.5 185.51,92.5 175.11,98.5 161.26,90.5" fill="#FCFBF8" stroke="#B94710" stroke-width="1"/><line x1="175.65" y1="87.5" x2="183.51" y2="95.5" stroke="#B94710" stroke-width=".8" stroke-opacity=".7"/></g>
+</svg><span class="mcp-engines__cap mcp-engines__cap--suite">ids-mcp-suite</span></div>
+        <div class="mcp-engines__mod"><svg class="mcp-engines__svg mcp-engines__svg--docs" viewBox="0 0 300 212" aria-hidden="true" focusable="false">
+<defs><radialGradient id="eg-sh-docs"><stop offset="0" stop-color="#353B40" stop-opacity=".16"/><stop offset=".6" stop-color="#353B40" stop-opacity=".05"/><stop offset="1" stop-color="#353B40" stop-opacity="0"/></radialGradient><linearGradient id="eg-sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="eg-dsw" x1="0" x2="1"><stop offset="0" stop-color="#9485AC" stop-opacity="0"/><stop offset=".5" stop-color="#9485AC" stop-opacity=".5"/><stop offset="1" stop-color="#9485AC" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="168.19" cy="117.5" rx="172.36" ry="55.6" fill="url(#eg-sh)"/>
+<g><polygon points="47.81,103 186.37,183 186.37,175 47.81,95" fill="#CFC9DB" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="186.37,183 288.56,124 288.56,116 186.37,175" fill="#A99DBE" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,36 288.56,116 186.37,175 47.81,95" fill="#EDEBF2" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polyline points="47.81,95 150,36 288.56,116" fill="none" stroke="#FBFAFD" stroke-width="1" stroke-opacity=".9"/></g>
+<g class="eg-dlayer eg-dlayer-0"><polygon points="61.67,95 186.37,167 186.37,162 61.67,90" fill="#CFC9DB" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="186.37,167 274.7,116 274.7,111 186.37,162" fill="#A99DBE" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,39 274.7,111 186.37,162 61.67,90" fill="#EDEBF2" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polyline points="61.67,90 150,39 274.7,111" fill="none" stroke="#FBFAFD" stroke-width="1" stroke-opacity=".9"/></g>
+<g class="eg-dlayer eg-dlayer-1"><polygon points="72.06,90 186.37,156 186.37,151 72.06,85" fill="#CFC9DB" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="186.37,156 264.31,111 264.31,106 186.37,151" fill="#A99DBE" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,40 264.31,106 186.37,151 72.06,85" fill="#EDEBF2" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polyline points="72.06,85 150,40 264.31,106" fill="none" stroke="#FBFAFD" stroke-width="1" stroke-opacity=".9"/></g>
+<g class="eg-dlayer eg-dlayer-2"><polygon points="82.45,85 186.37,145 186.37,140 82.45,80" fill="#CFC9DB" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="186.37,145 253.92,106 253.92,101 186.37,140" fill="#A99DBE" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,41 253.92,101 186.37,140 82.45,80" fill="#EDEBF2" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polyline points="82.45,80 150,41 253.92,101" fill="none" stroke="#FBFAFD" stroke-width="1" stroke-opacity=".9"/></g>
+<g class="eg-dlayer eg-dlayer-3"><polygon points="92.84,80 186.37,134 186.37,129 92.84,75" fill="#CFC9DB" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="186.37,134 243.53,101 243.53,96 186.37,129" fill="#A99DBE" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polygon points="150,42 243.53,96 186.37,129 92.84,75" fill="#EDEBF2" stroke="#857A9C" stroke-width="1" stroke-linejoin="round"/><polyline points="92.84,75 150,42 243.53,96" fill="none" stroke="#FBFAFD" stroke-width="1" stroke-opacity=".9"/></g>
+<clipPath id="eg-clip-docs"><polygon points="150,42 243.53,96 186.37,129 92.84,75"/></clipPath>
+<g fill="none" stroke="#857A9C" stroke-opacity=".55" stroke-width="1">
+<line x1="150" y1="50" x2="229.67" y2="96"/>
+<line x1="143.07" y1="54" x2="222.74" y2="100"/>
+<line x1="136.14" y1="58" x2="215.82" y2="104"/>
+<line x1="129.22" y1="62" x2="208.89" y2="108"/>
+<line x1="122.29" y1="66" x2="201.96" y2="112"/>
+<line x1="115.36" y1="70" x2="195.03" y2="116"/>
+<line x1="108.43" y1="74" x2="188.1" y2="120"/>
+</g>
+<g clip-path="url(#eg-clip-docs)"><polygon class="eg-dsweep" points="203.69,11 297.22,65 278.17,76 184.64,22" fill="url(#eg-dsw)"/></g>
+<circle class="eg-q" cx="233.14" cy="91" r="2.6" fill="#9485AC" stroke="#fff" stroke-width=".6"/>
+<g class="eg-achip"><polygon points="182.91,100 196.76,108 186.37,114 172.52,106" fill="#FCFBF8" stroke="#9485AC" stroke-width="1"/><line x1="186.91" y1="103" x2="194.76" y2="111" stroke="#9485AC" stroke-width=".8" stroke-opacity=".8"/></g>
+</svg><span class="mcp-engines__cap mcp-engines__cap--docs">ids-mcp-docs</span></div>
+      </div>
+      <div class="mcp-engines__wires"><span class="mcp-engines__wire mcp-engines__wire--cu"><i class="eg-tok eg-tok--out"></i></span><span class="mcp-engines__wire mcp-engines__wire--lv"><i class="eg-tok eg-tok--out"></i></span></div>
+      <div class="mcp-engines__result">
+        <div class="mcp-engines__part mcp-engines__part--cu"><b>Tool-generated results</b><i></i><i></i></div>
+        <div class="mcp-engines__part mcp-engines__part--lv"><b>Answered offline</b><i></i><i></i></div>
+      </div>
     </figure>
   </div>
 </div>
@@ -374,75 +652,112 @@
   <div class="mcp-split__visual">
     <div class="mcp-result">
       <p class="mcp-result__label">Ask your agents</p>
-      <div class="mcp-result__panel" id="mcp-panel-validate" role="tabpanel" aria-labelledby="mcp-tab-validate" hidden>
-        <blockquote class="mcp-result__ask">“Validate my SystemRDL.” / “Check this register spec for errors.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-validate" role="tabpanel" aria-labelledby="mcp-tab-validate" data-announce="Validate: Syntax and design errors in the specification, reported back to the agent. No files are written." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Validate</span> <span class="w" data-anim="fade" data-t="28-168">my</span> <span class="w" data-anim="fade" data-t="56-196">SystemRDL.”</span> <span class="w" data-anim="fade" data-t="84-224">/</span> <span class="w" data-anim="fade" data-t="112-252">“Check</span> <span class="w" data-anim="fade" data-t="140-280">this</span> <span class="w" data-anim="fade" data-t="168-308">register</span> <span class="w" data-anim="fade" data-t="196-336">spec</span> <span class="w" data-anim="fade" data-t="224-364">for</span> <span class="w" data-anim="fade" data-t="252-392">errors.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">check_spec</p>
-        <ul class="mcp-result__list"><li>Syntax and design errors in the specification, reported back to the agent.</li><li>No files are written.</li></ul>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">check_spec</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Illustrative SystemRDL rows with two diagnostic markers"><rect x="8" y="8" width="344" height="134" rx="3"/>
+     <g class="mono"><text x="22" y="32">addrmap top {</text><text x="22" y="52">  reg ctrl {</text><text x="22" y="72">    field { sw = rw; hw = r; } enable;</text><text x="22" y="92">  };</text><text x="22" y="112">};</text></g>
+     <rect class="hl" data-anim="sweep" data-t="450-950" data-from="0,-18" data-to="0,84" x="14" y="22" width="332" height="16"/>
+     <g data-anim="fade" data-t="950-1050"><rect class="mark" x="330" y="43" width="8" height="8"/></g>
+     <g data-anim="fade" data-t="1030-1130"><rect class="mark" x="330" y="63" width="8" height="8"/></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">Syntax and design errors in the specification, reported back to the agent.</li><li data-anim="fade" data-t="1220-1470">No files are written.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-generate" role="tabpanel" aria-labelledby="mcp-tab-generate" hidden>
-        <blockquote class="mcp-result__ask">“Generate Verilog RTL and the UVM RAL from this spec.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-generate" role="tabpanel" aria-labelledby="mcp-tab-generate" data-announce="Generate: Synthesizable Verilog RTL for the register block. A standard UVM RAL model." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Generate</span> <span class="w" data-anim="fade" data-t="28-168">Verilog</span> <span class="w" data-anim="fade" data-t="56-196">RTL</span> <span class="w" data-anim="fade" data-t="84-224">and</span> <span class="w" data-anim="fade" data-t="112-252">the</span> <span class="w" data-anim="fade" data-t="140-280">UVM</span> <span class="w" data-anim="fade" data-t="168-308">RAL</span> <span class="w" data-anim="fade" data-t="196-336">from</span> <span class="w" data-anim="fade" data-t="224-364">this</span> <span class="w" data-anim="fade" data-t="252-392">spec.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">generate_rtl · generate_uvm</p>
-        <ul class="mcp-result__list"><li>Synthesizable Verilog RTL for the register block.</li><li>A standard UVM RAL model.</li></ul>
-        <svg class="mcp-result__fig" viewBox="0 0 360 96" aria-hidden="true"><rect x="8" y="16" width="160" height="64" rx="3"/><rect x="192" y="16" width="160" height="64" rx="3"/><line class="c" x1="8" y1="16" x2="168" y2="16"/><line class="c" x1="192" y1="16" x2="352" y2="16"/><text x="88" y="53" text-anchor="middle">Verilog RTL</text><text x="272" y="53" text-anchor="middle">UVM RAL</text></svg>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">generate_rtl · generate_uvm</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Two generated artifacts, Verilog RTL and UVM RAL, placed in a tray"><path class="tray" d="M8 124v12a4 4 0 0 0 4 4h336a4 4 0 0 0 4-4v-12"/>
+     <g data-anim="move" data-t="900-1200" data-from="0,-16"><g data-anim="clip" data-t="450-800"><rect x="16" y="26" width="156" height="102" rx="3"/><line class="c" x1="16" y1="27" x2="172" y2="27"/><text x="26" y="45">Verilog RTL</text><line class="l" x1="26" y1="58" x2="136" y2="58"/><line class="l" x1="26" y1="68" x2="106" y2="68"/><line class="l" x1="26" y1="78" x2="146" y2="78"/><line class="l" x1="26" y1="88" x2="96" y2="88"/><line class="l" x1="26" y1="98" x2="126" y2="98"/><line class="l" x1="26" y1="108" x2="86" y2="108"/></g></g>
+     <g data-anim="move" data-t="1000-1300" data-from="0,-16"><g data-anim="clip" data-t="600-950"><rect x="188" y="26" width="156" height="102" rx="3"/><line class="c" x1="188" y1="27" x2="344" y2="27"/><text x="198" y="45">UVM RAL</text><line class="l" x1="198" y1="58" x2="298" y2="58"/><line class="l" x1="198" y1="68" x2="318" y2="68"/><line class="l" x1="198" y1="78" x2="268" y2="78"/><line class="l" x1="198" y1="88" x2="308" y2="88"/><line class="l" x1="198" y1="98" x2="278" y2="98"/><line class="l" x1="198" y1="108" x2="258" y2="108"/></g></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">Synthesizable Verilog RTL for the register block.</li><li data-anim="fade" data-t="1220-1470">A standard UVM RAL model.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-connect" role="tabpanel" aria-labelledby="mcp-tab-connect" hidden>
-        <blockquote class="mcp-result__ask">“Connect Block1 and Block2 using the APB bus.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-connect" role="tabpanel" aria-labelledby="mcp-tab-connect" data-announce="Connect blocks: IDS-Integrate connects the two blocks over APB." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Connect</span> <span class="w" data-anim="fade" data-t="35-175">Block1</span> <span class="w" data-anim="fade" data-t="70-210">and</span> <span class="w" data-anim="fade" data-t="105-245">Block2</span> <span class="w" data-anim="fade" data-t="140-280">using</span> <span class="w" data-anim="fade" data-t="175-315">the</span> <span class="w" data-anim="fade" data-t="210-350">APB</span> <span class="w" data-anim="fade" data-t="245-385">bus.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">integrate_run</p>
-        <ul class="mcp-result__list"><li>IDS-Integrate connects the two blocks over APB.</li></ul>
-        <svg class="mcp-result__fig" viewBox="0 0 360 96" aria-hidden="true"><rect x="8" y="24" width="104" height="48" rx="3"/><rect x="248" y="24" width="104" height="48" rx="3"/><line class="c" x1="112" y1="48" x2="248" y2="48"/><text x="60" y="53" text-anchor="middle">Block1</text><text x="300" y="53" text-anchor="middle">Block2</text><text class="m" x="180" y="40" text-anchor="middle">APB</text></svg>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">integrate_run</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Block1 connected to Block2 over APB"><rect x="16" y="50" width="104" height="48" rx="3"/><rect x="240" y="50" width="104" height="48" rx="3"/><text x="68" y="79" class="ctr">Block1</text><text x="292" y="79" class="ctr">Block2</text>
+     <line class="c" data-anim="draw" data-t="450-900" pathLength="1" x1="120" y1="74" x2="240" y2="74"/>
+     <g data-anim="fade" data-t="900-1100"><text x="180" y="66" class="ctr m">APB</text></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">IDS-Integrate connects the two blocks over APB.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-bulk" role="tabpanel" aria-labelledby="mcp-tab-bulk" hidden>
-        <blockquote class="mcp-result__ask">“Connect all the blocks that have the same ports and buses.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-bulk" role="tabpanel" aria-labelledby="mcp-tab-bulk" data-announce="Connect in bulk: Every block with matching ports and buses is connected in one run." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Connect</span> <span class="w" data-anim="fade" data-t="25-165">all</span> <span class="w" data-anim="fade" data-t="51-191">the</span> <span class="w" data-anim="fade" data-t="76-216">blocks</span> <span class="w" data-anim="fade" data-t="102-242">that</span> <span class="w" data-anim="fade" data-t="127-267">have</span> <span class="w" data-anim="fade" data-t="153-293">the</span> <span class="w" data-anim="fade" data-t="178-318">same</span> <span class="w" data-anim="fade" data-t="204-344">ports</span> <span class="w" data-anim="fade" data-t="229-369">and</span> <span class="w" data-anim="fade" data-t="255-395">buses.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">integrate_run</p>
-        <ul class="mcp-result__list"><li>Every block with matching ports and buses is connected in one run.</li></ul>
-        <svg class="mcp-result__fig" viewBox="0 0 360 120" aria-hidden="true"><rect x="8" y="8" width="96" height="30" rx="3"/><rect x="8" y="45" width="96" height="30" rx="3"/><rect x="8" y="82" width="96" height="30" rx="3"/><text x="56" y="28" text-anchor="middle">Block1</text><text x="56" y="65" text-anchor="middle">Block2</text><text x="56" y="102" text-anchor="middle">Block3</text><path d="M104 23H150V97H104M150 60H200"/><line class="c" x1="200" y1="60" x2="352" y2="60"/><text class="m" x="276" y="52" text-anchor="middle">same ports and buses</text></svg>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">integrate_run</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Three blocks joined to one shared bus"><rect x="16" y="14" width="96" height="30" rx="3"/><rect x="16" y="60" width="96" height="30" rx="3"/><rect x="16" y="106" width="96" height="30" rx="3"/><text x="64" y="33" class="ctr">Block1</text><text x="64" y="79" class="ctr">Block2</text><text x="64" y="125" class="ctr">Block3</text>
+     <path data-anim="draw" data-t="450-700" pathLength="1" d="M112 29H160"/>
+     <path data-anim="draw" data-t="600-850" pathLength="1" d="M112 75H160"/>
+     <path data-anim="draw" data-t="750-1000" pathLength="1" d="M112 121H160"/>
+     <path data-anim="draw" data-t="800-1050" pathLength="1" d="M160 29V121M160 75H200"/>
+     <line class="c" data-anim="draw" data-t="900-1100" pathLength="1" x1="200" y1="75" x2="344" y2="75"/>
+     <g data-anim="fade" data-t="1000-1150"><text x="272" y="67" class="ctr m">same ports and buses</text></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">Every block with matching ports and buses is connected in one run.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-restructure" role="tabpanel" aria-labelledby="mcp-tab-restructure" hidden>
-        <blockquote class="mcp-result__ask">“Move Block1 inside a new block named dummy.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-restructure" role="tabpanel" aria-labelledby="mcp-tab-restructure" data-announce="Restructure: The hierarchy is restructured: Block1 now sits inside dummy." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Move</span> <span class="w" data-anim="fade" data-t="35-175">Block1</span> <span class="w" data-anim="fade" data-t="70-210">inside</span> <span class="w" data-anim="fade" data-t="105-245">a</span> <span class="w" data-anim="fade" data-t="140-280">new</span> <span class="w" data-anim="fade" data-t="175-315">block</span> <span class="w" data-anim="fade" data-t="210-350">named</span> <span class="w" data-anim="fade" data-t="245-385">dummy.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">integrate_run</p>
-        <ul class="mcp-result__list"><li>The hierarchy is restructured: Block1 now sits inside dummy.</li></ul>
-        <svg class="mcp-result__fig" viewBox="0 0 360 110" aria-hidden="true"><rect x="8" y="8" width="344" height="94" rx="3"/><rect class="c" x="120" y="44" width="120" height="40" rx="3"/><text x="24" y="30">dummy</text><text x="180" y="69" text-anchor="middle">Block1</text></svg>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">integrate_run</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Block1 moved inside a new block named dummy"><g data-anim="fade" data-t="450-650"><rect x="120" y="36" width="224" height="100" rx="3"/><text x="134" y="58">dummy</text></g>
+     <g data-anim="move" data-t="600-1050" data-from="-104,-24"><rect x="176" y="72" width="112" height="40" rx="3" class="c"/><text x="232" y="97" class="ctr">Block1</text></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">The hierarchy is restructured: Block1 now sits inside dummy.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-inputs" role="tabpanel" aria-labelledby="mcp-tab-inputs" hidden>
-        <blockquote class="mcp-result__ask">“Read this filelist and use it for the integration.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-inputs" role="tabpanel" aria-labelledby="mcp-tab-inputs" data-announce="Read inputs: The RTL sources named in the filelist become the inputs of the integration." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Read</span> <span class="w" data-anim="fade" data-t="31-171">this</span> <span class="w" data-anim="fade" data-t="62-202">filelist</span> <span class="w" data-anim="fade" data-t="93-233">and</span> <span class="w" data-anim="fade" data-t="124-264">use</span> <span class="w" data-anim="fade" data-t="156-296">it</span> <span class="w" data-anim="fade" data-t="187-327">for</span> <span class="w" data-anim="fade" data-t="218-358">the</span> <span class="w" data-anim="fade" data-t="249-389">integration.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">integrate_run</p>
-        <ul class="mcp-result__list"><li>The RTL sources named in the filelist become the inputs of the integration.</li></ul>
-        <svg class="mcp-result__fig" viewBox="0 0 360 110" aria-hidden="true"><rect x="8" y="8" width="112" height="94" rx="3"/><text x="64" y="30" text-anchor="middle">filelist</text><line x1="24" y1="48" x2="104" y2="48"/><line x1="24" y1="64" x2="104" y2="64"/><line x1="24" y1="80" x2="104" y2="80"/><line class="c" x1="120" y1="55" x2="200" y2="55"/><rect x="200" y="31" width="152" height="48" rx="3"/><text x="276" y="60" text-anchor="middle">RTL sources</text></svg>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">integrate_run</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Four RTL files from the filelist become the integration inputs"><rect x="8" y="12" width="128" height="126" rx="3"/><text x="20" y="31">filelist</text>
+     <g class="mono"><g data-anim="fade" data-t="450-600"><text x="20" y="56">top.v</text></g><g data-anim="fade" data-t="550-700"><text x="20" y="76">block1.v</text></g><g data-anim="fade" data-t="650-800"><text x="20" y="96">block2.v</text></g><g data-anim="fade" data-t="750-900"><text x="20" y="116">apb_if.v</text></g></g>
+     <rect class="hl" data-anim="sweep" data-t="800-1000" data-from="0,0" data-to="0,0" x="14" y="44" width="116" height="78"/>
+     <line class="c" data-anim="draw" data-t="900-1050" pathLength="1" x1="136" y1="75" x2="214" y2="75"/>
+     <g data-anim="fade" data-t="1000-1150"><rect x="214" y="51" width="138" height="48" rx="3"/><text x="283" y="79" class="ctr">RTL sources</text></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">The RTL sources named in the filelist become the inputs of the integration.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-verify" role="tabpanel" aria-labelledby="mcp-tab-verify" hidden>
-        <blockquote class="mcp-result__ask">“Scaffold a UVM environment for this block and run the simulation.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-verify" role="tabpanel" aria-labelledby="mcp-tab-verify" data-announce="Verify: A complete UVM ARV-Sim verification environment. The testbench runs on Questa, Xcelium, Riviera or VCS." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Scaffold</span> <span class="w" data-anim="fade" data-t="25-165">a</span> <span class="w" data-anim="fade" data-t="51-191">UVM</span> <span class="w" data-anim="fade" data-t="76-216">environment</span> <span class="w" data-anim="fade" data-t="102-242">for</span> <span class="w" data-anim="fade" data-t="127-267">this</span> <span class="w" data-anim="fade" data-t="153-293">block</span> <span class="w" data-anim="fade" data-t="178-318">and</span> <span class="w" data-anim="fade" data-t="204-344">run</span> <span class="w" data-anim="fade" data-t="229-369">the</span> <span class="w" data-anim="fade" data-t="255-395">simulation.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">generate_arv_sim · run_simulation</p>
-        <ul class="mcp-result__list"><li>A complete UVM ARV-Sim verification environment.</li><li>The testbench runs on Questa, Xcelium, Riviera or VCS.</li></ul>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">generate_arv_sim · run_simulation</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Illustrative APB handshake waveform: pclk, psel, penable, pready"><g class="mono m"><text x="10" y="32">pclk</text><text x="10" y="66">psel</text><text x="10" y="100">penable</text><text x="10" y="134">pready</text></g>
+     <g data-anim="clip" data-dir="x" data-t="450-1100">
+       <path d="M72 38V22h20v16h20V22h20v16h20V22h20v16h20V22h20v16h20V22h20v16h20V22h20v16h20V22h20v16h20V22h20v16h10"/>
+       <path class="c" d="M72 72h60V56h160v16h58"/>
+       <path class="c" d="M72 106h100V90h120v16h58"/>
+       <path d="M72 140h160v-16h60v16h58"/>
+     </g>
+     <line class="cur" data-anim="sweep" data-t="450-1100" data-from="0,0" data-to="280,0" x1="72" y1="16" x2="72" y2="144"/></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">A complete UVM ARV-Sim verification environment.</li><li data-anim="fade" data-t="1220-1470">The testbench runs on Questa, Xcelium, Riviera or VCS.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-formal" role="tabpanel" aria-labelledby="mcp-tab-formal" hidden>
-        <blockquote class="mcp-result__ask">“Scaffold the formal assertions and run them.”</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-formal" role="tabpanel" aria-labelledby="mcp-tab-formal" data-announce="Formal: SystemVerilog formal assertions (ARV-Formal). Formal verification runs with JasperGold or OneSpin." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Scaffold</span> <span class="w" data-anim="fade" data-t="40-180">the</span> <span class="w" data-anim="fade" data-t="80-220">formal</span> <span class="w" data-anim="fade" data-t="120-260">assertions</span> <span class="w" data-anim="fade" data-t="160-300">and</span> <span class="w" data-anim="fade" data-t="200-340">run</span> <span class="w" data-anim="fade" data-t="240-380">them.”</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">generate_arv_formal · run_formal</p>
-        <ul class="mcp-result__list"><li>SystemVerilog formal assertions (ARV-Formal).</li><li>Formal verification runs with JasperGold or OneSpin.</li></ul>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">generate_arv_formal · run_formal</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Illustrative SystemVerilog assertion for the APB enable phase"><rect x="8" y="8" width="344" height="134" rx="3"/>
+     <g class="mono"><g data-anim="fade" data-t="450-650"><text x="22" y="44">assert property (@(posedge pclk)</text></g>
+     <g data-anim="fade" data-t="650-850"><text x="44" y="72">psel &amp;&amp; !penable |=&gt; penable</text></g>
+     <g data-anim="fade" data-t="850-1000"><text x="22" y="100">);</text></g></g>
+     <g data-anim="fade" data-t="950-1100"><line class="c" x1="44" y1="78" x2="156" y2="78"/><line class="k" x1="188" y1="78" x2="246" y2="78"/><text x="44" y="124" class="m">condition</text><text x="188" y="124" class="m">consequence</text></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">SystemVerilog formal assertions (ARV-Formal).</li><li data-anim="fade" data-t="1220-1470">Formal verification runs with JasperGold or OneSpin.</li></ul>
       </div>
-      <div class="mcp-result__panel" id="mcp-panel-lookup" role="tabpanel" aria-labelledby="mcp-tab-lookup" hidden>
-        <blockquote class="mcp-result__ask">“Which flag generates the UVM RAL?” (answered offline)</blockquote>
+      <div class="mcp-result__panel" id="mcp-panel-lookup" role="tabpanel" aria-labelledby="mcp-tab-lookup" data-announce="Look it up: The flag's help entry: arguments, description and section, from the embedded IDS-Batch documentation. Answered offline by ids-mcp-docs." hidden>
+        <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Which</span> <span class="w" data-anim="fade" data-t="35-175">flag</span> <span class="w" data-anim="fade" data-t="70-210">generates</span> <span class="w" data-anim="fade" data-t="105-245">the</span> <span class="w" data-anim="fade" data-t="140-280">UVM</span> <span class="w" data-anim="fade" data-t="175-315">RAL?”</span> <span class="w" data-anim="fade" data-t="210-350">(answered</span> <span class="w" data-anim="fade" data-t="245-385">offline)</span></blockquote>
         <hr>
         <p class="mcp-result__label">Engineering result</p>
-        <p class="mcp-result__tool">explain_flag · search_idsbatch_docs</p>
-        <ul class="mcp-result__list"><li>The flag's help entry: arguments, description and section, from the embedded IDS-Batch documentation.</li><li>Answered offline by ids-mcp-docs.</li></ul>
-        <svg class="mcp-result__fig" viewBox="0 0 360 96" aria-hidden="true"><rect x="8" y="8" width="344" height="80" rx="3"/><line class="c" x1="8" y1="8" x2="352" y2="8"/><text x="24" y="36">IDS-Batch documentation</text><line x1="24" y1="52" x2="300" y2="52"/><line x1="24" y1="66" x2="240" y2="66"/></svg>
+        <p class="mcp-result__tool" data-anim="fade" data-t="180-450"><span class="mcp-result__chip" data-anim="tint" data-t="450-700">explain_flag · search_idsbatch_docs</span><i class="mcp-result__bar" data-anim="bar" data-t="450-1100"></i></p>
+        <svg class="mcp-result__fig" viewBox="0 0 360 150" role="img" aria-label="Documentation excerpt with the relevant line highlighted and its entry expanded"><rect x="8" y="8" width="344" height="134" rx="3"/><line class="c" x1="8" y1="9" x2="352" y2="9"/><text x="22" y="32">IDS-Batch documentation</text>
+     <g data-anim="fade" data-t="450-700"><line class="l" x1="22" y1="52" x2="300" y2="52"/><line class="l" x1="22" y1="66" x2="250" y2="66"/></g>
+     <g data-anim="fade" data-t="750-950"><rect class="hl" x="14" y="72" width="332" height="14"/><rect class="mark" x="14" y="72" width="3" height="14"/><line class="k" x1="22" y1="80" x2="320" y2="80"/></g>
+     <g data-anim="clip" data-t="1000-1300"><rect x="22" y="94" width="316" height="40" rx="3" class="snip"/><line class="l" x1="34" y1="108" x2="300" y2="108"/><line class="l" x1="34" y1="120" x2="220" y2="120"/></g></svg>
+        <ul class="mcp-result__list"><li data-anim="fade" data-t="1100-1350">The flag's help entry: arguments, description and section, from the embedded IDS-Batch documentation.</li><li data-anim="fade" data-t="1220-1470">Answered offline by ids-mcp-docs.</li></ul>
       </div>
+      <p class="mcp-vh" aria-live="polite" data-mcp-ask-live></p>
       <p class="mcp-result__foot">Illustrative example, not a live run. Results describe what the named tool produces.</p>
     </div>
   </div>
@@ -486,12 +801,36 @@
 </div>
 </section>
 <section id="mcp-start" class="mcp-page mcp-start mcp-neutral">
-<div class="mcp-wrap mcp-start">
+<div class="mcp-wrap mcp-start" data-mcp-start>
   <h2>Get started</h2>
   <ol class="mcp-steps">
-    <li><span>1</span><h3>Download</h3><p>Download IDS-MCP from the link below.</p></li>
-    <li><span>2</span><h3>Connect</h3><p>Connect the server to your AI agents.</p></li>
-    <li><span>3</span><h3>Ask</h3><p>Ask your first question, such as “Validate my SystemRDL.”</p></li>
+    <li>
+      <span class="mcp-step__box"><svg class="mcp-step__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <g class="st-arrow"><path d="M24 8v22"/><path d="M15 21l9 9 9-9"/></g>
+        <path class="st-tray" d="M9 30v7a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-7"/>
+      </svg></span>
+      <div class="mcp-step__head"><span>1</span><h3>Download</h3></div>
+      <p>Download IDS-MCP from the link below.</p>
+    </li>
+    <li>
+      <span class="mcp-step__box"><svg class="mcp-step__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path class="st-seg st-seg1" pathLength="1" d="M3 24h7"/>
+        <g class="st-c1"><path d="M10 15h8a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-8z"/><path d="M24 20h4M24 28h4"/></g>
+        <g class="st-c2"><path d="M38 15h-7a6 6 0 0 0-6 6v6a6 6 0 0 0 6 6h7z"/></g>
+        <path class="st-seg st-seg2" pathLength="1" d="M38 24h7"/>
+      </svg></span>
+      <div class="mcp-step__head"><span>2</span><h3>Connect</h3></div>
+      <p>Connect the server to your AI agents.</p>
+    </li>
+    <li>
+      <span class="mcp-step__box"><svg class="mcp-step__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path class="st-bubble" pathLength="1" d="M12 9h24a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H23l-7 6v-6h-4a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/>
+        <path class="st-line st-l1" pathLength="1" d="M16 19h16"/>
+        <path class="st-line st-l2" pathLength="1" d="M16 25h10"/>
+      </svg></span>
+      <div class="mcp-step__head"><span>3</span><h3>Ask</h3></div>
+      <p>Ask your first question, such as “Validate my SystemRDL.”</p>
+    </li>
   </ol>
   <div class="mcp-ctas mcp-ctas--center">
     <a class="mcp-btn" href="#">Download IDS-MCP</a>
