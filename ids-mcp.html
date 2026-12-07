@@ -54,33 +54,35 @@
 .mcp-page .mcp-split--rev .mcp-split__text { justify-self: end; }
 /* development notes: preview only; the release build removes every .mcp-dev */
 .mcp-page .mcp-dev { margin-top: 16px; max-width: 560px; font: 400 13px/1.45 var(--mcp-font); color: #7A4B1F; background: #FFF2E6; border: 1px dashed var(--mcp-brand); border-radius: 4px; padding: 8px 12px; }
-/* ---------- 1 hero: continuous cinematic composition ---------- */
+/* ---------- 1 hero: approved V1 Optical Intelligence artwork, separated layout (text column | artwork column) ----------
+   The art column starts at 46 % and feathers in over its first 14 % (the team's layout B rules); the still, the plate and
+   the WebGL canvas share one cover crop at 94 % 50 % so the light lands exactly on the rendered strands. */
 .mcp-page .mcp-hero { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(560px, 78vh, 820px); display: flex; align-items: center; }
 .mcp-page .mcp-hero__art { position: absolute; inset: 0; z-index: 0; }
-.mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; }
-/* text protection (DESIGN.md §1: ivory background or subtle mask on the left): the artwork's own left side is ivory, the
-   mask only quietens the ribbon tails under the headline; wider on narrow desktops where the copy column is 48 % */
-.mcp-page .mcp-hero__art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--mcp-canvas) 0, var(--mcp-canvas) 18%, rgba(252, 252, 250, 0) 44%); }
+.mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video, .mcp-page .mcp-hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; }
+.mcp-page .mcp-hero--split .mcp-hero__art { left: 46%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+.mcp-page .mcp-hero--split .mcp-hero__art img, .mcp-page .mcp-hero--split .mcp-hero__canvas { object-position: 94% 50%; }
 .mcp-page .mcp-hero__inner { position: relative; z-index: 1; width: 100%; }
 .mcp-page .mcp-hero__copy { max-width: min(42%, 560px); }
+.mcp-page .mcp-hero--split .mcp-hero__copy { max-width: min(40%, 560px); }
 .mcp-page .mcp-hero__product { font-size: 17px; font-weight: 500; margin-bottom: 12px; }
 .mcp-page .mcp-hero h1 { margin-bottom: var(--mcp-s-h); }
 .mcp-page .mcp-hero__lead { font-size: 18px; color: var(--mcp-muted); margin-bottom: 12px; }
 .mcp-page .mcp-hero__note { font-size: 15px; font-weight: 700; }
-.mcp-page .mcp-hero__motion { position: absolute; right: clamp(20px, 4vw, 48px); bottom: 20px; z-index: 2; font: 500 12px/1 var(--mcp-font); letter-spacing: .02em; color: var(--mcp-muted); background: rgba(252, 252, 250, .88); border: 1px solid var(--mcp-line); border-radius: var(--mcp-radius-btn); padding: 9px 12px; }
+.mcp-page .mcp-hero__motion { position: absolute; right: clamp(20px, 4vw, 48px); top: 18px; z-index: 2; font: 500 12px/1 var(--mcp-font); letter-spacing: .02em; color: var(--mcp-muted); background: rgba(252, 252, 250, .88); border: 1px solid var(--mcp-line); border-radius: var(--mcp-radius-btn); padding: 9px 12px; }
 .mcp-page .mcp-hero__motion:hover { color: var(--mcp-ink); border-color: var(--mcp-ink); }
+.mcp-page .mcp-hero__art:not([data-motion="live"]) ~ .mcp-hero__motion { display: none; } /* static frame (reduced motion, no WebGL): nothing to pause */
 @media (max-width: 1080px) {
-  .mcp-page .mcp-hero__copy { max-width: min(48%, 560px); }
-  .mcp-page .mcp-hero__art::after { background: linear-gradient(90deg, var(--mcp-canvas) 0, var(--mcp-canvas) 34%, rgba(252, 252, 250, 0) 58%); }
+  .mcp-page .mcp-hero__copy, .mcp-page .mcp-hero--split .mcp-hero__copy { max-width: min(46%, 560px); }
+  .mcp-page .mcp-hero--split .mcp-hero__art { left: 50%; }
 }
 @media (max-width: 900px) {
   .mcp-page .mcp-hero { display: flex; flex-direction: column; min-height: auto; }
   .mcp-page .mcp-hero__inner { order: 1; padding-bottom: 8px; }
-  .mcp-page .mcp-hero__copy { max-width: none; }
-  .mcp-page .mcp-hero__art { order: 2; position: relative; inset: auto; height: 360px; }
-  .mcp-page .mcp-hero__art::after { display: none; }
-  .mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video { object-position: 70% 55%; }
-  .mcp-page .mcp-hero__motion { bottom: 12px; right: 12px; }
+  .mcp-page .mcp-hero__copy, .mcp-page .mcp-hero--split .mcp-hero__copy { max-width: none; }
+  .mcp-page .mcp-hero__art, .mcp-page .mcp-hero--split .mcp-hero__art { order: 2; position: relative; inset: auto; left: auto; height: 360px; -webkit-mask-image: none; mask-image: none; }
+  .mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video, .mcp-page .mcp-hero__canvas, .mcp-page .mcp-hero--split .mcp-hero__art img, .mcp-page .mcp-hero--split .mcp-hero__canvas { object-position: 70% 55%; }
+  .mcp-page .mcp-hero__motion { top: auto; bottom: 12px; right: 12px; }
 }
 @media (max-width: 600px) {
   .mcp-page .mcp-hero__lead { font-size: 17px; }
@@ -178,6 +180,8 @@
   .mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__out span, .mcp-page .mcp-tabs button, .mcp-page .mcp-btn { transition: none; }
 }
 </style>
+<script src="assets/mcp/hero/three.min.js" data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
+<script src="assets/mcp/hero/hero-light.js" data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
 <script id="mcp-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">
 /* IDS-MCP page — window.MCPPage. Vanilla, no dependencies, idempotent (safe inside the Elementor editor).
    hero(): video lifecycle for the hero art slot (dormant while the slot holds the static still).
@@ -191,19 +195,23 @@
   function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
   function hero(root) {
     if (root.dataset.mcpInit) return; root.dataset.mcpInit = 1;
-    var v = root.querySelector("video"); if (!v) return;
+    var art = root.querySelector("[data-mcp-hero-art]"), v = root.querySelector("video");
+    // the team's WebGL hero (hero-light.js): mount() is idempotent, returns null under reduced motion / without WebGL
+    var api = art && art.hasAttribute("data-mcp-light") && W.MCPHeroLight ? W.MCPHeroLight.mount(art) : null;
+    if (!api && !v) return;
     var want = !RM, visible = true, btn = D.createElement("button");
     btn.type = "button"; btn.className = "mcp-hero__motion";
     function label() { btn.textContent = root.getAttribute(want ? "data-l-pause" : "data-l-play") || (want ? "Pause" : "Play"); btn.setAttribute("aria-pressed", String(!want)); }
     function sync() {
+      if (api) { if (want) api.play(); else api.pause(); return; } // hero-light pauses itself off-screen and in hidden tabs
       if (want && visible && !D.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () { want = false; label(); }); }
       else { try { v.pause(); } catch (e) {} }
     }
-    if (RM) { v.removeAttribute("autoplay"); try { v.pause(); } catch (e) {} }
+    if (v && RM) { v.removeAttribute("autoplay"); try { v.pause(); } catch (e) {} }
     btn.addEventListener("click", function () { want = !want; label(); sync(); });
     root.appendChild(btn); label();
-    if (IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .05 }).observe(root);
-    D.addEventListener("visibilitychange", sync);
+    if (v && IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .05 }).observe(root);
+    if (v) D.addEventListener("visibilitychange", sync);
     sync();
   }
   function flow(fig) {
@@ -251,9 +259,9 @@
 <style>.mcp-page-shell { height: 106px; } @media (max-width: 767px) { .mcp-page-shell { height: 64px; } }</style>
 <header class="mcp-page-shell" style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 40px;gap:40px"><span style="display:block;width:150px;height:34px;border-radius:4px;background:#FF571B"></span><span style="flex:1"><i style="display:inline-block;height:10px;width:72px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:66px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:60px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:54px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:48px;border-radius:5px;background:#d4d6da;margin-right:18px"></i></span><span style="display:block;width:150px;height:40px;border-radius:4px;background:#FF571B"></span></header>
 <section id="mcp-hero" class="mcp-page mcp-hero">
-<div class="mcp-hero" data-mcp-hero data-l-pause="Pause" data-l-play="Play">
-  <div class="mcp-hero__art" data-mcp-hero-art>
-    <img src="assets/mcp/hero/gate1-still-1920.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+<div class="mcp-hero mcp-hero--split" data-mcp-hero data-l-pause="Pause animation" data-l-play="Play animation">
+  <div class="mcp-hero__art" data-mcp-hero-art data-mcp-light data-scene="assets/mcp/hero/scene_v1.json" data-plate="assets/mcp/hero/plate_v1.jpg" data-style="v1">
+    <img src="assets/mcp/hero/still_v1.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
   </div>
   <div class="mcp-hero__inner mcp-wrap">
     <div class="mcp-hero__copy">
@@ -266,7 +274,7 @@
         <a class="mcp-btn mcp-btn--outline" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
         <a class="mcp-link" href="#">Download Datasheet →</a>
       </div>
-      <p class="mcp-dev">Hero placeholder: static Gate 1 look-development still (ids-mcp-gate1.zip, review/still_1920). The animated gateway master (Gate 2/3) has not been delivered; the component takes a video in the same slot. Download / Datasheet links: destination not supplied.</p>
+      <p class="mcp-dev">Download IDS-MCP and Download Datasheet: destination not supplied.</p>
     </div>
   </div>
 </div>
