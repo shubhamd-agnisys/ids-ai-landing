@@ -1,0 +1,23 @@
+<!-- IDS-AI · The Living Knowledge Fabric — drop-in markup.
+     1) Add class "kn-hero" to your existing hero <section> (add "kn-hero--split" for layout B).
+     2) Paste the .kn-art block as the FIRST child of that section.
+     3) Add class "kn-copy" to your existing copy block (headline, text, buttons). Do not change the copy itself.
+     4) Load component/kn-hero.css in <head> and component/kn-hero.js (defer) before </body>.
+     Paths below assume media/ sits next to the page; change data-kn-media and the two image paths if not. -->
+
+<section class="kn-hero" data-kn-media="media/">            <!-- layout B: class="kn-hero kn-hero--split" -->
+
+  <div class="kn-art" aria-hidden="true">
+    <img class="kn-still" src="media/hero-still.jpg" alt="">
+    <video class="kn-intro" muted playsinline preload="auto" poster="media/hero-poster-empty.jpg"></video>
+    <video class="kn-loop" muted playsinline loop preload="none"></video>
+  </div>
+
+  <div class="kn-copy">
+    <!-- your existing headline, paragraph and buttons stay here, unchanged -->
+  </div>
+
+</section>
+
+<link rel="stylesheet" href="component/kn-hero.css">      <!-- in <head> -->
+<script src="component/kn-hero.js" defer></script>        <!-- before </body> -->
