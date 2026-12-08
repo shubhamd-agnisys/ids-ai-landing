@@ -1,0 +1,59 @@
+/* =====================================================================================
+   IDS-AI · The Living Knowledge Fabric — hero artwork component (V3)
+   Works inside any hero section. Two layouts:
+     .kn-hero                  → A · Continuous (default, preferred): artwork full-bleed behind the copy
+     .kn-hero.kn-hero--split   → B · Separated: copy column and artwork column never overlap
+   Everything is scoped to .kn-hero / .kn-art, so it does not touch the site's typography or buttons.
+   ===================================================================================== */
+
+.kn-hero { position: relative; overflow: hidden; isolation: isolate; }
+.kn-hero .kn-copy { position: relative; z-index: 2; }          /* put this class on your existing copy block */
+
+/* Artwork layer */
+.kn-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #fbe9e1; }
+.kn-art video, .kn-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 60%; display: block; }
+.kn-art .kn-loop { opacity: 0; }
+.kn-art.is-looping .kn-loop { opacity: 1; }
+.kn-art .kn-still { display: none; }
+
+/* A · Continuous: soft veil in the artwork's own tone behind the copy (not a white overlay).
+   Tune --kn-veil-x / --kn-veil-y if your copy block sits elsewhere. */
+.kn-art::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(46% 62% at var(--kn-veil-x, 24%) var(--kn-veil-y, 46%), rgba(252,236,229,.82) 0, rgba(252,236,229,.55) 45%, rgba(252,236,229,0) 100%); }
+
+/* B · Separated (desktop): the artwork column starts after the copy column.
+   --kn-copy-width = your copy column width; --kn-gap = space between copy and artwork. */
+@media (min-width: 1081px) {
+  .kn-hero--split { --kn-copy-width: 560px; --kn-gap: 40px; --kn-container: 1180px; }
+  .kn-hero--split .kn-copy { max-width: var(--kn-copy-width); }
+  .kn-hero--split .kn-art {
+    left: calc((100% - min(var(--kn-container), 100% - 48px)) / 2 + var(--kn-copy-width) + var(--kn-gap));
+    right: 0; background: transparent; container-type: size;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 17%, #000 27%, #000 73%, transparent 83%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 17%, #000 27%, #000 73%, transparent 83%);
+            mask-composite: intersect; }
+  .kn-hero--split .kn-art video, .kn-hero--split .kn-art img {
+    inset: auto; top: 17cqh; height: 66cqh; width: auto; left: calc(-0.15 * 66cqh * 1.7768); object-fit: fill; }
+  .kn-hero--split .kn-art::after { display: none; }
+}
+
+/* Tablet / mobile (both layouts): copy first, artwork below in a 3:2 frame with soft top/bottom edges.
+   The hero section should be a flex column (or the .kn-art placed after the copy) at this width. */
+@media (max-width: 1080px) {
+  .kn-art { position: relative; inset: auto; order: 2; aspect-ratio: 3 / 2; width: 100%; margin: 20px 0 0; background: transparent;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+  .kn-art video, .kn-art img { object-position: 22% 55%; }
+  .kn-art::after { display: none; }
+}
+
+/* Reduced motion: show the approved still, never the video */
+@media (prefers-reduced-motion: reduce) {
+  .kn-art video { display: none; }
+  .kn-art .kn-still { display: block; }
+}
+
+/* Performance: kn-hero.js adds .kn-idle to <html> when the hero is off-screen or the tab is hidden.
+   Add your own infinite decorative animations here so they also pause. */
+html.kn-idle .kn-pause-when-idle, html.kn-idle .kn-pause-when-idle * { animation-play-state: paused !important; }
