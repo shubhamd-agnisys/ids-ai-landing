@@ -3,7 +3,7 @@
 <body style="margin:0;background:#FCFCFA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style id="mcp-css">
 /* IDS-MCP page — runtime CSS. Scoped under .mcp-page; every class starts with mcp-.
    Tokens, type roles, buttons and wrap are the home v6 (.ag-home) values, renamed: the live site's Roboto, 17/1.6 body,
@@ -12,6 +12,7 @@
 .mcp-page {
   --mcp-canvas: #FCFCFA; --mcp-canvas-2: #F5F5F2; --mcp-graphite: #181C21; --mcp-brand: #E97029; --mcp-ink: #171B20; --mcp-muted: #626970;
   --mcp-line: #CBD0D3; --mcp-sep: #DFE1E2; --mcp-cta: #B94710; --mcp-cta-hover: #A83908; --mcp-brand-text: #985B34; --mcp-copper: #B94710;
+  --mcp-rule: 1px solid var(--mcp-sep); --mcp-rule-dark: 1px solid rgba(255, 255, 255, .14); --mcp-on-dark: #FFFFFF; --mcp-muted-on-dark: #ABB3BC;
   --mcp-radius-btn: 4px; --mcp-font: "Roboto", Arial, sans-serif; --mcp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --mcp-ease: cubic-bezier(.2, .9, .2, 1);
   --mcp-max: 1320px; --mcp-text: 560px;
@@ -19,6 +20,8 @@
   position: relative; background: var(--mcp-canvas); color: var(--mcp-ink); font: 400 17px/1.6 var(--mcp-font); -webkit-font-smoothing: antialiased;
 }
 .mcp-page.mcp-neutral { background: var(--mcp-canvas-2); }
+.mcp-page.mcp-dark { background: var(--mcp-graphite); color: var(--mcp-on-dark); }
+.mcp-page.mcp-dark + .mcp-page.mcp-dark { border-top: var(--mcp-rule-dark); }
 /* ---------- scoped reset (theme leak guard, same shape as the home v6 runtime) ---------- */
 .mcp-page, .mcp-page * { box-sizing: border-box; font-family: var(--mcp-font); }
 .mcp-page h1, .mcp-page h2, .mcp-page h3, .mcp-page p, .mcp-page ul, .mcp-page ol, .mcp-page dl, .mcp-page dd, .mcp-page dt, .mcp-page figure, .mcp-page blockquote { margin: 0; padding: 0; color: inherit; }
@@ -29,7 +32,7 @@
 .mcp-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 0; }
 .mcp-page :focus-visible { outline: 2px solid var(--mcp-brand); outline-offset: 3px; }
 .mcp-page img, .mcp-page svg { max-width: 100%; height: auto; display: block; }
-.mcp-page hr { border: 0; border-top: 1px solid var(--mcp-sep); margin: 0; }
+.mcp-page hr { border: 0; border-top: var(--mcp-rule); margin: 0; }
 /* ---------- type roles (the live site's, via home v6) ---------- */
 .mcp-page h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -.012em; text-wrap: balance; }
 .mcp-page h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.012em; max-width: 900px; text-wrap: balance; margin-bottom: var(--mcp-s-h); }
@@ -43,6 +46,9 @@
 .mcp-page .mcp-ctas--center { justify-content: center; margin-top: var(--mcp-s-minor); }
 .mcp-page .mcp-link, .mcp-page a.mcp-link { font-weight: 700; color: var(--mcp-brand-text); }
 .mcp-page a.mcp-link:hover { color: var(--mcp-cta); }
+.mcp-page .mcp-hero .mcp-btn--outline, .mcp-page.mcp-dark .mcp-btn--outline { border-color: var(--mcp-muted-on-dark); color: var(--mcp-on-dark); }
+.mcp-page .mcp-hero .mcp-btn--outline:hover, .mcp-page.mcp-dark .mcp-btn--outline:hover { background: rgba(255, 255, 255, .06); border-color: var(--mcp-on-dark); color: var(--mcp-on-dark); }
+.mcp-page .mcp-hero .mcp-link, .mcp-page.mcp-dark .mcp-link, .mcp-page .mcp-hero a.mcp-link:hover, .mcp-page.mcp-dark a.mcp-link:hover { color: var(--mcp-brand); }
 /* ---------- wrap + the 50:50 editorial split ---------- */
 .mcp-page .mcp-wrap { position: relative; max-width: var(--mcp-max); margin: 0 auto; padding: var(--mcp-s-section) clamp(20px, 4vw, 48px); }
 .mcp-page .mcp-wrap--minor { padding-top: var(--mcp-s-minor); padding-bottom: var(--mcp-s-minor); }
@@ -54,10 +60,18 @@
 .mcp-page .mcp-split--rev .mcp-split__text { justify-self: end; }
 /* development notes: preview only; the release build removes every .mcp-dev */
 .mcp-page .mcp-dev { margin-top: 16px; max-width: 560px; font: 400 13px/1.45 var(--mcp-font); color: #7A4B1F; background: #FFF2E6; border: 1px dashed var(--mcp-brand); border-radius: 4px; padding: 8px 12px; }
-/* ---------- 1 hero: the team's package (assets/mcp/hero/mcp-hero.css + mcp-hero.js, unchanged). The build wraps it in
-   .mcp-hero-host instead of .mcp-page so none of the generic h1 / p / a rules above reach it; it only inherits the face. */
-.mcp-hero-host { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-.mcp-hero-host .mcp-dev { margin: 16px 0 0; max-width: 560px; font-size: 13px; line-height: 1.45; font-weight: 400; color: #E9A26B; }
+/* ---------- 1 hero: the team's package (assets/mcp/hero/mcp-hero.css + mcp-hero.js, the STYLE-UPDATE-GUIDE version, unchanged).
+   The stylesheet reads the page tokens as --agn-*; they are mapped here. The hero inner is the page container (--agn-wrap /
+   --agn-gutter = .mcp-wrap). The page's generic h1 / p rules outrank the package's single-class rules, so the hero's
+   typographic values are restated at page specificity (same numbers as the package). ---------- */
+.mcp-page.mcp-hero-host { --agn-wrap: var(--mcp-max); --agn-gutter: clamp(20px, 4vw, 48px); --agn-brand: var(--mcp-brand); --agn-canvas: var(--mcp-canvas); --agn-graphite: var(--mcp-graphite);
+  --agn-ink: var(--mcp-ink); --agn-line: var(--mcp-line); --agn-mono: var(--mcp-mono); --agn-muted: var(--mcp-muted); --agn-muted-on-dark: var(--mcp-muted-on-dark); --agn-on-dark: var(--mcp-on-dark); }
+.mcp-page .mcp-hero__product { font: 600 13px/1 var(--mcp-mono); letter-spacing: .08em; color: var(--mcp-brand); margin: 0 0 18px; }
+.mcp-page .mcp-hero__title { font-weight: 700; font-size: clamp(36px, 3.6vw, 56px); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 22px; }
+.mcp-page .mcp-hero__lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--mcp-muted-on-dark); margin: 0 0 14px; max-width: 34em; }
+.mcp-page .mcp-hero__note { font: 600 13px/1 var(--mcp-mono); color: var(--mcp-on-dark); margin: 6px 0 28px; }
+.mcp-page .mcp-hero .mcp-dev, .mcp-page.mcp-dark .mcp-dev { color: #E9A26B; background: rgba(255, 255, 255, .04); border-color: rgba(233, 162, 107, .45); }
+.mcp-page .mcp-hero__toggle { font: 12px var(--mcp-mono); background: transparent; color: var(--mcp-muted-on-dark); border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: 5px 9px; cursor: pointer; } /* the page's button reset outranks the package rule; same values as mcp-hero.css */
 /* ---------- 2 intent to artifact: composer (typed request, sent flash), dash on the wires, lit rows, artifact cards ---------- */
 .mcp-page .mcp-flow { display: grid; justify-items: center; max-width: 440px; margin: 0 auto; }
 .mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__card { width: 100%; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; transition: border-color 350ms var(--mcp-ease), box-shadow 350ms var(--mcp-ease); }
@@ -129,7 +143,7 @@
 .mcp-page .mcp-result__label { font: 500 12px/1.3 var(--mcp-font); letter-spacing: .06em; text-transform: uppercase; color: var(--mcp-muted); }
 .mcp-page .mcp-result__panel { display: grid; gap: 14px; animation: mcp-fade 250ms var(--mcp-ease); }
 .mcp-page .mcp-result__panel[hidden] { display: none; }
-.mcp-page .mcp-result__ask { font-size: 19px; font-weight: 500; line-height: 1.4; margin-top: 8px; }
+.mcp-page .mcp-result__ask { font: 500 14.5px/1.6 var(--mcp-mono); color: var(--mcp-ink); margin-top: 8px; } /* style update: same monospace as the hero's request tokens */
 .mcp-page .mcp-result__ask .w { display: inline-block; }
 .mcp-page .mcp-result__chip { display: inline-block; padding: 3px 8px; border-radius: 3px; background: #FFF2E6; color: var(--mcp-brand-text); }
 .mcp-page .mcp-result__bar { display: block; height: 2px; width: 100%; max-width: 380px; margin-top: 6px; background: var(--mcp-copper); transform-origin: left; transform: scaleX(1); opacity: 0; }
@@ -149,13 +163,14 @@
 .mcp-page .mcp-result__foot { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--mcp-muted); }
 @keyframes mcp-fade { from { opacity: 0; } }
 /* ---------- 5 benefits: editorial grid, hairlines only ---------- */
-.mcp-page .mcp-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 56px); }
-.mcp-page .mcp-benefits > div { border-top: 1px solid var(--mcp-sep); padding-top: 16px; }
+.mcp-page .mcp-benefits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 56px); }
+.mcp-page .mcp-benefits > div { grid-column: span 2; border-top: var(--mcp-rule); padding-top: 16px; }
+.mcp-page .mcp-benefits > div:nth-child(n+4) { grid-column: span 3; } /* style update: row 1 = 3 items, row 2 = 2 wider items, no empty slot */
 .mcp-page .mcp-benefits dt { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
 .mcp-page .mcp-benefits dd { font-size: 16px; color: var(--mcp-muted); }
 /* ---------- 6 product family: three editorial rows ---------- */
 .mcp-page .mcp-family { max-width: 560px; }
-.mcp-page .mcp-family li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid var(--mcp-sep); }
+.mcp-page .mcp-family li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px 0; border-top: var(--mcp-rule); }
 .mcp-page .mcp-family li:last-child { border-bottom: 1px solid var(--mcp-sep); }
 .mcp-page .mcp-family__thumb { width: 96px; height: 96px; border-radius: 4px; object-fit: cover; }
 .mcp-page .mcp-family__thumb--ph { display: grid; place-items: center; border: 1px dashed var(--mcp-line); background: rgba(0, 0, 0, .025); font-size: 12px; color: var(--mcp-muted); text-align: center; }
@@ -166,17 +181,24 @@
 .mcp-page .mcp-start { text-align: center; }
 .mcp-page .mcp-start h2 { margin-inline: auto; }
 .mcp-page .mcp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: var(--mcp-s-h) auto 0; text-align: left; }
-.mcp-page .mcp-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "box head" "p p"; gap: 10px 16px; align-items: center; align-content: start; border-top: 1px solid var(--mcp-sep); padding-top: 20px; }
+.mcp-page .mcp-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "box head" "p p"; gap: 10px 16px; align-items: center; align-content: start; border-top: var(--mcp-rule); padding-top: 20px; }
 .mcp-page .mcp-step__box { grid-area: box; width: 48px; height: 48px; display: grid; place-items: center; background: #fff; border: 1px solid var(--mcp-line); border-radius: 6px; }
 .mcp-page .mcp-step__head { grid-area: head; display: grid; gap: 2px; }
 .mcp-page .mcp-step__head span { font: 500 12px/1 var(--mcp-mono); color: var(--mcp-brand-text); }
 .mcp-page .mcp-steps p { grid-area: p; font-size: 16px; color: var(--mcp-muted); }
+.mcp-page.mcp-dark .mcp-steps li { border-top: var(--mcp-rule-dark); color: var(--mcp-on-dark); }
+.mcp-page.mcp-dark .mcp-steps p { color: var(--mcp-muted-on-dark); }
+.mcp-page.mcp-dark .mcp-step__head span { color: var(--mcp-brand); }
+.mcp-page.mcp-dark .mcp-step__box { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); }
+.mcp-page.mcp-dark .mcp-step__icon { stroke: var(--mcp-muted-on-dark); }
+.mcp-page.mcp-dark .mcp-step__icon .st-tray, .mcp-page.mcp-dark .mcp-step__icon .st-c1, .mcp-page.mcp-dark .mcp-step__icon .st-seg, .mcp-page.mcp-dark .mcp-step__icon .st-line { stroke: var(--mcp-brand); }
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .mcp-page .mcp-split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .mcp-page .mcp-split--rev .mcp-split__visual { order: 0; }
   .mcp-page .mcp-split--rev .mcp-split__text { justify-self: start; }
   .mcp-page .mcp-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mcp-page .mcp-benefits > div, .mcp-page .mcp-benefits > div:nth-child(n+4) { grid-column: auto; }
   .mcp-page .mcp-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (max-width: 600px) {
@@ -431,7 +453,7 @@
 <script src="assets/mcp/hero/mcp-hero.js" defer data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
 <style>.mcp-page-shell { height: 106px; } @media (max-width: 767px) { .mcp-page-shell { height: 64px; } }</style>
 <header class="mcp-page-shell" style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 40px;gap:40px"><span style="display:block;width:150px;height:34px;border-radius:4px;background:#FF571B"></span><span style="flex:1"><i style="display:inline-block;height:10px;width:72px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:66px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:60px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:54px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:48px;border-radius:5px;background:#d4d6da;margin-right:18px"></i></span><span style="display:block;width:150px;height:40px;border-radius:4px;background:#FF571B"></span></header>
-<section id="mcp-hero-host" class="mcp-hero-host">
+<section id="mcp-hero-host" class="mcp-page mcp-hero-host">
 <section class="mcp-hero" id="hero" aria-labelledby="mcp-hero-title">
   <canvas class="mcp-hero__bg" data-mcp-intent data-theme="dark" data-agents="A" role="img" aria-label="Agent requests enter on the left, pass the MCP gate, route through the IDS tool suite and arrive as answers and outputs."></canvas>
   <div class="mcp-hero__inner">
@@ -441,9 +463,9 @@
       <p class="mcp-hero__lead">With IDS-MCP, your AI agents drive the IDesignSpec™ tool suite directly. Describe what you need, and they validate your specifications, generate register RTL or fully connected IPs with their UVM models, and build the verification environment. No command-line flags to memorize.</p>
       <p class="mcp-hero__note">Available now.</p>
       <div class="mcp-hero__actions">
-        <a class="agn-button agn-button--primary" href="#">Download IDS-MCP</a>
-        <a class="agn-button agn-button--secondary" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
-        <a class="agn-link" href="#">Download Datasheet →</a>
+        <a class="mcp-btn" href="#">Download IDS-MCP</a>
+        <a class="mcp-btn mcp-btn--outline" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
+        <a class="mcp-link" href="#">Download Datasheet →</a>
       </div>
       <p class="mcp-dev">Download IDS-MCP and Download Datasheet: destination not supplied.</p>
     </div>
@@ -760,7 +782,7 @@
   </div>
 </div>
 </section>
-<section id="mcp-start" class="mcp-page mcp-start mcp-neutral">
+<section id="mcp-start" class="mcp-page mcp-start mcp-dark">
 <div class="mcp-wrap mcp-start" data-mcp-start>
   <h2>Get started</h2>
   <ol class="mcp-steps">
