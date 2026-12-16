@@ -320,13 +320,45 @@
 .mcp-page .mcp-result__fig .tray { stroke: var(--mcp-copper); stroke-width: 1.2; }
 .mcp-page .mcp-result__fig .cur { stroke: var(--mcp-copper); stroke-width: 1; stroke-dasharray: 3 3; }
 .mcp-page .mcp-result__fig rect.snip { fill: #FCFBF8; stroke: #9485AC; }
+/* ---------- 4 just ask: the result panel as a terminal window (owner, 2026-12-16). Same markup and timeline; graphite ground,
+   title bar with three dots, monospace throughout, "#" comment labels, a prompt glyph before the request, the tool as the command.
+   Appended after the light rules so same-specificity values here win. ---------- */
+.mcp-page .mcp-result.mcp-term { background: var(--mcp-graphite); color: var(--mcp-on-dark); border: 1px solid #2A3139; border-radius: 6px; padding: 0; overflow: hidden; }
+.mcp-page .mcp-term__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #20262D; border-bottom: 1px solid #2A3139; }
+.mcp-page .mcp-term__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3A424C; }
+.mcp-page .mcp-term__body { flex: 1; display: flex; flex-direction: column; padding: 22px clamp(20px, 3vw, 32px) 20px; font-family: var(--mcp-mono); }
+.mcp-page .mcp-term .mcp-result__label { font: 500 12px/1.4 var(--mcp-mono); letter-spacing: .04em; text-transform: lowercase; color: var(--mcp-muted-on-dark); }
+.mcp-page .mcp-term .mcp-result__label::before { content: "# "; }
+.mcp-page .mcp-term .mcp-result__ask, .mcp-page .mcp-term .mcp-result__ask .w { color: var(--mcp-on-dark); }
+.mcp-page .mcp-term .mcp-result__ask { position: relative; padding-left: 1.4em; }
+.mcp-page .mcp-term .mcp-result__ask::before { content: "\276F"; position: absolute; left: 0; top: 0; color: var(--mcp-brand); }
+.mcp-page .mcp-term .mcp-result__chip, .mcp-page .mcp-term .mcp-result__fig text { font-family: var(--mcp-mono); }
+.mcp-page .mcp-term .mcp-result__panel hr { border-top: 1px solid rgba(255, 255, 255, .12); }
+.mcp-page .mcp-term .mcp-result__tool { color: var(--mcp-brand); }
+.mcp-page .mcp-term .mcp-result__tool::before { content: "$ "; color: var(--mcp-muted-on-dark); }
+.mcp-page .mcp-term .mcp-result__chip { background: rgba(233, 112, 41, .16); color: var(--mcp-brand); }
+.mcp-page .mcp-term .mcp-result__bar { background: var(--mcp-brand); }
+.mcp-page .mcp-term .mcp-result__list li { font: 400 14px/1.6 var(--mcp-mono); color: #D8DEE4; padding-left: 20px; }
+.mcp-page .mcp-term .mcp-result__list li::before { background: var(--mcp-brand); }
+.mcp-page .mcp-term .mcp-result__panel.is-fresh .mcp-result__list li::before { background: rgba(255, 255, 255, .25); }
+.mcp-page .mcp-term .mcp-result__foot { font: 400 12px/1.5 var(--mcp-mono); color: var(--mcp-muted-on-dark); }
+.mcp-page .mcp-term .mcp-result__fig text { fill: #D8DEE4; }
+.mcp-page .mcp-term .mcp-result__fig .m, .mcp-page .mcp-term .mcp-result__fig .m text { fill: var(--mcp-muted-on-dark); }
+.mcp-page .mcp-term .mcp-result__fig rect { fill: #20262D; stroke: #3A424C; }
+.mcp-page .mcp-term .mcp-result__fig line, .mcp-page .mcp-term .mcp-result__fig path { stroke: #4A535D; }
+.mcp-page .mcp-term .mcp-result__fig .l { stroke: #3A424C; }
+.mcp-page .mcp-term .mcp-result__fig .c, .mcp-page .mcp-term .mcp-result__fig rect.c, .mcp-page .mcp-term .mcp-result__fig .tray, .mcp-page .mcp-term .mcp-result__fig .cur { stroke: var(--mcp-brand); }
+.mcp-page .mcp-term .mcp-result__fig .k { stroke: #B5A2CE; }
+.mcp-page .mcp-term .mcp-result__fig rect.hl { fill: rgba(233, 112, 41, .18); stroke: none; }
+.mcp-page .mcp-term .mcp-result__fig rect.mark { fill: var(--mcp-brand); stroke: none; }
+.mcp-page .mcp-term .mcp-result__fig rect.snip { fill: #262D35; stroke: #B5A2CE; }
 </style>
 <link rel="stylesheet" href="assets/mcp/hero/mcp-hero.css">
 <script id="mcp-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">
 /* IDS-MCP page — window.MCPPage. Vanilla, no dependencies, idempotent (safe inside the Elementor editor).
    hero: the team's package engine (assets/mcp/hero/mcp-hero.js) owns the hero; nothing here touches it.
    flow(): sequential highlight of the Intent-to-Artifact rows, only while on screen, never under reduced motion.
-   ask():  the nine examples (tablist, arrow keys, no autoplay). */
+   ask():  the nine examples (tablist, arrow keys), auto-advancing in a loop; a click restarts the loop from that task. */
 (function (W, D) {
   "use strict";
   if (W.MCPPage) return;
@@ -372,8 +404,8 @@
     var tabs = $$('[role="tab"]', root), live = root.querySelector("[data-mcp-ask-live]"), cur = 0, running = [], timer = null, seen = false;
     var EASE = "cubic-bezier(.2,.9,.2,1)";
     // auto-advance (owner's call): once a result has settled and held, the next task plays; only on screen and in a
-    // visible tab, paused while the pointer or focus is on the panel, stopped for good by the first manual selection
-    var auto = root.hasAttribute("data-auto") && !RM, HOLD = +root.getAttribute("data-auto") || 2600, next = null, vis = false, hover = false;
+    // visible tab, paused while the pointer or keyboard focus rests on the result panel; a manual pick restarts the cycle from that task
+    var auto = root.hasAttribute("data-auto") && !RM, panelEl = root.querySelector(".mcp-result") || root, HOLD = +root.getAttribute("data-auto") || 2600, next = null, vis = false, hover = false;
     function stopAuto() { if (next) { clearTimeout(next); next = null; } }
     function armAuto() { stopAuto(); if (auto && vis && !D.hidden && !hover && !timer) next = setTimeout(function () { next = null; pick(cur + 1, false); }, HOLD); }
     function cancel() { running.forEach(function (a) { try { a.cancel(); } catch (e) {} }); running = []; if (timer) { clearTimeout(timer); timer = null; } stopAuto(); $$(".is-fresh", root).forEach(function (p) { p.classList.remove("is-fresh"); }); }
@@ -389,7 +421,7 @@
         else if (kind === "draw") kf = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
         else if (kind === "move") kf = [{ transform: "translate(" + from[0] + "px," + from[1] + "px)" }, { transform: "translate(0,0)" }];
         else if (kind === "sweep") { kf = [{ opacity: 1, transform: "translate(" + from[0] + "px," + from[1] + "px)" }, { opacity: 1, transform: "translate(" + to[0] + "px," + to[1] + "px)" }]; fill = "none"; }
-        else if (kind === "tint") kf = [{ backgroundColor: "rgba(255,242,230,0)", color: "#626970" }, { backgroundColor: "#FFF2E6", color: "#985B34" }];
+        else if (kind === "tint") kf = [{ backgroundColor: "rgba(233,112,41,0)", color: "#ABB3BC" }, { backgroundColor: "rgba(233,112,41,.16)", color: "#E97029" }];
         else if (kind === "bar") { kf = [{ opacity: 1, transform: "scaleX(0)" }, { opacity: 1, transform: "scaleX(1)" }]; fill = "none"; }
         else return;
         running.push(el.animate(kf, { delay: t[0], duration: Math.max(1, t[1] - t[0]), easing: EASE, fill: fill }));
@@ -409,10 +441,9 @@
       if (shown) play(shown);
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { auto = false; pick(i, false); });
+      t.addEventListener("click", function () { pick(i, false); });
       t.addEventListener("keydown", function (e) {
         var k = e.key;
-        if (/^(Arrow(Down|Right|Up|Left)|Home|End)$/.test(k)) auto = false;
         if (k === "ArrowDown" || k === "ArrowRight") { e.preventDefault(); pick(i + 1, true); }
         else if (k === "ArrowUp" || k === "ArrowLeft") { e.preventDefault(); pick(i - 1, true); }
         else if (k === "Home") { e.preventDefault(); pick(0, true); }
@@ -426,9 +457,9 @@
     var first = function () { if (seen) return; seen = true; pick(cur, false); };
     if (IO && !RM) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { first(); armAuto(); } else stopAuto(); }, { threshold: .3 }).observe(root); else { vis = true; first(); }
     D.addEventListener("visibilitychange", function () { if (D.hidden) stopAuto(); else armAuto(); });
-    root.addEventListener("pointerenter", function () { hover = true; stopAuto(); });
-    root.addEventListener("pointerleave", function () { hover = false; armAuto(); });
-    root.addEventListener("focusin", function () { hover = true; stopAuto(); });
+    panelEl.addEventListener("pointerenter", function () { hover = true; stopAuto(); });
+    panelEl.addEventListener("pointerleave", function () { hover = false; armAuto(); });
+    root.addEventListener("focusin", function (e) { var kb = false; try { kb = e.target.matches(":focus-visible"); } catch (x) {} if (kb) { hover = true; stopAuto(); } });
     root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) { hover = false; armAuto(); } });
     root.mcpCancel = cancel;
   }
@@ -627,7 +658,7 @@
 </div>
 </section>
 <section id="mcp-ask" class="mcp-page mcp-ask">
-<div class="mcp-wrap mcp-split mcp-split--ask" data-mcp-ask data-default="connect" data-auto="2600">
+<div class="mcp-wrap mcp-split mcp-split--ask" data-mcp-ask data-default="validate" data-auto="2600">
   <div class="mcp-split__text">
     <h2>Just ask</h2>
     <p>Describe the task the way you would to a colleague. IDS-MCP turns it into the right tool run.</p>
@@ -644,7 +675,9 @@
     </div>
   </div>
   <div class="mcp-split__visual">
-    <div class="mcp-result">
+    <div class="mcp-result mcp-term">
+      <div class="mcp-term__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="mcp-term__body">
       <p class="mcp-result__label">Ask your agents</p>
       <div class="mcp-result__panel" id="mcp-panel-validate" role="tabpanel" aria-labelledby="mcp-tab-validate" data-announce="Validate: Syntax and design errors in the specification, reported back to the agent. No files are written." hidden>
         <blockquote class="mcp-result__ask"><span class="w" data-anim="fade" data-t="0-140">“Validate</span> <span class="w" data-anim="fade" data-t="28-168">my</span> <span class="w" data-anim="fade" data-t="56-196">SystemRDL.”</span> <span class="w" data-anim="fade" data-t="84-224">/</span> <span class="w" data-anim="fade" data-t="112-252">“Check</span> <span class="w" data-anim="fade" data-t="140-280">this</span> <span class="w" data-anim="fade" data-t="168-308">register</span> <span class="w" data-anim="fade" data-t="196-336">spec</span> <span class="w" data-anim="fade" data-t="224-364">for</span> <span class="w" data-anim="fade" data-t="252-392">errors.”</span></blockquote>
@@ -753,6 +786,7 @@
       </div>
       <p class="mcp-vh" aria-live="polite" data-mcp-ask-live></p>
       <p class="mcp-result__foot">Illustrative example, not a live run. Results describe what the named tool produces.</p>
+      </div>
     </div>
   </div>
 </div>
