@@ -3,7 +3,7 @@
 <body style="margin:0;background:#FCFCFA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style id="mcp-css">
 /* IDS-MCP page — runtime CSS. Scoped under .mcp-page; every class starts with mcp-.
    Tokens, type roles, buttons and wrap are the home v6 (.ag-home) values, renamed: the live site's Roboto, 17/1.6 body,
@@ -54,40 +54,10 @@
 .mcp-page .mcp-split--rev .mcp-split__text { justify-self: end; }
 /* development notes: preview only; the release build removes every .mcp-dev */
 .mcp-page .mcp-dev { margin-top: 16px; max-width: 560px; font: 400 13px/1.45 var(--mcp-font); color: #7A4B1F; background: #FFF2E6; border: 1px dashed var(--mcp-brand); border-radius: 4px; padding: 8px 12px; }
-/* ---------- 1 hero: approved V1 Optical Intelligence artwork, separated layout (text column | artwork column) ----------
-   The art column starts at 46 % and feathers in over its first 14 % (the team's layout B rules); the still, the plate and
-   the WebGL canvas share one cover crop at 94 % 50 % so the light lands exactly on the rendered strands. */
-.mcp-page .mcp-hero { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(560px, 78vh, 820px); display: flex; align-items: center; }
-.mcp-page .mcp-hero__art { position: absolute; inset: 0; z-index: 0; }
-.mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video, .mcp-page .mcp-hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; }
-.mcp-page .mcp-hero--split .mcp-hero__art { left: 46%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
-.mcp-page .mcp-hero--split .mcp-hero__art img, .mcp-page .mcp-hero--split .mcp-hero__canvas { object-position: 94% 50%; }
-.mcp-page .mcp-hero__inner { position: relative; z-index: 1; width: 100%; }
-.mcp-page .mcp-hero__copy { max-width: min(42%, 560px); }
-.mcp-page .mcp-hero--split .mcp-hero__copy { max-width: min(40%, 560px); }
-.mcp-page .mcp-hero__product { font-size: 17px; font-weight: 500; margin-bottom: 12px; }
-.mcp-page .mcp-hero h1 { margin-bottom: var(--mcp-s-h); }
-.mcp-page .mcp-hero__lead { font-size: 18px; color: var(--mcp-muted); margin-bottom: 12px; }
-.mcp-page .mcp-hero__note { font-size: 15px; font-weight: 700; }
-.mcp-page .mcp-hero__motion { position: absolute; right: clamp(20px, 4vw, 48px); top: 18px; z-index: 2; font: 500 12px/1 var(--mcp-font); letter-spacing: .02em; color: var(--mcp-muted); background: rgba(252, 252, 250, .88); border: 1px solid var(--mcp-line); border-radius: var(--mcp-radius-btn); padding: 9px 12px; }
-.mcp-page .mcp-hero__motion:hover { color: var(--mcp-ink); border-color: var(--mcp-ink); }
-.mcp-page .mcp-hero__art:not([data-motion="live"]) ~ .mcp-hero__motion { display: none; } /* static frame (reduced motion, no WebGL): nothing to pause */
-@media (max-width: 1080px) {
-  .mcp-page .mcp-hero__copy, .mcp-page .mcp-hero--split .mcp-hero__copy { max-width: min(46%, 560px); }
-  .mcp-page .mcp-hero--split .mcp-hero__art { left: 50%; }
-}
-@media (max-width: 900px) {
-  .mcp-page .mcp-hero { display: flex; flex-direction: column; min-height: auto; }
-  .mcp-page .mcp-hero__inner { order: 1; padding-bottom: 8px; }
-  .mcp-page .mcp-hero__copy, .mcp-page .mcp-hero--split .mcp-hero__copy { max-width: none; }
-  .mcp-page .mcp-hero__art, .mcp-page .mcp-hero--split .mcp-hero__art { order: 2; position: relative; inset: auto; left: auto; height: 360px; -webkit-mask-image: none; mask-image: none; }
-  .mcp-page .mcp-hero__art img, .mcp-page .mcp-hero__art video, .mcp-page .mcp-hero__canvas, .mcp-page .mcp-hero--split .mcp-hero__art img, .mcp-page .mcp-hero--split .mcp-hero__canvas { object-position: 70% 55%; }
-  .mcp-page .mcp-hero__motion { top: auto; bottom: 12px; right: 12px; }
-}
-@media (max-width: 600px) {
-  .mcp-page .mcp-hero__lead { font-size: 17px; }
-  .mcp-page .mcp-hero__art { height: 300px; }
-}
+/* ---------- 1 hero: the team's package (assets/mcp/hero/mcp-hero.css + mcp-hero.js, unchanged). The build wraps it in
+   .mcp-hero-host instead of .mcp-page so none of the generic h1 / p / a rules above reach it; it only inherits the face. */
+.mcp-hero-host { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.mcp-hero-host .mcp-dev { margin: 16px 0 0; max-width: 560px; font-size: 13px; line-height: 1.45; font-weight: 400; color: #E9A26B; }
 /* ---------- 2 intent to artifact: composer (typed request, sent flash), dash on the wires, lit rows, artifact cards ---------- */
 .mcp-page .mcp-flow { display: grid; justify-items: center; max-width: 440px; margin: 0 auto; }
 .mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__card { width: 100%; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; transition: border-color 350ms var(--mcp-ease), box-shadow 350ms var(--mcp-ease); }
@@ -323,11 +293,10 @@
 .mcp-page .mcp-result__fig .cur { stroke: var(--mcp-copper); stroke-width: 1; stroke-dasharray: 3 3; }
 .mcp-page .mcp-result__fig rect.snip { fill: #FCFBF8; stroke: #9485AC; }
 </style>
-<script src="assets/mcp/hero/three.min.js" data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
-<script src="assets/mcp/hero/hero-light.js" data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
+<link rel="stylesheet" href="assets/mcp/hero/mcp-hero.css">
 <script id="mcp-js" data-no-optimize="1" data-no-defer="1" data-cfasync="false">
 /* IDS-MCP page — window.MCPPage. Vanilla, no dependencies, idempotent (safe inside the Elementor editor).
-   hero(): video lifecycle for the hero art slot (dormant while the slot holds the static still).
+   hero: the team's package engine (assets/mcp/hero/mcp-hero.js) owns the hero; nothing here touches it.
    flow(): sequential highlight of the Intent-to-Artifact rows, only while on screen, never under reduced motion.
    ask():  the nine examples (tablist, arrow keys, no autoplay). */
 (function (W, D) {
@@ -336,27 +305,6 @@
   var RM = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var IO = "IntersectionObserver" in W;
   function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
-  function hero(root) {
-    if (root.dataset.mcpInit) return; root.dataset.mcpInit = 1;
-    var art = root.querySelector("[data-mcp-hero-art]"), v = root.querySelector("video");
-    // the team's WebGL hero (hero-light.js): mount() is idempotent, returns null under reduced motion / without WebGL
-    var api = art && art.hasAttribute("data-mcp-light") && W.MCPHeroLight ? W.MCPHeroLight.mount(art) : null;
-    if (!api && !v) return;
-    var want = !RM, visible = true, btn = D.createElement("button");
-    btn.type = "button"; btn.className = "mcp-hero__motion";
-    function label() { btn.textContent = root.getAttribute(want ? "data-l-pause" : "data-l-play") || (want ? "Pause" : "Play"); btn.setAttribute("aria-pressed", String(!want)); }
-    function sync() {
-      if (api) { if (api.play) { if (want) api.play(); else api.pause(); } return; } // play/pause exist once the scene has loaded; hero-light pauses itself off-screen and in hidden tabs
-      if (want && visible && !D.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () { want = false; label(); }); }
-      else { try { v.pause(); } catch (e) {} }
-    }
-    if (v && RM) { v.removeAttribute("autoplay"); try { v.pause(); } catch (e) {} }
-    btn.addEventListener("click", function () { if (api && !api.play) return; want = !want; label(); sync(); });
-    label(); // no visible control (owner, 2026-12-07): the hero still pauses off-screen, in hidden tabs and under reduced motion
-    if (v && IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .05 }).observe(root);
-    if (v) D.addEventListener("visibilitychange", sync);
-    sync();
-  }
   // 2 intent to artifact: composer cycle. type the request (40 cps) → sent flash → a dash runs each wire and lights the
   // next row → the two artifact cards reveal → hold → rest → repeat (10 s). Timers are cleared when off screen or hidden.
   function flow(fig) {
@@ -474,34 +422,35 @@
     if (IO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(fig); else { vis = true; sync(); }
     D.addEventListener("visibilitychange", sync);
   }
-  function init() { $$("[data-mcp-hero]").forEach(hero); $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-engines]").forEach(engines); $$("[data-mcp-ask]").forEach(ask); $$("[data-mcp-start]").forEach(start); }
-  W.MCPPage = { init: init, hero: hero, flow: flow, ask: ask, reducedMotion: RM };
+  function init() { $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-engines]").forEach(engines); $$("[data-mcp-ask]").forEach(ask); $$("[data-mcp-start]").forEach(start); }
+  W.MCPPage = { init: init, flow: flow, ask: ask, reducedMotion: RM };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
   W.addEventListener("load", init);
 })(window, document);
 </script>
+<script src="assets/mcp/hero/mcp-hero.js" defer data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
 <style>.mcp-page-shell { height: 106px; } @media (max-width: 767px) { .mcp-page-shell { height: 64px; } }</style>
 <header class="mcp-page-shell" style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 40px;gap:40px"><span style="display:block;width:150px;height:34px;border-radius:4px;background:#FF571B"></span><span style="flex:1"><i style="display:inline-block;height:10px;width:72px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:66px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:60px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:54px;border-radius:5px;background:#d4d6da;margin-right:18px"></i><i style="display:inline-block;height:10px;width:48px;border-radius:5px;background:#d4d6da;margin-right:18px"></i></span><span style="display:block;width:150px;height:40px;border-radius:4px;background:#FF571B"></span></header>
-<section id="mcp-hero" class="mcp-page mcp-hero">
-<div class="mcp-hero mcp-hero--split" data-mcp-hero data-l-pause="Pause animation" data-l-play="Play animation">
-  <div class="mcp-hero__art" data-mcp-hero-art data-mcp-light data-scene="assets/mcp/hero/scene_v1.json" data-plate="assets/mcp/hero/plate_v1.jpg" data-style="v1">
-    <img src="assets/mcp/hero/still_v1.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-  </div>
-  <div class="mcp-hero__inner mcp-wrap">
+<section id="mcp-hero-host" class="mcp-hero-host">
+<section class="mcp-hero" id="hero" aria-labelledby="mcp-hero-title">
+  <canvas class="mcp-hero__bg" data-mcp-intent data-theme="dark" data-agents="A" role="img" aria-label="Agent requests enter on the left, pass the MCP gate, route through the IDS tool suite and arrive as answers and outputs."></canvas>
+  <div class="mcp-hero__inner">
     <div class="mcp-hero__copy">
       <p class="mcp-hero__product">IDS-MCP™</p>
-      <h1>Ask your AI Agents. Run the IDS tool suite.</h1>
+      <h1 class="mcp-hero__title" id="mcp-hero-title">Ask your AI Agents. Run the IDS tool suite.</h1>
       <p class="mcp-hero__lead">With IDS-MCP, your AI agents drive the IDesignSpec™ tool suite directly. Describe what you need, and they validate your specifications, generate register RTL or fully connected IPs with their UVM models, and build the verification environment. No command-line flags to memorize.</p>
       <p class="mcp-hero__note">Available now.</p>
-      <div class="mcp-ctas">
-        <a class="mcp-btn" href="#">Download IDS-MCP</a>
-        <a class="mcp-btn mcp-btn--outline" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
-        <a class="mcp-link" href="#">Download Datasheet →</a>
+      <div class="mcp-hero__actions">
+        <a class="agn-button agn-button--primary" href="#">Download IDS-MCP</a>
+        <a class="agn-button agn-button--secondary" href="https://www.agnisys.com/contact/">Talk to an Expert</a>
+        <a class="agn-link" href="#">Download Datasheet →</a>
       </div>
       <p class="mcp-dev">Download IDS-MCP and Download Datasheet: destination not supplied.</p>
     </div>
+    <div class="mcp-hero__art" data-mcp-art aria-hidden="true"></div>
   </div>
-</div>
+  <button class="mcp-hero__toggle" type="button" aria-pressed="false">Pause animation</button>
+</section>
 </section>
 <section id="mcp-flow" class="mcp-page mcp-flow">
 <div class="mcp-wrap mcp-split">
