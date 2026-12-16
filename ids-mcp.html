@@ -71,7 +71,13 @@
 .mcp-page .mcp-hero__lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--mcp-muted-on-dark); margin: 0 0 14px; max-width: 34em; }
 .mcp-page .mcp-hero__note { font: 600 13px/1 var(--mcp-mono); color: var(--mcp-on-dark); margin: 6px 0 28px; }
 .mcp-page .mcp-hero .mcp-dev, .mcp-page.mcp-dark .mcp-dev { color: #E9A26B; background: rgba(255, 255, 255, .04); border-color: rgba(233, 162, 107, .45); }
-.mcp-page .mcp-hero__toggle { font: 12px var(--mcp-mono); background: transparent; color: var(--mcp-muted-on-dark); border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: 5px 9px; cursor: pointer; } /* the page's button reset outranks the package rule; same values as mcp-hero.css */
+/* ---------- section reveal: each block of a section fades and rises 14 px once, staggered, the first time it is ~15 % on screen
+   (mcp.js reveal()). Hidden state only under html.mcp-js and when motion is allowed; no-JS, reduced motion and print show
+   everything at rest. transform returns to none when settled so sticky children keep working. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.mcp-js .mcp-page [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 650ms var(--mcp-ease), transform 650ms var(--mcp-ease); }
+  html.mcp-js .mcp-page [data-reveal].is-in { opacity: 1; transform: none; }
+}
 /* ---------- 2 intent to artifact: composer (typed request, sent flash), dash on the wires, lit rows, artifact cards ---------- */
 .mcp-page .mcp-flow { display: grid; justify-items: center; max-width: 440px; margin: 0 auto; }
 .mcp-page .mcp-flow__ask, .mcp-page .mcp-flow__node, .mcp-page .mcp-flow__card { width: 100%; background: #fff; border: 1px solid var(--mcp-line); border-radius: 4px; transition: border-color 350ms var(--mcp-ease), box-shadow 350ms var(--mcp-ease); }
@@ -444,7 +450,14 @@
     if (IO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(fig); else { vis = true; sync(); }
     D.addEventListener("visibilitychange", sync);
   }
-  function init() { $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-engines]").forEach(engines); $$("[data-mcp-ask]").forEach(ask); $$("[data-mcp-start]").forEach(start); }
+  function reveal() {
+    if (!IO || RM) return; D.documentElement.classList.add("mcp-js");
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("is-in"); }); }, { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+    $$("section.mcp-page:not(.mcp-hero-host) > .mcp-wrap").forEach(function (wrap) {
+      Array.prototype.slice.call(wrap.children).forEach(function (el, i) { el.setAttribute("data-reveal", ""); el.style.transitionDelay = Math.min(i, 6) * 70 + "ms"; io.observe(el); });
+    });
+  }
+  function init() { reveal(); $$("[data-mcp-flow]").forEach(flow); $$("[data-mcp-engines]").forEach(engines); $$("[data-mcp-ask]").forEach(ask); $$("[data-mcp-start]").forEach(start); }
   W.MCPPage = { init: init, flow: flow, ask: ask, reducedMotion: RM };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
   W.addEventListener("load", init);
@@ -471,7 +484,6 @@
     </div>
     <div class="mcp-hero__art" data-mcp-art aria-hidden="true"></div>
   </div>
-  <button class="mcp-hero__toggle" type="button" aria-pressed="false">Pause animation</button>
 </section>
 </section>
 <section id="mcp-flow" class="mcp-page mcp-flow">
